@@ -1,21 +1,25 @@
-
 /* Main chat container */
 .chat-panel {
   display: flex;
   flex-direction: column;
+
   width: 100%;
-  height: 585px;
+  height: 100%;
+  min-height: 0;
+
   background: #e8e1d5;
   border: 2px solid #806b4d;
   border-radius: 8px;
   overflow: hidden;
+
   font-family: Georgia, serif;
 }
 
 /* Chat heading */
 .chat-heading {
+  flex-shrink: 0;
   text-align: center;
-  font-size: 30px;
+  font-size: clamp(24px, 2.2vw, 36px);
   font-weight: normal;
   padding: 15px;
   margin: 0;
@@ -24,15 +28,24 @@
   border-bottom: 2px solid #806b4d;
 }
 
-/* Scrollable message area */
+/* Conversation takes up all remaining space */
 .chat-messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
+
+/* Keep input and suggestions at the bottom */
+.chat-form,
+.suggestions {
+  flex-shrink: 0;
+}
+
 
 /* General message styling */
 .message {
