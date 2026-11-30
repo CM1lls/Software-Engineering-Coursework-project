@@ -1,23 +1,38 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import './ChatBox.css';
 
-function ChatBox() {
+function ChatBox({ setTrustScore, setMood }) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([]);
-  const [trustScore, setTrustScore] = useState(50);
-  const [mood, setMood] = useState('Regal');
+
   const [suggestions, setSuggestions] = useState([
     'Greetings, Your Majesty',
     'How did you conquer China?',
     'When will you die?',
   ]);
+
   const [loading, setLoading] = useState(false);
 
+  // Reference to the bottom of the chat history.
+  const chatEndRef = useRef(null);
+
+  // Automatically scroll down when a new message appears.
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, loading]);
+
+  // Send a message to the backend.
   const sendMessage = async (e) => {
     e.preventDefault();
-    if (!input.trim()) return;
+
+    if (!input.trim() || loading) return;
 
     const userText = input;
-    const updatedMessages = [...messages, { sender: 'You', text: userText }];
+    const updatedMessages = [
+      ...messages,
+      { sender: 'You', text: userText }
+    ];
+
     setMessages(updatedMessages);
     setInput('');
     setLoading(true);
@@ -28,7 +43,7 @@ function ChatBox() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: userText,
-          history: messages,
+          history: updatedMessages,
         }),
       });
 
@@ -38,62 +53,105 @@ function ChatBox() {
 
       const data = await response.json();
 
+      // Add the Emperor's reply.
       setMessages((prev) => [
         ...prev,
         { sender: 'Qin Shi Huang', text: data.reply },
       ]);
+
+      // Update mood and imperial trust.
       setMood(data.mood || 'Regal');
+
       setTrustScore((prev) =>
         Math.max(0, Math.min(100, prev + (data.trustDelta || 0)))
       );
-      if (data.followUpOptions && data.followUpOptions.length > 0) {
+
+      // Update suggested questions.
+      if (data.followUpOptions?.length > 0) {
         setSuggestions(data.followUpOptions);
       }
+
     } catch (err) {
       console.error(err);
+
       setMessages((prev) => [
         ...prev,
         { sender: 'Error', text: 'Failed to reach server.' },
       ]);
+
     } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <div>
-      <h1>Qin Shi Huang Court</h1>
-      <p>
-        <strong>Mood:</strong> {mood} | <strong>Imperial Trust:</strong>{' '}
-        {trustScore}/100
-      </p>
+  // Put a suggested question into the input box.
+  const selectSuggestion = (question) => {
+    setInput(question);
+  };
 
-      <div>
+  return (
+    <div className="chat-panel">
+
+      {/* Chat heading */}
+      <h2 className="chat-heading">
+        Message Qin Shi Huang
+      </h2>
+
+      {/* Scrollable conversation */}
+      <div className="chat-messages">
+
         {messages.map((msg, index) => (
-          <p key={index}>
-            <strong>{msg.sender}:</strong> {msg.text}
-          </p>
+          <div
+            key={index}
+            className={`message ${
+              msg.sender === 'You' ? 'user-message' : 'emperor-message'
+            }`}
+          >
+            <strong>{msg.sender}:</strong>
+            <p>{msg.text}</p>
+          </div>
         ))}
-        {loading && <p>The Emperor is considering your words...</p>}
+
+        {loading && (
+          <p className="thinking">
+            Qin Shi Huang is thinking...
+          </p>
+        )}
+
+        <div ref={chatEndRef} />
       </div>
 
-      {suggestions.length > 0 && (
-        <p>
-          <em>Suggested topics to ask: {suggestions.join(' • ')}</em>
-        </p>
-      )}
-
-      <form onSubmit={sendMessage}>
+      {/* Message input and send button */}
+      <form className="chat-form" onSubmit={sendMessage}>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Address the First Emperor..."
+          placeholder="Address the Emperor..."
+          disabled={loading}
         />
-        <button type="submit" disabled={loading}>
+
+        <button type="submit" disabled={loading || !input.trim()}>
           Send
         </button>
       </form>
+
+      {/* Suggested questions */}
+      <div className="suggestions">
+        <span>Suggested questions to ask:</span>
+
+        {suggestions.map((question, index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() => selectSuggestion(question)}
+            disabled={loading}
+          >
+            {question}
+          </button>
+        ))}
+      </div>
+
     </div>
   );
 }
