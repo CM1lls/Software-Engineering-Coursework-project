@@ -3,6 +3,7 @@ import { useState } from 'react';
 import ChatBox from './JsxComponents/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
 import Portrait from './JsxComponents/Portrait';
+import Window from './JsxComponents/Window';
 import './App.css';
 
 export default function App() {
@@ -21,9 +22,7 @@ export default function App() {
       {/* Left side of the interface */}
       <section className="palace-left">
 
-        <div className="background-events">
-          Window for Background Events Placeholder
-        </div>
+        <Window />
 
         <TrustStatus
           trustScore={trustScore}
