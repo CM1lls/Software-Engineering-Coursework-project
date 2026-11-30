@@ -1,10 +1,12 @@
+
 import { useState } from 'react';
 import ChatBox from './JsxComponents/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
+import Portrait from './JsxComponents/Portrait';
 import './App.css';
 
 export default function App() {
-  //Store the Trust Score and Mood to be used by components
+  // Store the Trust Score and Mood to be used by components
   const [trustScore, setTrustScore] = useState(50);
   const [mood, setMood] = useState('Regal');
 
@@ -20,7 +22,7 @@ export default function App() {
       <section className="palace-left">
 
         <div className="background-events">
-            Window for Background Events Placeholder
+          Window for Background Events Placeholder
         </div>
 
         <TrustStatus
@@ -28,10 +30,7 @@ export default function App() {
           mood={mood}
         />
 
-        <div className="emperor-image">
-          <p>Qin Shi Huang Image Placeholder</p>
-          {/* Add Emperor image here */}
-        </div>
+        <Portrait />
 
         <div className="translator">
           Translator / Servant Placeholder

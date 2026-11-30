@@ -49,32 +49,45 @@
 
 /* General message styling */
 .message {
-  max-width: 80%;
-  padding: 10px 15px;
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+  padding: 5px 0;
   overflow-wrap: anywhere;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
+/* Sender name */
+.message strong {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+/* Message text */
 .message p {
-  margin: 5px 0 0;
-  line-height: 1.5;
+  margin: 0;
+  line-height: 1.6;
+  font-size: 16px;
 }
 
 /* Emperor's messages appear on the left */
 .emperor-message {
   align-self: flex-start;
-  background: #d1c1a5;
-  border: 1px solid #8a7656;
+  text-align: left;
   color: #30271d;
 }
 
-/* User messages appear on the right */
+/* User's messages appear on the right */
 .user-message {
   align-self: flex-end;
-  background: #8c7351;
-  color: white;
-  border: 1px solid #665037;
+  text-align: right;
+  color: #604b32;
 }
+
 
 /* Loading message */
 .thinking {
