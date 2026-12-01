@@ -44,7 +44,7 @@ export default function App() {
 
     return () => clearTimeout(timer);
   }, [hasEntered]);
-
+  
   return (
     <>
       {!hasEntered ? (
@@ -52,6 +52,7 @@ export default function App() {
       ) : (
         <div className="palace-container">
 
+          {/* Palace heading */}
           <header className="palace-header">
             <div className="header-title">
               <h1>QIN SHI HUANG'S PALACE</h1>
@@ -60,35 +61,32 @@ export default function App() {
             <div className="header-decoration"></div>
           </header>
 
-          <section className="palace-left">
+          {/* Trust status display */}
+          <TrustStatus
+            trustScore={trustScore}
+            mood={mood}
+          />
 
-            <Window />
+          {/* Events / window display */}
+          <Window />
 
-            <TrustStatus
-              trustScore={trustScore}
-              mood={mood}
-            />
+          {/* Emperor portrait display */}
+          <Portrait />
 
-            <Portrait />
+          {/* Translator display */}
+          <div className="translator">
+            Translator / Servant Placeholder
+          </div>
 
-            <div className="translator">
-              Translator / Servant Placeholder
-            </div>
-
-          </section>
-
-          <section className="palace-right">
-            <ChatBox
-              setTrustScore={setTrustScore}
-              setMood={setMood}
-            />
-          </section>
-
+          {/* Chat display */}
+          <ChatBox
+            setTrustScore={setTrustScore}
+            setMood={setMood}
+          />
         </div>
       )}
-
       <TransitionScreen active={transitioning} />
-
     </>
   );
+
 }

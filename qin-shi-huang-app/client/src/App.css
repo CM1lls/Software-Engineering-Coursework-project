@@ -18,9 +18,18 @@ html, body, #root {
   padding: 20px;
 
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: 105px minmax(0, 1fr);
-  gap: 15px;
+
+  /* One grid controls the entire palace */
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 105px 1fr 0.25fr 0.5fr;
+
+  grid-template-areas:
+    "header header header "
+    "emperor chat events"
+    "trust chat events"
+    "translator chat  events";
+
+  gap: 6px;
 
   background: #211808;
   font-family: Georgia, serif;
@@ -28,10 +37,8 @@ html, body, #root {
 }
 
 /* Title banner */
-
-/* Main palace heading */
 .palace-header {
-  grid-column: 1 / 3;
+  grid-area: header;
 
   width: 100%;
   position: relative;
@@ -58,7 +65,6 @@ html, body, #root {
 /* Main heading text */
 .palace-header h1 {
   margin: 0;
-
   color: #d8c18b;
 
   font-family: Georgia, serif;
@@ -72,7 +78,6 @@ html, body, #root {
 /* Decorative double gold lines */
 .header-decoration {
   position: absolute;
-
   bottom: 5px;
   left: 1.5%;
   width: 97%;
@@ -82,35 +87,35 @@ html, body, #root {
   border-bottom: 1px solid #493c29;
 }
 
-
-/* Left side palace layout */
-.palace-left {
-  min-height: 0;
+/* Trust display */
+.trust {
+  grid-area: trust;
   min-width: 0;
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  grid-template-rows: 0.5fr 1.5fr 1fr;
-
-  grid-template-areas:
-    "trust events"
-    "emperor events"
-    "emperor translator";
-
-  gap: 6px;
+  min-height: 0;
 }
 
+/* Emperor display */
+.emperor {
+  grid-area: emperor;
+  min-width: 0;
+  min-height: 0;
+}
 
-/* Translator gets the smaller bottom-right area */
+/* Events display */
+.events {
+  grid-area: events;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Translator display */
 .translator {
   grid-area: translator;
 
   width: 100%;
   height: 65%;
   justify-self: center;
-  align-self: center;
+  align-self: end;
 
   background: #c5b18f;
   border: 2px solid #806b4d;
@@ -119,20 +124,15 @@ html, body, #root {
   justify-content: center;
   align-items: center;
   text-align: center;
-  align-self: end;
 }
 
-/* Right column */
-.palace-right {
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-}
+/* Chatbox display */
+.chat-panel {
+  grid-area: chat;
 
-/* Chatbox fills the entire right column */
-.palace-right .chat-panel {
   width: 100%;
   height: 100%;
+  min-width: 0;
   min-height: 0;
 }
 
@@ -143,23 +143,36 @@ html, body, #root {
     min-height: 100vh;
     overflow: visible;
     padding: 12px;
-    grid-template-columns: 1fr;
-    grid-template-rows: 80px auto auto;
-  }
 
-  .palace-header {
-    grid-column: 1;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 80px auto auto auto auto;
+
+    grid-template-areas:
+      "header header"
+      "trust events"
+      "emperor events"
+      "emperor translator"
+      "chat chat";
   }
 
   .palace-header h1 {
     font-size: 28px;
   }
 
-  .palace-left {
-    min-height: 650px;
+  .trust,
+  .events {
+    min-height: 150px;
   }
 
-  .palace-right {
+  .emperor {
+    min-height: 400px;
+  }
+
+  .translator {
+    min-height: 100px;
+  }
+
+  .chat-panel {
     min-height: 600px;
   }
 }
