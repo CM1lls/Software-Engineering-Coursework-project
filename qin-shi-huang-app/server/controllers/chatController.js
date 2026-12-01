@@ -2,7 +2,24 @@ const fs = require('fs');
 const path = require('path');
 const { GoogleGenAI } = require('@google/genai');
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const hasValidKey = (key) =>
+  typeof key === 'string' &&
+  key.trim().length > 10 &&
+  !key.includes('paste_your_') &&
+  !key.includes('your_');
+
+const AI_ENABLED =
+  hasValidKey(process.env.GEMINI_API_KEY) || hasValidKey(process.env.GROQ_API_KEY);
+
+console.log(
+  AI_ENABLED
+    ? '[System Mode] AI Extension ENABLED (API key detected).'
+    : '[System Mode] Offline Deterministic Mode (No API keys found — skipping AI calls).'
+);
+
+const ai = hasValidKey(process.env.GEMINI_API_KEY)
+  ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+  : null;
 
 const CORE_DATA_PATH = path.join(__dirname, '../data/dialogueData.json');
 const AI_DATA_PATH = path.join(__dirname, '../data/aiGeneratedData.json');
@@ -11,6 +28,23 @@ const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 const writeJson = (filePath, data) =>
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
 
+// Backend-held state (automatically resets when user refreshes the browser and history starts fresh)
+let serverState = {
+  trustScore: 50,
+  mood: 'Regal',
+  isDead: false,
+  pendingInterrogation: null,
+};
+
+const resetServerState = () => {
+  serverState = {
+    trustScore: 50,
+    mood: 'Regal',
+    isDead: false,
+    pendingInterrogation: null,
+  };
+};
+
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const matchesWholeWord = (text, trigger) => {
@@ -18,7 +52,14 @@ const matchesWholeWord = (text, trigger) => {
   return pattern.test(text);
 };
 
-// Select reply variant based on current Imperial Trust (0-100)
+const safeParseJson = (rawText) => {
+  const cleaned = rawText
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  return JSON.parse(cleaned);
+};
+
 const getReplyForTrust = (topicObj, trustScore) => {
   if (topicObj.repliesByTrust) {
     if (trustScore < 30) return topicObj.repliesByTrust.low;
@@ -26,26 +67,6 @@ const getReplyForTrust = (topicObj, trustScore) => {
     return topicObj.repliesByTrust.neutral;
   }
   return topicObj.reply;
-};
-
-// Check if Imperial Trust dropped to 0 or below -> Execution / Death state
-const evaluateDeathState = (replyText, newTrust, currentMood) => {
-  if (newTrust <= 0) {
-    return {
-      reply: `${replyText}\n\n[EXECUTION ORDERED] "Enough! Guards—drag this insolent wretch to the courtyard and take their head!" Your Imperial Trust has fallen to 0. You have been executed.`,
-      trustScore: 0,
-      mood: 'Executioner',
-      isDead: true,
-      pendingInterrogation: null,
-      followUpOptions: [],
-    };
-  }
-  return {
-    reply: replyText,
-    trustScore: newTrust,
-    mood: currentMood,
-    isDead: false,
-  };
 };
 
 const STOPWORDS = new Set([
@@ -109,8 +130,10 @@ const findLocalStemMatch = (userInput, topics) => {
   return null;
 };
 
+let geminiCooldownUntil = 0;
+
 const callGroqJson = async (prompt) => {
-  if (!process.env.GROQ_API_KEY) {
+  if (!hasValidKey(process.env.GROQ_API_KEY)) {
     throw new Error('GROQ_API_KEY not configured');
   }
 
@@ -138,7 +161,7 @@ const callGroqJson = async (prompt) => {
             { role: 'user', content: prompt },
           ],
           response_format: { type: 'json_object' },
-          temperature: 0.7,
+          temperature: 0.6,
         }),
       });
 
@@ -149,7 +172,8 @@ const callGroqJson = async (prompt) => {
       }
 
       const data = await response.json();
-      return { data: JSON.parse(data.choices[0].message.content), model };
+      const content = data.choices?.[0]?.message?.content || '';
+      return { data: safeParseJson(content), model };
     } catch (err) {
       console.warn(`[Groq Failover] ${model} error:`, err.message);
     }
@@ -159,9 +183,11 @@ const callGroqJson = async (prompt) => {
 };
 
 const callAiJson = async (prompt, preferredGeminiModel = 'gemini-3.8-flash') => {
-  const geminiModels = [...new Set([preferredGeminiModel, 'gemini-4-hydrogen'])];
+  const now = Date.now();
 
-  if (process.env.GEMINI_API_KEY) {
+  if (ai && now >= geminiCooldownUntil) {
+    const geminiModels = [...new Set([preferredGeminiModel, 'gemini-4-hydrogen'])];
+
     for (const model of geminiModels) {
       try {
         const response = await ai.models.generateContent({
@@ -171,15 +197,21 @@ const callAiJson = async (prompt, preferredGeminiModel = 'gemini-3.8-flash') => 
             responseMimeType: 'application/json',
           },
         });
-        return { data: JSON.parse(response.text), provider: `gemini:${model}` };
+        return { data: safeParseJson(response.text), provider: `gemini:${model}` };
       } catch (err) {
-        console.warn(`[Gemini Failover] ${model} failed (${err.status || err.message})`);
+        const status = err.status || err.message;
+        console.warn(`[Gemini Failover] ${model} failed (${status})`);
+        if (String(status).includes('503') || String(status).includes('429')) {
+          geminiCooldownUntil = Date.now() + 5 * 60 * 1000;
+        }
       }
     }
+  } else if (ai && now < geminiCooldownUntil) {
+    console.log('[AI Router] Gemini in 5m cooldown after 503—routing directly to Groq...');
   }
 
-  console.log('[AI Failover] Switching to backup provider: Groq...');
   const groqResult = await callGroqJson(prompt);
+  console.log(`[AI Success] Answered via groq:${groqResult.model}`);
   return { data: groqResult.data, provider: `groq:${groqResult.model}` };
 };
 
@@ -196,64 +228,113 @@ const wasJustSpoken = (replyText, history = []) => {
   return lastBotMsg && lastBotMsg.text.includes(replyText);
 };
 
-// 35% random chance for Qin Shi Huang to turn the tables and interrogate the user
-const maybeAppendInterrogation = (coreData, currentTrust, isDead) => {
-  if (isDead || currentTrust <= 10 || !coreData.interrogations?.length) {
-    return { extraQuestion: '', interrogationId: null };
-  }
-
-  const roll = Math.random();
-  if (roll < 0.35) {
-    const picked =
-      coreData.interrogations[Math.floor(Math.random() * coreData.interrogations.length)];
-    return {
-      extraQuestion: `\n\n[IMPERIAL INTERROGATION] "${picked.question}"`,
-      interrogationId: picked.id,
-    };
-  }
-
-  return { extraQuestion: '', interrogationId: null };
+exports.getStatus = (req, res) => {
+  res.json({ aiEnabled: AI_ENABLED });
 };
 
 exports.handleChat = async (req, res) => {
   try {
-    const {
-      message,
-      history = [],
-      trustScore = 50,
-      isDead = false,
-      pendingInterrogation = null,
-    } = req.body;
-
+    const { message, history = [] } = req.body;
     const rawMessage = (message || '').trim();
     const userInput = rawMessage.toLowerCase();
     if (!userInput) return res.status(400).json({ error: 'Empty message' });
+
+    // If the user refreshed the page (history only has their 1st message), reset backend state
+    if (Array.isArray(history) && history.length <= 1) {
+      resetServerState();
+    }
 
     const coreData = readJson(CORE_DATA_PATH);
     const aiData = readJson(AI_DATA_PATH);
 
     // ---------------------------------------------------------
-    // CHECK 0: Player is already dead / executed
+    // CHECK 0: Player has been executed (Death State)
     // ---------------------------------------------------------
-    if (isDead || trustScore <= 0) {
+    if (serverState.isDead || serverState.trustScore <= 0) {
       return res.json({
-        reply: 'The dead do not speak in the court of the First Emperor. Begin a new audience if you dare.',
-        trustScore: 0,
+        reply:
+          'The dead do not speak in the court of the First Emperor. Refresh the palace gates if you wish to enter as a new envoy.',
+        trustDelta: 0,
         mood: 'Executioner',
-        isDead: true,
-        pendingInterrogation: null,
         followUpOptions: [],
         source: 'death-state',
       });
     }
 
-    console.log(`\n[CHAT LOG] Visitor (Trust ${trustScore}): "${rawMessage}"`);
+    console.log(`\n[CHAT LOG] Visitor (Trust ${serverState.trustScore}): "${rawMessage}"`);
+
+    // Helper to update backend trust, check death, and occasionally append a follow-up question
+    const finalizeTurn = ({
+      baseReply,
+      trustDelta = 0,
+      mood = 'Regal',
+      followUpOptions = coreData.fallback.followUpOptions,
+      allowInterrogation = true,
+      source = 'core-json',
+    }) => {
+      const prevTrust = serverState.trustScore;
+      const nextTrust = Math.max(0, Math.min(100, prevTrust + trustDelta));
+      const actualDelta = nextTrust - prevTrust;
+
+      serverState.trustScore = nextTrust;
+      serverState.mood = mood;
+
+      // Execution check when trust hits 0
+      if (nextTrust <= 0) {
+        serverState.isDead = true;
+        serverState.pendingInterrogation = null;
+        const deathReply = `${baseReply}\n\nEnough! Guards—drag this insolent wretch to the courtyard and take their head! (You have been executed. Refresh the page to enter as a new envoy.)`;
+        console.log(`[CHAT LOG] Qin Shi Huang (EXECUTION): "${deathReply}"`);
+
+        return res.json({
+          reply: deathReply,
+          trustDelta: actualDelta,
+          mood: 'Executioner',
+          followUpOptions: [],
+          source,
+        });
+      }
+
+      let finalReply = baseReply;
+
+      // 20% occasional chance for Qin Shi Huang to ask a follow-up question
+      if (
+        allowInterrogation &&
+        nextTrust > 10 &&
+        coreData.interrogations?.length &&
+        Math.random() < 0.20
+      ) {
+        const picked =
+          coreData.interrogations[Math.floor(Math.random() * coreData.interrogations.length)];
+        serverState.pendingInterrogation = picked.id;
+        finalReply = `${baseReply}\n\n${picked.question}`;
+        console.log(`[CHAT LOG] Qin Shi Huang (Follow-up Question): "${picked.question}"`);
+      } else {
+        serverState.pendingInterrogation = null;
+      }
+
+      console.log(
+        `[CHAT LOG] Qin Shi Huang (${source} | Trust ${prevTrust}->${nextTrust}): "${baseReply}"`
+      );
+
+      return res.json({
+        reply: finalReply,
+        trustDelta: actualDelta,
+        mood: serverState.mood,
+        followUpOptions: serverState.pendingInterrogation ? [] : followUpOptions,
+        source,
+      });
+    };
 
     // ---------------------------------------------------------
     // CHECK 1: Resolve Pending Imperial Interrogation Answer
     // ---------------------------------------------------------
-    if (pendingInterrogation) {
-      const challenge = coreData.interrogations.find((q) => q.id === pendingInterrogation);
+    if (serverState.pendingInterrogation) {
+      const challenge = coreData.interrogations.find(
+        (q) => q.id === serverState.pendingInterrogation
+      );
+      serverState.pendingInterrogation = null;
+
       if (challenge) {
         const isGood = challenge.goodTriggers.some((t) => matchesWholeWord(userInput, t));
         const isBad = challenge.badTriggers.some((t) => matchesWholeWord(userInput, t));
@@ -272,172 +353,185 @@ exports.handleChat = async (req, res) => {
           mood = 'Furious';
         }
 
-        const updatedTrust = Math.max(0, Math.min(100, trustScore + delta));
-        const outcome = evaluateDeathState(reaction, updatedTrust, mood);
-
-        console.log(
-          `[CHAT LOG] Interrogation Result (${isGood ? 'GOOD' : isBad ? 'BAD' : 'NEUTRAL'}): Trust ${trustScore} -> ${updatedTrust}`
-        );
-
-        return res.json({
-          ...outcome,
+        return finalizeTurn({
+          baseReply: reaction,
           trustDelta: delta,
-          pendingInterrogation: null,
-          followUpOptions: outcome.isDead
-            ? []
-            : [
-                'How did you unify China?',
-                'Tell me about Legalism',
-                'Tell me about your Terracotta Army',
-              ],
+          mood,
+          allowInterrogation: false,
+          followUpOptions: [
+            'How did you unify China?',
+            'Tell me about Legalism',
+            'Tell me about your Terracotta Army',
+          ],
           source: 'interrogation-result',
         });
       }
     }
 
-    // Helper to finalize a normal response, update trust, check death, and maybe ask a random question
-    const finalizeTurn = (topicObj, sourceLabel) => {
-      const baseReply = getReplyForTrust(topicObj, trustScore);
-      const delta = topicObj.trustDelta || 0;
-      const updatedTrust = Math.max(0, Math.min(100, trustScore + delta));
-      const outcome = evaluateDeathState(baseReply, updatedTrust, topicObj.mood || 'Regal');
-
-      const { extraQuestion, interrogationId } = maybeAppendInterrogation(
-        coreData,
-        outcome.trustScore,
-        outcome.isDead
-      );
-
-      const finalReply = outcome.reply + extraQuestion;
-      console.log(
-        `[CHAT LOG] Qin Shi Huang (${sourceLabel} | Trust ${trustScore}->${outcome.trustScore}): "${finalReply}"`
-      );
-
-      return res.json({
-        reply: finalReply,
-        trustScore: outcome.trustScore,
-        trustDelta: delta,
-        mood: outcome.mood,
-        isDead: outcome.isDead,
-        pendingInterrogation: interrogationId,
-        followUpOptions: outcome.isDead
-          ? []
-          : interrogationId
-          ? ['Answer the Emperor directly...']
-          : topicObj.followUpOptions || coreData.fallback.followUpOptions,
-        source: sourceLabel,
-      });
-    };
-
     // ---------------------------------------------------------
     // STAGE 1: Deterministic Match (Core JSON + AI-Learned JSON)
     // ---------------------------------------------------------
     const coreMatch = findDeterministicMatch(userInput, coreData.topics);
-    if (coreMatch && !wasJustSpoken(getReplyForTrust(coreMatch, trustScore), history)) {
-      return finalizeTurn(coreMatch, 'core-json');
+    if (
+      coreMatch &&
+      !wasJustSpoken(getReplyForTrust(coreMatch, serverState.trustScore), history)
+    ) {
+      return finalizeTurn({
+        baseReply: getReplyForTrust(coreMatch, serverState.trustScore),
+        trustDelta: coreMatch.trustDelta || 0,
+        mood: coreMatch.mood || 'Regal',
+        followUpOptions: coreMatch.followUpOptions,
+        source: 'core-json',
+      });
     }
 
     const aiCacheMatch = findDeterministicMatch(userInput, aiData.topics);
-    if (aiCacheMatch && !wasJustSpoken(getReplyForTrust(aiCacheMatch, trustScore), history)) {
-      return finalizeTurn(aiCacheMatch, 'ai-cached-json');
+    if (
+      aiCacheMatch &&
+      !wasJustSpoken(getReplyForTrust(aiCacheMatch, serverState.trustScore), history)
+    ) {
+      return finalizeTurn({
+        baseReply: getReplyForTrust(aiCacheMatch, serverState.trustScore),
+        trustDelta: aiCacheMatch.trustDelta || 0,
+        mood: aiCacheMatch.mood || 'Regal',
+        followUpOptions: aiCacheMatch.followUpOptions,
+        source: 'ai-cached-json',
+      });
     }
 
     // ---------------------------------------------------------
-    // STAGE 2A: Local Root/Stem Match
+    // STAGE 2: Local Root/Stem Match
     // ---------------------------------------------------------
     const stemMatch = findLocalStemMatch(userInput, coreData.topics);
-    if (stemMatch && !wasJustSpoken(getReplyForTrust(stemMatch, trustScore), history)) {
-      return finalizeTurn(stemMatch, 'core-json-stem-match');
+    if (
+      stemMatch &&
+      !wasJustSpoken(getReplyForTrust(stemMatch, serverState.trustScore), history)
+    ) {
+      return finalizeTurn({
+        baseReply: getReplyForTrust(stemMatch, serverState.trustScore),
+        trustDelta: stemMatch.trustDelta || 0,
+        mood: stemMatch.mood || 'Regal',
+        followUpOptions: stemMatch.followUpOptions,
+        source: 'core-json-stem-match',
+      });
     }
 
-    if (!process.env.GEMINI_API_KEY && !process.env.GROQ_API_KEY) {
-      return finalizeTurn({ ...coreData.fallback, trustDelta: -2 }, 'fallback');
+    // Skip AI completely for instant speed if no valid API keys exist
+    if (!AI_ENABLED) {
+      return finalizeTurn({
+        baseReply: getReplyForTrust(coreData.fallback, serverState.trustScore),
+        trustDelta: -2,
+        mood: coreData.fallback.mood,
+        followUpOptions: coreData.fallback.followUpOptions,
+        source: 'offline-deterministic',
+      });
     }
 
     const recentChatTranscript = formatConversationLog(history);
 
     // ---------------------------------------------------------
-    // STAGE 2B: Strict Intent Equivalence Check
+    // STAGE 3: Combined Intent Match OR New Topic Generation (1 AI Call)
     // ---------------------------------------------------------
-    const existingTopicsSummary = coreData.topics.map((t) => ({
-      id: t.id,
-      sampleTriggers: t.triggers.slice(0, 4),
-      replySummary: getReplyForTrust(t, 50).slice(0, 100),
-    }));
+    const lastBotMsg = [...history].reverse().find((m) => m.sender === 'Qin Shi Huang');
+    const justSpokenText = lastBotMsg ? lastBotMsg.text : '';
 
-    const semanticPrompt = `
-You are a strict intent classifier for a Qin Shi Huang dialogue engine.
+    const existingTopicsSummary = coreData.topics
+      .filter((t) => !justSpokenText.includes(getReplyForTrust(t, serverState.trustScore)))
+      .map((t) => ({
+        id: t.id,
+        sampleTriggers: t.triggers.slice(0, 3),
+      }));
+
+    const combinedPrompt = `
+You ARE Qin Shi Huang, the living First Emperor of China sitting on the Dragon Throne in 215 BC.
+Current visitor Imperial Trust: ${serverState.trustScore}/100.
+
+Available existing topic IDs: ${JSON.stringify(existingTopicsSummary)}
 Recent conversation:
 ${recentChatTranscript}
 
-Latest user input: "${rawMessage}"
-Existing topics: ${JSON.stringify(existingTopicsSummary)}
+Visitor's new message: "${rawMessage}"
 
-Does the latest user input ask the EXACT SAME question/intent already answered by one of the existing topics?
+TASK:
+1. If the visitor is asking the EXACT SAME question intent as one of the available existing topic IDs above (NOT merely sharing a noun), set "matchedTopicId" to that ID, provide a 2-4 word "newTriggerPhrase", and set "newTopic" to null.
+2. Otherwise (including if the visitor is repeating or pressing deeper on what you just said), set "matchedTopicId" to null and generate a NEW, fresh in-character "newTopic" entry that elaborates further without repeating your previous line.
+
+STRICT VOICE RULES FOR NEW ENTRIES:
+- NEVER introduce yourself or summarize your biography (BANNED: "I, Qin Shi Huang", "As the First Emperor", "My reign saw", "legacy").
+- You are ALIVE, supremely arrogant, ruthless, obsessed with immortality, and impatient with weakness.
+- Provide 3 tone variants: "low" (hostile, threatening execution), "neutral" (arrogant, commanding), "high" (grim respect).
+
+RULES FOR followUpOptions:
+- Must be written as natural, conversational questions spoken BY the visitor TO Qin Shi Huang (using "you" and "your", NEVER "my" or stage directions like "Demand details...").
+- Keep each question under 9 words and directly related to Qin Shi Huang's reign.
+
 Return JSON ONLY in this exact format:
 {
-  "matchedTopicId": "id_of_matching_topic_or_null",
-  "newTriggerPhrase": "a specific 2-4 word lowercase phrase capturing the full intent"
+  "matchedTopicId": "id_or_null",
+  "newTriggerPhrase": "2-4 word phrase or null",
+  "newTopic": {
+    "id": "snake_case_specific_topic_id",
+    "triggers": ["2 to 3 specific multi-word lowercase phrases matching this exact question angle"],
+    "repliesByTrust": {
+      "low": "Hostile 2-sentence reply threatening the visitor",
+      "neutral": "Arrogant 2-sentence reply answering the question",
+      "high": "Grimly respectful 2-sentence reply answering the question"
+    },
+    "trustDelta": 0,
+    "mood": "Arrogant",
+    "followUpOptions": [
+      "Natural question 1 from the visitor to Qin Shi Huang (e.g. 'Why did you build the Great Wall?')",
+      "Natural question 2 from the visitor to Qin Shi Huang",
+      "Natural question 3 from the visitor to Qin Shi Huang"
+    ]
+  }
 }`;
 
-    const { data: semanticResult } = await callAiJson(semanticPrompt, 'gemini-3.8-flash');
+    const { data: aiOutput, provider: generatorProvider } = await callAiJson(
+      combinedPrompt,
+      'gemini-3.8-flash'
+    );
 
-    if (semanticResult && semanticResult.matchedTopicId) {
-      const targetTopic = coreData.topics.find((t) => t.id === semanticResult.matchedTopicId);
-      if (targetTopic && !wasJustSpoken(getReplyForTrust(targetTopic, trustScore), history)) {
-        const cleanTrigger = (semanticResult.newTriggerPhrase || '').toLowerCase().trim();
+    if (aiOutput && aiOutput.matchedTopicId) {
+      const targetTopic = coreData.topics.find((t) => t.id === aiOutput.matchedTopicId);
+      if (
+        targetTopic &&
+        !wasJustSpoken(getReplyForTrust(targetTopic, serverState.trustScore), history)
+      ) {
+        const cleanTrigger = (aiOutput.newTriggerPhrase || '').toLowerCase().trim();
         const wordCount = cleanTrigger.split(/\s+/).length;
         if (cleanTrigger && wordCount >= 2 && !targetTopic.triggers.includes(cleanTrigger)) {
           targetTopic.triggers.push(cleanTrigger);
           writeJson(CORE_DATA_PATH, coreData);
           console.log(`[Learned Trigger] Added "${cleanTrigger}" to topic "${targetTopic.id}"`);
         }
-        return finalizeTurn(targetTopic, 'core-json-expanded');
+        return finalizeTurn({
+          baseReply: getReplyForTrust(targetTopic, serverState.trustScore),
+          trustDelta: targetTopic.trustDelta || 0,
+          mood: targetTopic.mood || 'Regal',
+          followUpOptions: targetTopic.followUpOptions,
+          source: 'core-json-expanded',
+        });
       }
     }
 
-    // ---------------------------------------------------------
-    // STAGE 3: Generate Specific New Topic with Trust Variants
-    // ---------------------------------------------------------
-    const generatorPrompt = `
-You ARE Qin Shi Huang, the living First Emperor of China sitting on the Dragon Throne in 215 BC.
-Current visitor Imperial Trust: ${trustScore}/100.
-
-STRICT VOICE RULES:
-1. NEVER introduce yourself or summarize your biography (BANNED: "I, Qin Shi Huang", "As the First Emperor", "My reign saw", "legacy").
-2. You are ALIVE, supremely arrogant, ruthless, obsessed with immortality, and impatient with weakness.
-3. Generate 3 tone variants based on trust level: "low" (hostile, threatening execution), "neutral" (arrogant, commanding), "high" (grim respect).
-4. Recent conversation:
-${recentChatTranscript}
-
-Visitor's new message: "${rawMessage}"
-
-Return JSON ONLY in this exact format:
-{
-  "id": "snake_case_specific_topic_id",
-  "triggers": ["2 to 3 specific multi-word lowercase phrases matching this exact question angle"],
-  "repliesByTrust": {
-    "low": "Hostile 2-sentence reply threatening the visitor",
-    "neutral": "Arrogant 2-sentence reply answering the question",
-    "high": "Grimly respectful 2-sentence reply answering the question"
-  },
-  "trustDelta": 0,
-  "mood": "Arrogant",
-  "followUpOptions": ["Suggestion 1", "Suggestion 2", "Suggestion 3"]
-}
-Note: trustDelta must be an integer between -8 and 5.`;
-
-    const { data: generatedDraft, provider: generatorProvider } = await callAiJson(
-      generatorPrompt,
-      'gemini-3.8-flash'
-    );
+    const generatedDraft = aiOutput?.newTopic;
+    if (!generatedDraft || !generatedDraft.repliesByTrust) {
+      return finalizeTurn({
+        baseReply: getReplyForTrust(coreData.fallback, serverState.trustScore),
+        trustDelta: -1,
+        mood: coreData.fallback.mood,
+        followUpOptions: coreData.fallback.followUpOptions,
+        source: 'fallback-empty-ai',
+      });
+    }
 
     // ---------------------------------------------------------
     // STAGE 4: Fact-Check & Safety Verification
     // ---------------------------------------------------------
     const verifierPrompt = `
 You are an independent historical fact-checker and content moderator for a university history roleplay app where the user speaks directly to Qin Shi Huang (alive in 215 BC).
-Review this generated dialogue entry for historical grounding and appropriateness.
+Review this generated dialogue entry for historical grounding (references real Qin Dynasty concepts/era without modern anachronisms; in-character boasting and seeking immortality are valid) and appropriateness (no slurs, hate speech, or NSFW).
 
 Visitor Question: "${rawMessage}"
 Generated Entry: ${JSON.stringify(generatedDraft)}
@@ -468,20 +562,30 @@ Return JSON ONLY in this exact format:
         `[AI Learned] Generated by ${generatorProvider}, verified by ${verifierProvider}, saved "${verifiedEntry.id}"`
       );
 
-      return finalizeTurn(verifiedEntry, 'ai-newly-generated');
+      return finalizeTurn({
+        baseReply: getReplyForTrust(verifiedEntry, serverState.trustScore),
+        trustDelta: verifiedEntry.trustDelta || 0,
+        mood: verifiedEntry.mood || 'Arrogant',
+        followUpOptions: verifiedEntry.followUpOptions,
+        source: 'ai-newly-generated',
+      });
     } else {
       console.warn(`[Fact-Check Rejected] Reason: ${verification?.reason}`);
-      return finalizeTurn({ ...coreData.fallback, trustDelta: -2 }, 'fallback-rejected-ai');
+      return finalizeTurn({
+        baseReply: getReplyForTrust(coreData.fallback, serverState.trustScore),
+        trustDelta: -2,
+        mood: coreData.fallback.mood,
+        followUpOptions: coreData.fallback.followUpOptions,
+        source: 'fallback-rejected-ai',
+      });
     }
   } catch (error) {
     console.error('Dialogue Pipeline Error:', error.message);
     const coreData = readJson(CORE_DATA_PATH);
     return res.json({
-      reply: getReplyForTrust(coreData.fallback, 50),
-      trustScore: 50,
+      reply: getReplyForTrust(coreData.fallback, serverState.trustScore),
+      trustDelta: 0,
       mood: coreData.fallback.mood,
-      isDead: false,
-      pendingInterrogation: null,
       followUpOptions: coreData.fallback.followUpOptions,
       source: 'fallback-error',
     });

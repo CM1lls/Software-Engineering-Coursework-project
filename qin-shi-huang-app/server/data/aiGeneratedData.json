@@ -1,44 +1,52 @@
 {
   "topics": [
     {
-      "id": "northern_tribes_return_threat",
+      "id": "imperial_mandate",
       "triggers": [
-        "northern tribes return",
-        "tribes fight again",
-        "xiongnu attack again"
+        "imperial mandate",
+        "mandate of heaven",
+        "heaven's mandate"
       ],
-      "reply": "Let those starving steppe rats try—Meng Tian's armies and my stone dragon wait to crush whatever remnants dare cross the Ordos again. Should they return, I will not merely drive them north; I will burn their pastures to ash and wipe their pathetic tribes from memory!",
-      "trustDelta": -1,
-      "mood": "Ruthless",
-      "followUpOptions": [
-        "How long can Meng Tian hold the frontier?",
-        "Do any enemies still hide within your own borders?",
-        "What is the cost of building such a massive wall?"
-      ],
-      "verifiedByLLM": true,
-      "generatorProvider": "gemini:gemini-4-hydrogen",
-      "verifierProvider": "groq:openai/gpt-oss-120b",
-      "createdAt": "2026-11-24T17:23:31.913Z"
-    },
-    {
-      "id": "favorite_food",
-      "triggers": [
-        "whats your favourite food",
-        "favorite food query",
-        "what do you eat"
-      ],
-      "reply": "I feast on the finest roasted pheasant and rare jade‑infused wine, for only the elite may savor such delicacies. Any mortal who cannot match my palate shall be cast to the pits of my tomb.",
+      "repliesByTrust": {
+        "low": "Your feeble tongue dares question the heavens? I shall have you executed for insolence. No mortal may dispute the divine right I wield.",
+        "neutral": "The heavens bowed before my unification, granting me the mandate to rule all under heaven. Their will is manifested in the empire I have forged.",
+        "high": "Even the celestial order recognized my ambition, bestowing the mandate that binds the world to my will. I honor that grant by shaping eternity itself."
+      },
       "trustDelta": 0,
       "mood": "Arrogant",
       "followUpOptions": [
-        "Demand his secret to immortality",
-        "Probe his next campaign against the Xiongnu",
-        "Ask about the construction of the Great Wall"
+        "How did you secure the heavens' favor?",
+        "What proof proves your divine right?",
+        "Will the mandate protect my family?"
       ],
       "verifiedByLLM": true,
       "generatorProvider": "groq:openai/gpt-oss-120b",
       "verifierProvider": "groq:openai/gpt-oss-120b",
-      "createdAt": "2026-11-24T20:26:29.550Z"
+      "createdAt": "2026-12-01T16:06:49.963Z"
+    },
+    {
+      "id": "personal_religion",
+      "triggers": [
+        "your religion",
+        "beliefs about heaven",
+        "what gods you worship"
+      ],
+      "repliesByTrust": {
+        "low": "Do not dare question the heavens I command! Your insolence will be met with the blade.",
+        "neutral": "I bow to no deity but the Mandate of Heaven, which I have seized for myself. My rule is the sole altar upon which the world worships.",
+        "high": "Even the spirits tremble before my will, for I have made the heavens my servant. My belief is that eternity belongs to me alone."
+      },
+      "trustDelta": 0,
+      "mood": "Arrogant",
+      "followUpOptions": [
+        "Do you fear the afterlife?",
+        "Will you become a god?",
+        "How will you achieve immortality?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-120b",
+      "verifierProvider": "groq:openai/gpt-oss-120b",
+      "createdAt": "2026-12-01T16:08:42.910Z"
     }
   ]
 }

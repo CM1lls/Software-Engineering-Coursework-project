@@ -16,8 +16,26 @@
     {
       "id": "test_governance",
       "question": "Hold your tongue and answer ME instead: how should an emperor keep ten million subjects in line—through Confucian kindness, or Legalist fear?",
-      "goodTriggers": ["fear", "legalism", "legalist", "law", "laws", "punishment", "strict", "force", "iron"],
-      "badTriggers": ["kindness", "confucian", "confucius", "mercy", "love", "gentle", "soft"],
+      "goodTriggers": [
+        "fear",
+        "legalism",
+        "legalist",
+        "law",
+        "laws",
+        "punishment",
+        "strict",
+        "force",
+        "iron"
+      ],
+      "badTriggers": [
+        "kindness",
+        "confucian",
+        "confucius",
+        "mercy",
+        "love",
+        "gentle",
+        "soft"
+      ],
       "goodReply": "Hmph. At least you possess a spine! Virtue is a fairy tale for weaklings; fear of the law builds empires.",
       "badReply": "Fool! Kindness breeds traitors and rebellion! Were you one of my ministers, I would have you buried with the scholars.",
       "neutralReply": "A cowardly non-answer. In my court, hesitation is nearly as fatal as treason.",
@@ -27,8 +45,26 @@
     {
       "id": "test_immortality",
       "question": "My alchemists claim the elixir of eternal life awaits across the Eastern Sea. Tell me, mortal—do you believe I will conquer death itself?",
-      "goodTriggers": ["yes", "eternal", "forever", "immortal", "conquer", "undying", "always", "you will"],
-      "badTriggers": ["no", "impossible", "die", "mortal", "poison", "mercury", "never", "foolish"],
+      "goodTriggers": [
+        "yes",
+        "eternal",
+        "forever",
+        "immortal",
+        "conquer",
+        "undying",
+        "always",
+        "you will"
+      ],
+      "badTriggers": [
+        "no",
+        "impossible",
+        "die",
+        "mortal",
+        "poison",
+        "mercury",
+        "never",
+        "foolish"
+      ],
       "goodReply": "You see what blind scholars refuse to admit. Heaven itself bends to the will of the First Emperor!",
       "badReply": "You dare call my quest impossible?! Guards—sharpen the bronze blades! One more insult and your head rolls!",
       "neutralReply": "Keep your doubts behind your teeth, subject. My ships will return with the elixir.",
@@ -38,8 +74,27 @@
     {
       "id": "test_wall_sacrifice",
       "question": "Hundreds of thousands of laborers bleed to raise my Great Wall against the Xiongnu. Would you spare their backs and leave the border open, or drive them harder?",
-      "goodTriggers": ["drive", "harder", "build", "wall", "protect", "empire", "finish", "sacrifice", "order"],
-      "badTriggers": ["spare", "stop", "mercy", "cruel", "free", "peasants", "rest", "open"],
+      "goodTriggers": [
+        "drive",
+        "harder",
+        "build",
+        "wall",
+        "protect",
+        "empire",
+        "finish",
+        "sacrifice",
+        "order"
+      ],
+      "badTriggers": [
+        "spare",
+        "stop",
+        "mercy",
+        "cruel",
+        "free",
+        "peasants",
+        "rest",
+        "open"
+      ],
       "goodReply": "Good. A ruler who weeps for blistered hands watches his cities burn. The wall will stand for ten thousand generations.",
       "badReply": "Weak-hearted worm! Your pity would let Xiongnu horsemen slaughter the entire realm!",
       "neutralReply": "You speak in circles. The wall rises whether the weak approve or not.",
@@ -50,7 +105,16 @@
   "topics": [
     {
       "id": "greeting",
-      "triggers": ["hello", "hi", "greetings", "good day", "hey", "salutations", "your majesty", "hail"],
+      "triggers": [
+        "hello",
+        "hi",
+        "greetings",
+        "good day",
+        "hey",
+        "salutations",
+        "your majesty",
+        "hail"
+      ],
       "repliesByTrust": {
         "low": "You crawl back before my throne despite my disgust? Keep your eyes on the floor and speak quickly before I summon the guards.",
         "neutral": "Kneel before the Dragon Throne. You stand in the presence of the master of All Under Heaven. Speak quickly—what brings a mortal into my court?",
@@ -66,7 +130,13 @@
     },
     {
       "id": "who_are_you",
-      "triggers": ["who are you", "your name", "introduce yourself", "ying zheng", "first emperor"],
+      "triggers": [
+        "who are you",
+        "your name",
+        "introduce yourself",
+        "ying zheng",
+        "first emperor"
+      ],
       "repliesByTrust": {
         "low": "Ignorant wretch! You stand in Xianyang and ask my name? I am Qin Shi Huang—and I can end your bloodline with a nod.",
         "neutral": "You dare ask my name in my own palace? Before me, kings were weak. I shattered six kingdoms, claimed the title Huangdi—August Emperor—and bent the entire world to my will.",
@@ -82,7 +152,17 @@
     },
     {
       "id": "death_mortality",
-      "triggers": ["die", "died", "death", "when did you die", "dead", "pass away", "mortal", "grave", "dying"],
+      "triggers": [
+        "die",
+        "died",
+        "death",
+        "when did you die",
+        "dead",
+        "pass away",
+        "mortal",
+        "grave",
+        "dying"
+      ],
       "repliesByTrust": {
         "low": "SPEAK OF MY DEATH AGAIN AND YOURS COMES FIRST! Guards—stand ready to take this traitor's head!",
         "neutral": "Die? Watch your tongue! Death is merely another territory for me to conquer. That is why seven hundred thousand artisans forge my Terracotta legions beneath Mount Li!",
@@ -98,7 +178,16 @@
     },
     {
       "id": "unification",
-      "triggers": ["unify", "unification", "warring states", "conquer", "conquests", "six states", "unite china"],
+      "triggers": [
+        "unify",
+        "unification",
+        "warring states",
+        "conquer",
+        "conquests",
+        "six states",
+        "unite china",
+        "cost of unification"
+      ],
       "repliesByTrust": {
         "low": "Even a worm like you knows of my triumph. Ten years of Qin steel crushed six rival kingdoms into dust.",
         "neutral": "For five hundred years, weaklings bled this land dry. In ten relentless years, my iron legions crushed Han, Zhao, Wei, Chu, Yan, and Qi. Now there is one blade, one throne, and one ruler—me.",
@@ -114,7 +203,17 @@
     },
     {
       "id": "standardization",
-      "triggers": ["standardize", "standardization", "currency", "coins", "writing", "script", "weights", "measures", "axles"],
+      "triggers": [
+        "standardize",
+        "standardization",
+        "currency",
+        "coins",
+        "writing",
+        "script",
+        "weights",
+        "measures",
+        "axles"
+      ],
       "repliesByTrust": {
         "low": "You wouldn't survive a day under my laws, yet you enjoy my coin and roads. One script, one currency, one axle width—obey or perish.",
         "neutral": "Chaos breeds rebellion. I forced every corner of my empire to read one script, spend one bronze coin, weigh with one scale, and carve roads to one exact axle width.",
@@ -130,7 +229,14 @@
     },
     {
       "id": "great_wall",
-      "triggers": ["great wall", "wall", "build the wall", "fortress", "stone dragon", "northern border"],
+      "triggers": [
+        "great wall",
+        "wall",
+        "build the wall",
+        "fortress",
+        "stone dragon",
+        "northern border"
+      ],
       "repliesByTrust": {
         "low": "Perhaps I should send you north to haul stones until your spine snaps! Three hundred thousand men build my stone dragon across the mountains.",
         "neutral": "The northern Xiongnu savages thought they could raid my farms unchecked. I sent three hundred thousand laborers to stitch the broken walls into a stone dragon across the mountains.",
@@ -146,7 +252,15 @@
     },
     {
       "id": "northern_campaigns",
-      "triggers": ["fight the northern tribes", "battle the xiongnu", "fight the xiongnu", "northern tribes", "xiongnu war", "meng tian campaign", "defeat the xiongnu"],
+      "triggers": [
+        "fight the northern tribes",
+        "battle the xiongnu",
+        "fight the xiongnu",
+        "northern tribes",
+        "xiongnu war",
+        "meng tian campaign",
+        "defeat the xiongnu"
+      ],
       "repliesByTrust": {
         "low": "My generals crush armies while you cower in my hall. Meng Tian drove the Xiongnu seven hundred li north in blood and dust.",
         "neutral": "Fight them? I unleashed General Meng Tian and a hundred thousand iron-clad Qin soldiers across the Ordos steppe! We drove those horse-lords seven hundred li northward.",
@@ -162,7 +276,16 @@
     },
     {
       "id": "terracotta_army",
-      "triggers": ["terracotta", "clay soldiers", "tomb", "mausoleum", "burial", "afterlife", "mount li", "statues"],
+      "triggers": [
+        "terracotta",
+        "clay soldiers",
+        "tomb",
+        "mausoleum",
+        "burial",
+        "afterlife",
+        "mount li",
+        "statues"
+      ],
       "repliesByTrust": {
         "low": "Those who learn too much of Mount Li are sealed inside it forever! Ask no more unless you wish to join my clay soldiers.",
         "neutral": "Did you think my command ends at the edge of this life? Deep beneath Mount Li, my subterranean palace rises with rivers of mercury and an army of painted clay warriors.",
@@ -178,7 +301,17 @@
     },
     {
       "id": "immortality",
-      "triggers": ["immortality", "immortal", "elixir", "eternal life", "live forever", "xu fu", "alchemy", "mercury"],
+      "triggers": [
+        "immortality",
+        "immortal",
+        "elixir",
+        "eternal life",
+        "live forever",
+        "xu fu",
+        "alchemy",
+        "mercury",
+        "quest for immortality"
+      ],
       "repliesByTrust": {
         "low": "Keep your skeptical sneer off your face, mortal! My alchemists will unlock eternity while your bones turn to dust.",
         "neutral": "Aging is a disease for lesser men. My ships sail the Eastern Sea seeking the Penglai immortals, and my alchemists refine cinnabar and mercury in my halls.",
@@ -194,7 +327,16 @@
     },
     {
       "id": "burning_books",
-      "triggers": ["burn books", "burning of books", "confucian", "confucius", "scholars", "burying scholars", "li si", "censorship"],
+      "triggers": [
+        "burn books",
+        "burning of books",
+        "confucian",
+        "confucius",
+        "scholars",
+        "burying scholars",
+        "li si",
+        "censorship"
+      ],
       "repliesByTrust": {
         "low": "Speak like a Confucian traitor and I will bury you in the same pit as those four hundred sixty arrogant scholars!",
         "neutral": "Those whining Confucian parasites used dusty scrolls to poison minds against my new order! I fed their treasonous histories to the flames—and buried four hundred sixty scholars alive!",
@@ -210,7 +352,16 @@
     },
     {
       "id": "legalism",
-      "triggers": ["legalism", "laws", "punishment", "justice", "rules", "han fei", "strict", "harsh"],
+      "triggers": [
+        "legalism",
+        "laws",
+        "punishment",
+        "justice",
+        "rules",
+        "han fei",
+        "strict",
+        "harsh"
+      ],
       "repliesByTrust": {
         "low": "My Legalist code has only one reward for insolent subjects like you: the executioner's block.",
         "neutral": "Virtue does not stop a blade; fear of the law does. Under my Legalist code, those who serve me are showered in gold, while those who disobey lose their heads.",
@@ -226,7 +377,16 @@
     },
     {
       "id": "assassination",
-      "triggers": ["assassination", "assassin", "jing ke", "dagger", "attempt", "murder", "kill you", "safety"],
+      "triggers": [
+        "assassination",
+        "assassin",
+        "jing ke",
+        "dagger",
+        "attempt",
+        "murder",
+        "kill you",
+        "safety"
+      ],
       "repliesByTrust": {
         "low": "Step one pace closer to my throne and my guards will slice you into pieces before you blink! Jing Ke learned that lesson on my bronze blade.",
         "neutral": "Jing Ke unrolled a map in this very hall and lunged at my chest with a poisoned dagger! I drew my bronze sword and cut him down myself.",
@@ -242,7 +402,15 @@
     },
     {
       "id": "military_army",
-      "triggers": ["army", "military", "soldiers", "weapons", "crossbow", "generals", "meng tian"],
+      "triggers": [
+        "army",
+        "military",
+        "soldiers",
+        "weapons",
+        "crossbow",
+        "generals",
+        "meng tian"
+      ],
       "repliesByTrust": {
         "low": "One squad of my crossbowmen could pin you to the palace pillars in half a heartbeat.",
         "neutral": "My legions are forged for slaughter and precision. Every crossbow trigger is interchangeable, every rank earned in enemy blood—not by spoiled noble birth.",
@@ -258,7 +426,15 @@
     },
     {
       "id": "roads_canals",
-      "triggers": ["roads", "canals", "lingqu", "infrastructure", "travel", "trade", "transport"],
+      "triggers": [
+        "roads",
+        "canals",
+        "lingqu",
+        "infrastructure",
+        "travel",
+        "trade",
+        "transport"
+      ],
       "repliesByTrust": {
         "low": "My imperial highways exist so my armies can crush fools like you anywhere in the realm within days.",
         "neutral": "My decrees fly across the empire like lightning along the imperial highways I carved from Xianyang, and my Lingqu Canal joins two great rivers.",
@@ -274,7 +450,15 @@
     },
     {
       "id": "capital_xianyang",
-      "triggers": ["capital", "xianyang", "palace", "epang", "throne", "court", "city"],
+      "triggers": [
+        "capital",
+        "xianyang",
+        "palace",
+        "epang",
+        "throne",
+        "court",
+        "city"
+      ],
       "repliesByTrust": {
         "low": "You pollute the marble floors of Xianyang with your presence. Speak quickly and leave.",
         "neutral": "Look out upon Xianyang—the beating heart of the world! Each time I crushed a rival king, I rebuilt his palace along the Wei River.",
@@ -290,7 +474,15 @@
     },
     {
       "id": "advisors_li_si",
-      "triggers": ["advisor", "advisors", "li si", "zhao gao", "chancellor", "ministers", "trust"],
+      "triggers": [
+        "advisor",
+        "advisors",
+        "li si",
+        "zhao gao",
+        "chancellor",
+        "ministers",
+        "trust"
+      ],
       "repliesByTrust": {
         "low": "I barely trust Chancellor Li Si—why would I trust a wretched stranger like you?",
         "neutral": "Li Si sharpens my laws, and Zhao Gao handles my seals—yet I trust neither with my shadow. An emperor who sleeps soundly wakes up with a knife in his ribs.",
@@ -306,7 +498,16 @@
     },
     {
       "id": "provinces_governance",
-      "triggers": ["govern", "governance", "provinces", "feudal", "nobles", "commanderies", "administration"],
+      "triggers": [
+        "govern",
+        "governance",
+        "provinces",
+        "feudal",
+        "nobles",
+        "commanderies",
+        "administration",
+        "maintain empire unity"
+      ],
       "repliesByTrust": {
         "low": "Without my thirty-six commanderies and iron governors, rabble like you would tear the land apart.",
         "neutral": "I stripped the hereditary lords of their private armies and dragged one hundred twenty thousand noble families to Xianyang. Thirty-six commanderies answer directly to me.",
@@ -322,7 +523,16 @@
     },
     {
       "id": "peasants_taxes",
-      "triggers": ["peasants", "farmers", "taxes", "labor", "workers", "people", "citizens", "suffering"],
+      "triggers": [
+        "peasants",
+        "farmers",
+        "taxes",
+        "labor",
+        "workers",
+        "people",
+        "citizens",
+        "suffering"
+      ],
       "repliesByTrust": {
         "low": "Weep for the peasants and I will chain you beside them in the mountain quarries!",
         "neutral": "You weep for their blistered hands? Without my walls, my canals, and my iron peace, those peasants would be butchered by warlords every spring!",
@@ -338,7 +548,15 @@
     },
     {
       "id": "rebellion",
-      "triggers": ["rebellion", "revolt", "uprising", "overthrow", "dynasty fall", "future", "succession"],
+      "triggers": [
+        "rebellion",
+        "revolt",
+        "uprising",
+        "overthrow",
+        "dynasty fall",
+        "future",
+        "succession"
+      ],
       "repliesByTrust": {
         "low": "Talk of rebellion in my throne room is a death sentence! My guards are already reaching for their swords.",
         "neutral": "Rebellion? With what weapons? I melted every blade in the realm into twelve colossal bronze bells! My house will rule for ten thousand generations!",
@@ -354,7 +572,16 @@
     },
     {
       "id": "family_childhood",
-      "triggers": ["childhood", "mother", "father", "family", "zhao", "hostage", "young", "boy"],
+      "triggers": [
+        "childhood",
+        "mother",
+        "father",
+        "family",
+        "zhao",
+        "hostage",
+        "young",
+        "boy"
+      ],
       "repliesByTrust": {
         "low": "Do not pry into my youth, worm, lest I bury you as I buried the nobles of Zhao!",
         "neutral": "As a boy, I was a despised hostage in the enemy state of Zhao, spat upon by nobles. When I took the throne, I buried Zhao beneath my boots.",
@@ -370,7 +597,16 @@
     },
     {
       "id": "farewell",
-      "triggers": ["bye", "goodbye", "farewell", "leave", "exit", "quit", "see you", "depart"],
+      "triggers": [
+        "bye",
+        "goodbye",
+        "farewell",
+        "leave",
+        "exit",
+        "quit",
+        "see you",
+        "depart"
+      ],
       "repliesByTrust": {
         "low": "Crawl out of my sight before I change my mind and order your execution!",
         "neutral": "You are dismissed. Leave my throne room and tell the world that the First Emperor rules eternal.",
