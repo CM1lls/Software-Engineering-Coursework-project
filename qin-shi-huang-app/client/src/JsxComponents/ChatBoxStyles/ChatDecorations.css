@@ -1,0 +1,40 @@
+/* Antique scrollbar styling */
+.chat-messages {
+  scrollbar-width: thin;
+  scrollbar-color: #806b3f #e5d4aa;
+}
+
+/* Chrome, Edge and Safari */
+.chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Scrollbar track */
+.chat-messages::-webkit-scrollbar-track {
+  background: #e5d4aa;
+  border-left: 1px solid #a38b5c;
+  border-right: 1px solid #a38b5c;
+}
+
+/* Scrollbar handle */
+.chat-messages::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to right,
+    #6b522d,
+    #b3975d,
+    #806b3f
+  );
+
+  border: 1px solid #49391e;
+  border-radius: 3px;
+}
+
+/* Hover effect */
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to right,
+    #806b3f,
+    #d0b477,
+    #9c7d43
+  );
+}

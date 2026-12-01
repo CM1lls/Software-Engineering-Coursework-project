@@ -1,5 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import './ChatBox.css';
+import './ChatBoxStyles/ChatBox.css';
+import './ChatBoxStyles/ChatMessages.css';
+import './ChatBoxStyles/ChatInput.css';
+import './ChatBoxStyles/ChatSuggestions.css';
+import './ChatBoxStyles/ChatDecorations.css';
+
 
 function ChatBox({ setTrustScore, setMood }) {
   const [input, setInput] = useState('');
@@ -89,12 +94,15 @@ function ChatBox({ setTrustScore, setMood }) {
     setInput(question);
   };
 
-  return (
-    <div className="chat-panel">
+
+return (
+  <div className="chat-panel">
+
+    <div className="scroll-content">
 
       {/* Chat heading */}
       <h2 className="chat-heading">
-        Message Qin Shi Huang
+        ❖Message Qin Shi Huang❖
       </h2>
 
       {/* Scrollable conversation */}
@@ -104,7 +112,9 @@ function ChatBox({ setTrustScore, setMood }) {
           <div
             key={index}
             className={`message ${
-              msg.sender === 'You' ? 'user-message' : 'emperor-message'
+              msg.sender === 'You'
+                ? 'user-message'
+                : 'emperor-message'
             }`}
           >
             <strong>{msg.sender}:</strong>
@@ -153,7 +163,9 @@ function ChatBox({ setTrustScore, setMood }) {
       </div>
 
     </div>
-  );
+  </div>
+);
+
 }
 
 export default ChatBox;

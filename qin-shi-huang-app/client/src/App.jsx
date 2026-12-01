@@ -55,7 +55,7 @@ export default function App() {
           {/* Palace heading */}
           <header className="palace-header">
             <div className="header-title">
-              <h1>QIN SHI HUANG'S PALACE</h1>
+              <h1>QIN SHI HUANG'S THRONE ROOM</h1>
             </div>
 
             <div className="header-decoration"></div>

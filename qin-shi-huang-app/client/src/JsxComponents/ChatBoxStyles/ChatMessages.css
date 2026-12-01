@@ -1,0 +1,66 @@
+/* Conversation */
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  background: transparent;
+}
+
+/* Messages */
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 90%;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  background: transparent;
+  border: none;
+}
+
+.message strong {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.message p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.emperor-message {
+  align-self: flex-start;
+  text-align: left;
+  color: #49391e;
+}
+
+.emperor-message strong {
+  color: #806b3f;
+}
+
+.user-message {
+  align-self: flex-end;
+  text-align: right;
+  color: #604b32;
+}
+
+.user-message strong {
+  color: #a17b42;
+}
+
+/* Loading message */
+.thinking {
+  color: #766448;
+  font-style: italic;
+  text-align: center;
+  font-size: 13px;
+}
