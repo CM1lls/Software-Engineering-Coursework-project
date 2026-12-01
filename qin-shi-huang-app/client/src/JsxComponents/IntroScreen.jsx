@@ -1,4 +1,3 @@
-
 import './IntroScreen.css';
 import Palace from '../assets/Palace.png';
 
