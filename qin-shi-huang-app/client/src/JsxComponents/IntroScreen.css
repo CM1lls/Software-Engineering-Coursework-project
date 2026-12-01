@@ -1,0 +1,96 @@
+/* Full-screen introduction */
+.intro-screen {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  background-image:
+    linear-gradient(
+      rgba(16, 14, 11, 0.35),
+      rgba(16, 14, 11, 0.65)
+    ),
+    url('../assets/Palace.png');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+
+  padding-bottom: 8vh;
+
+  overflow: hidden;
+}
+
+/* Enter button */
+.enter-button {
+  padding: 12px 55px;
+
+  background: rgba(16, 14, 11, 0.65);
+  border: 2px solid #b59a60;
+
+  color: #d8c18b;
+
+  font-family: Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.enter-button:hover {
+  background: #b59a60;
+  color: #100e0b;
+
+  box-shadow: 0 0 15px rgba(181, 154, 96, 0.5);
+}
+
+/* Click effect */
+.enter-button:active {
+  transform: scale(0.97);
+}
+
+
+/* Intro screen content */
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+
+  width: 100%;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Palace title */
+.intro-content h1 {
+  margin: 0;
+
+  color: #d8b96e;
+
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 5vw, 60px);
+  font-weight: normal;
+
+  letter-spacing: 6px;
+  text-align: center;
+
+  text-shadow: 2px 3px 8px #000000;
+}
+
+/* Decorative gold line */
+.intro-decoration {
+  width: min(450px, 75%);
+  height: 2px;
+
+  background: #b59a60;
+  box-shadow: 0 0 8px rgba(181, 154, 96, 0.5);
+}
