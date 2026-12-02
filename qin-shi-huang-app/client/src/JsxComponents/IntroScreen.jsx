@@ -23,7 +23,7 @@ export default function IntroScreen({ onEnter }) {
       <div className="intro-content">
 
         {/* Main title */}
-        <h1>QIN SHI HUANG'S PALACE</h1>
+        <h1>QIN SHI HUANG'S THRONE ROOM</h1>
 
         {/* Decorative gold divider */}
         <div className="intro-decoration"></div>
