@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import ChatBox from './JsxComponents/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
 import Portrait from './JsxComponents/Portrait';
-import Window from './JsxComponents/Window';
+import Frame from './JsxComponents/Frame';
 import EmperorDialogue from './JsxComponents/EmperorDialogue';
 import IntroScreen from './JsxComponents/IntroScreen';
 import TransitionScreen from './JsxComponents/TransitionScreen';
@@ -68,8 +68,8 @@ export default function App() {
             mood={mood}
           />
 
-          {/* Events / window display */}
-          <Window />
+          {/* Framed images display */}
+          <Frame />
 
           {/* Emperor portrait display */}
           <Portrait />

@@ -25,9 +25,9 @@ html, body, #root {
 
   grid-template-areas:
     "header header header "
-    "emperor chat events"
-    "trust chat events"
-    "dialogue chat  events";
+    "emperor chat framedimages"
+    "trust chat framedimages"
+    "dialogue chat  framedimages";
 
   gap: 6px;
 
@@ -125,8 +125,8 @@ html, body, #root {
 
     grid-template-areas:
       "header header"
-      "trust events"
-      "emperor events"
+      "trust framedimages"
+      "emperor framedimages"
       "emperor dialogue"
       "chat chat";
   }
