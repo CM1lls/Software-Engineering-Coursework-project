@@ -1,0 +1,85 @@
+
+/* Main scroll image */
+.chat-panel {
+  grid-area: chat;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  background-image: url('../../assets/Scroll.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: calc(50% + 2px) calc(50% - 2px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+  font-family: Georgia, serif;
+}
+
+/* Contents positioned over the pale centre */
+.scroll-content {
+  width: 68%;
+  height: 74%;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+  overflow: hidden;
+
+  border: none;
+  color: #332719;
+}
+
+/* Chat heading */
+.chat-heading {
+  flex-shrink: 0;
+  text-align: center;
+
+  font-family: Georgia, serif;
+  font-size: clamp(15px, 1.5vw, 23px);
+  font-weight: normal;
+  letter-spacing: 1px;
+
+  padding: 10px;
+  margin: 0;
+
+  /* Imperial styling */
+  color: #f1dfb5;
+
+  background: linear-gradient(
+    to bottom,
+    #806b3f,
+    #604b2d
+  );
+
+  border-top: 1px solid #b3975d;
+  border-bottom: 2px solid #49391e;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.2),
+    0 2px 4px rgba(73,57,30,0.25);
+
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Smaller screens */
+@media (max-width: 750px) {
+  .chat-panel {
+    min-height: 600px;
+  }
+
+  .scroll-content {
+    width: 74%;
+    height: 76%;
+  }
+
+  .chat-heading {
+    font-size: 18px;
+  }
+}

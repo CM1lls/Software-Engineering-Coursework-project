@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react';
 import ChatBox from './JsxComponents/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
 import Portrait from './JsxComponents/Portrait';
-import Window from './JsxComponents/Window';
+import Frame from './JsxComponents/Frame';
+import EmperorDialogue from './JsxComponents/EmperorDialogue';
 import IntroScreen from './JsxComponents/IntroScreen';
 import TransitionScreen from './JsxComponents/TransitionScreen';
 
@@ -16,6 +17,11 @@ export default function App() {
 
   const [trustScore, setTrustScore] = useState(50);
   const [mood, setMood] = useState('Regal');
+  const [imperialDialogue, setImperialDialogue] = useState({
+    text: '',
+    status: 'idle',
+    onRevealComplete: null,
+  });
 
   // Handle entering the palace
   const handleEnter = () => {
@@ -44,7 +50,7 @@ export default function App() {
 
     return () => clearTimeout(timer);
   }, [hasEntered]);
-
+  
   return (
     <>
       {!hasEntered ? (
@@ -52,43 +58,44 @@ export default function App() {
       ) : (
         <div className="palace-container">
 
+          {/* Palace heading */}
           <header className="palace-header">
             <div className="header-title">
-              <h1>QIN SHI HUANG'S PALACE</h1>
+              <h1>QIN SHI HUANG'S THRONE ROOM</h1>
             </div>
 
             <div className="header-decoration"></div>
           </header>
 
-          <section className="palace-left">
+          {/* Trust status display */}
+          <TrustStatus
+            trustScore={trustScore}
+            mood={mood}
+          />
 
-            <Window />
+          {/* Framed images display */}
+          <Frame />
 
-            <TrustStatus
-              trustScore={trustScore}
-              mood={mood}
-            />
+          {/* Emperor portrait display */}
+          <Portrait />
 
-            <Portrait />
+          {/* Emperor dialogue display */}
+          <EmperorDialogue
+            text={imperialDialogue.text}
+            status={imperialDialogue.status}
+            onRevealComplete={imperialDialogue.onRevealComplete}
+          />
 
-            <div className="translator">
-              Translator / Servant Placeholder
-            </div>
-
-          </section>
-
-          <section className="palace-right">
-            <ChatBox
-              setTrustScore={setTrustScore}
-              setMood={setMood}
-            />
-          </section>
-
+          {/* Chat display */}
+          <ChatBox
+            setTrustScore={setTrustScore}
+            setMood={setMood}
+            setImperialDialogue={setImperialDialogue}
+          />
         </div>
       )}
-
       <TransitionScreen active={transitioning} />
-
     </>
   );
+
 }

@@ -1,0 +1,69 @@
+/* Suggested questions */
+.suggestions {
+  flex-shrink: 0;
+
+  height: 105px;
+  min-height: 105px;
+  max-height: 105px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  padding: 6px;
+
+  background: transparent;
+  border: none;
+
+  overflow: hidden;
+}
+
+.suggestions span {
+  flex: 0 0 100%;
+
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+
+  color: #604b32;
+}
+
+.suggestions button {
+  padding: 5px 8px;
+
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  background: linear-gradient(
+    to bottom,
+    #c5a66b,
+    #a88b54
+  );
+
+  color: #332719;
+
+  border: 1px solid #806b3f;
+  border-radius: 3px;
+
+  font-family: Georgia, serif;
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+.suggestions button:hover {
+  background: linear-gradient(
+    to bottom,
+    #806b3f,
+    #604b2d
+  );
+
+  color: #fff3d5;
+  border-color: #49391e;
+}

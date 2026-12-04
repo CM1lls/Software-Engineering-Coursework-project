@@ -1,0 +1,141 @@
+.dialogue {
+  grid-area: dialogue;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  justify-self: center;
+  align-self: stretch;
+  padding: 12px 20px 24px;
+
+  background: #f6f1e7;
+  color: #1c1c1c;
+  border: 5px solid #59351f;
+  border-radius: 4px;
+
+  box-shadow:
+    inset 0 0 0 2px #b58a50,
+    inset 0 0 0 4px #76502e,
+    0 3px 6px rgba(0, 0, 0, 0.45);
+
+  background-clip: padding-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+.dialogue::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(128, 91, 48, 0.42);
+  pointer-events: none;
+}
+
+.dialogue-tag {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 4px;
+  padding: 3px 8px;
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  color: #fff8e9;
+  background: #9f2422;
+  border: 1px solid #6f1718;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.dialogue h3 {
+  position: relative;
+  margin: 0 0 5px;
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  color: #49391e;
+  flex-shrink: 0;
+}
+
+.dialogue-content {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 12px;
+}
+
+.dialogue-content p {
+  margin: 0;
+  line-height: 1.65;
+  color: #30291f;
+}
+
+.dialogue-content::-webkit-scrollbar {
+  display: none;                
+  width: 0;
+  height: 0;
+}
+
+.dialogue-mandarin {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  letter-spacing: 0.06em;
+}
+
+.dialogue-thinking,
+.dialogue-placeholder {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: 1.05rem;
+  color: #887451 !important;
+}
+
+.dialogue-thinking {
+  animation: imperial-pulse 1.4s ease-in-out infinite;
+}
+
+.dialogue-seal {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #9f2422;
+  border: 2px solid #9f2422;
+  border-radius: 3px;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: 1.05rem;
+  line-height: 1;
+  transform: rotate(-5deg);
+  opacity: 0.88;
+}
+
+@keyframes imperial-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialogue-thinking {
+    animation: none;
+  }
+}
+
+@media (max-width: 750px) {
+  .dialogue {
+    height: 150px;
+    min-height: 150px;
+    padding: 10px 16px 20px;
+  }
+
+  .dialogue h3 {
+    font-size: 1rem;
+  }
+}

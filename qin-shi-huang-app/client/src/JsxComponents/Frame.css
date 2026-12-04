@@ -1,6 +1,6 @@
 /* Background event window */
-.background-window {
-  grid-area: events;
+.frame {
+  grid-area: framedimages;
 
   width: 90%;
   height: 85%;
@@ -21,7 +21,7 @@
 }
 
 /* Window image */
-.background-window img {
+.frame img {
   width: 100%;
   height: 100%;
 

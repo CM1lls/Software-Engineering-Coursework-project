@@ -19,26 +19,6 @@
       "generatorProvider": "gemini:gemini-4-hydrogen",
       "verifierProvider": "groq:openai/gpt-oss-120b",
       "createdAt": "2026-11-24T17:23:31.913Z"
-    },
-    {
-      "id": "favorite_food",
-      "triggers": [
-        "whats your favourite food",
-        "favorite food query",
-        "what do you eat"
-      ],
-      "reply": "I feast on the finest roasted pheasant and rare jade‑infused wine, for only the elite may savor such delicacies. Any mortal who cannot match my palate shall be cast to the pits of my tomb.",
-      "trustDelta": 0,
-      "mood": "Arrogant",
-      "followUpOptions": [
-        "Demand his secret to immortality",
-        "Probe his next campaign against the Xiongnu",
-        "Ask about the construction of the Great Wall"
-      ],
-      "verifiedByLLM": true,
-      "generatorProvider": "groq:openai/gpt-oss-120b",
-      "verifierProvider": "groq:openai/gpt-oss-120b",
-      "createdAt": "2026-11-24T20:26:29.550Z"
     }
   ]
 }

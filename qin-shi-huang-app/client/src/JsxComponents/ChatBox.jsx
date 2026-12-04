@@ -1,157 +1,266 @@
-import { useState, useEffect, useRef } from 'react';
-import './ChatBox.css';
+import { useEffect, useRef, useState } from 'react';
+import './ChatBoxStyles/ChatBox.css';
+import './ChatBoxStyles/ChatMessages.css';
+import './ChatBoxStyles/ChatInput.css';
+import './ChatBoxStyles/ChatSuggestions.css';
+import './ChatBoxStyles/ChatDecorations.css';
 
-function ChatBox({ setTrustScore, setMood }) {
+const MIN_THINKING_TIME_MS = 850;
+const MANDARIN_TO_ENGLISH_PAUSE_MS = 650;
+const ENGLISH_CHARACTER_INTERVAL_MS = 22;
+
+/**
+ * Waits for a short, deliberate pause without blocking the browser.
+ *
+ * @param {number} duration - Delay in milliseconds.
+ * @returns {Promise<void>} Resolves after the delay.
+ */
+const wait = (duration) =>
+  new Promise((resolve) => window.setTimeout(resolve, duration));
+
+/**
+ * Chat interface for the museum visitor.
+ *
+ * The English response is displayed in the chat while its matching
+ * Mandarin version is revealed in the Emperor Dialogue panel.
+ *
+ * @param {Object} props - Component properties.
+ * @param {(score: number | ((previous: number) => number)) => void} props.setTrustScore
+ * @param {(mood: string) => void} props.setMood
+ * @param {(dialogue: { text: string, status: string, onRevealComplete?: () => void }) => void} props.setImperialDialogue
+ * @returns {JSX.Element}
+ */
+function ChatBox({
+  setTrustScore,
+  setMood,
+  setImperialDialogue,
+}) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([]);
-
   const [suggestions, setSuggestions] = useState([
     'Greetings, Your Majesty',
     'How did you conquer China?',
     'When will you die?',
   ]);
-
   const [loading, setLoading] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState(
+    'Qin Shi Huang is considering your words...'
+  );
+  const [typingMessage, setTypingMessage] = useState(null);
 
-  // Reference to the bottom of the chat history.
   const chatEndRef = useRef(null);
+  const messageIdRef = useRef(0);
+  const typingResolverRef = useRef(null);
 
-  // Automatically scroll down when a new message appears.
+  // Keep the newest conversation visible as messages are added or typed.
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, loading]);
 
-  // Send a message to the backend.
-  const sendMessage = async (e) => {
-    e.preventDefault();
+  // Animate the English translation after the Mandarin reveal has finished.
+  useEffect(() => {
+    if (!typingMessage) return undefined;
 
-    if (!input.trim() || loading) return;
+    const characters = Array.from(typingMessage.text);
+    let visibleCount = 0;
 
-    const userText = input;
-    const updatedMessages = [
-      ...messages,
-      { sender: 'You', text: userText }
-    ];
+    const timer = window.setInterval(() => {
+      visibleCount = Math.min(visibleCount + 2, characters.length);
+      const visibleText = characters.slice(0, visibleCount).join('');
 
+      setMessages((previous) =>
+        previous.map((message) =>
+          message.id === typingMessage.id
+            ? { ...message, text: visibleText }
+            : message
+        )
+      );
+
+      if (visibleCount >= characters.length) {
+        window.clearInterval(timer);
+        setTypingMessage(null);
+        typingResolverRef.current?.();
+        typingResolverRef.current = null;
+      }
+    }, ENGLISH_CHARACTER_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [typingMessage]);
+
+  /**
+   * Sends a visitor question and coordinates the bilingual response sequence.
+   *
+   * @param {React.FormEvent<HTMLFormElement>} event - Form submission event.
+   * @returns {Promise<void>}
+   */
+  const sendMessage = async (event) => {
+    event.preventDefault();
+
+    const userText = input.trim();
+    if (!userText || loading) return;
+
+    const userMessage = {
+      id: ++messageIdRef.current,
+      sender: 'You',
+      text: userText,
+    };
+
+    const updatedMessages = [...messages, userMessage];
     setMessages(updatedMessages);
     setInput('');
     setLoading(true);
+    setLoadingMessage('Qin Shi Huang is considering your words...');
+    setImperialDialogue({ text: '', status: 'thinking' });
 
     try {
-      const response = await fetch('http://localhost:5000/api/chat', {
+      // Start the request immediately, while ensuring the visitor sees
+      // a brief thinking pause even if the server responds very quickly.
+      const request = fetch('http://localhost:5000/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: userText,
-          history: updatedMessages,
+          history: updatedMessages.map(({ sender, text }) => ({ sender, text })),
         }),
       });
 
+      const [response] = await Promise.all([
+        request,
+        wait(MIN_THINKING_TIME_MS),
+      ]);
+
       if (!response.ok) {
-        throw new Error('Server responded with an error');
+        throw new Error(`Server responded with status ${response.status}`);
       }
 
       const data = await response.json();
 
-      // Add the Emperor's reply.
-      setMessages((prev) => [
-        ...prev,
-        { sender: 'Qin Shi Huang', text: data.reply },
-      ]);
-
-      // Update mood and imperial trust.
-      setMood(data.mood || 'Regal');
-
-      setTrustScore((prev) =>
-        Math.max(0, Math.min(100, prev + (data.trustDelta || 0)))
-      );
-
-      // Update suggested questions.
-      if (data.followUpOptions?.length > 0) {
-        setSuggestions(data.followUpOptions);
+      if (
+        typeof data.reply !== 'string' ||
+        !data.reply.trim() ||
+        typeof data.mandarinReply !== 'string' ||
+        !data.mandarinReply.trim()
+      ) {
+        throw new Error('The server response is missing its English or Mandarin dialogue.');
       }
 
-    } catch (err) {
-      console.error(err);
+      // Reveal the Mandarin response first, and wait for the panel to
+      // report that its character-by-character animation has completed.
+      await new Promise((resolve) => {
+        setImperialDialogue({
+          text: data.mandarinReply,
+          status: 'speaking',
+          onRevealComplete: resolve,
+        });
+      });
 
-      setMessages((prev) => [
-        ...prev,
-        { sender: 'Error', text: 'Failed to reach server.' },
+      // The Emperor has finished speaking; the English translation begins.
+      setLoadingMessage("Translating the Emperor's words...");
+
+      await wait(MANDARIN_TO_ENGLISH_PAUSE_MS);
+
+      // Add an empty message first, then let the typing effect fill it in.
+      const emperorMessage = {
+        id: ++messageIdRef.current,
+        sender: 'Qin Shi Huang',
+        text: '',
+      };
+      setMessages((previous) => [...previous, emperorMessage]);
+
+      await new Promise((resolve) => {
+        typingResolverRef.current = resolve;
+        setTypingMessage({
+          id: emperorMessage.id,
+          text: data.reply,
+        });
+      });
+
+      setMood(data.mood || 'Regal');
+      setTrustScore((previous) =>
+        Math.max(0, Math.min(100, previous + (data.trustDelta || 0)))
+      );
+
+      if (Array.isArray(data.followUpOptions) && data.followUpOptions.length > 0) {
+        setSuggestions(data.followUpOptions);
+      }
+    } catch (error) {
+      console.error('Unable to complete the Emperor dialogue:', error);
+      setImperialDialogue({ text: '', status: 'idle' });
+      setMessages((previous) => [
+        ...previous,
+        {
+          id: ++messageIdRef.current,
+          sender: 'Error',
+          text: 'The Emperor cannot be reached at this moment. Please try again.',
+        },
       ]);
-
     } finally {
       setLoading(false);
+      setLoadingMessage('Qin Shi Huang is considering your words...');
     }
   };
 
-  // Put a suggested question into the input box.
-  const selectSuggestion = (question) => {
-    setInput(question);
-  };
+  /**
+   * Places a suggested question into the input field.
+   *
+   * @param {string} question - Suggested visitor question.
+   */
+  const selectSuggestion = (question) => setInput(question);
 
   return (
     <div className="chat-panel">
+      <div className="scroll-content">
+        <h2 className="chat-heading">❖Message Qin Shi Huang❖</h2>
 
-      {/* Chat heading */}
-      <h2 className="chat-heading">
-        Message Qin Shi Huang
-      </h2>
+        <div className="chat-messages" aria-live="polite" aria-relevant="additions text">
+          {messages.map((message) => (
+            <div
+              key={message.id}
+              className={`message ${
+                message.sender === 'You' ? 'user-message' : 'emperor-message'
+              }`}
+            >
+              <strong>{message.sender}:</strong>
+              <p>{message.text}</p>
+            </div>
+          ))}
 
-      {/* Scrollable conversation */}
-      <div className="chat-messages">
+          {loading && (
+            <p className="thinking" role="status">
+              {loadingMessage}
+            </p>
+          )}
+          <div ref={chatEndRef} />
+        </div>
 
-        {messages.map((msg, index) => (
-          <div
-            key={index}
-            className={`message ${
-              msg.sender === 'You' ? 'user-message' : 'emperor-message'
-            }`}
-          >
-            <strong>{msg.sender}:</strong>
-            <p>{msg.text}</p>
-          </div>
-        ))}
-
-        {loading && (
-          <p className="thinking">
-            Qin Shi Huang is thinking...
-          </p>
-        )}
-
-        <div ref={chatEndRef} />
-      </div>
-
-      {/* Message input and send button */}
-      <form className="chat-form" onSubmit={sendMessage}>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Address the Emperor..."
-          disabled={loading}
-        />
-
-        <button type="submit" disabled={loading || !input.trim()}>
-          Send
-        </button>
-      </form>
-
-      {/* Suggested questions */}
-      <div className="suggestions">
-        <span>Suggested questions to ask:</span>
-
-        {suggestions.map((question, index) => (
-          <button
-            key={index}
-            type="button"
-            onClick={() => selectSuggestion(question)}
+        <form className="chat-form" onSubmit={sendMessage}>
+          <input
+            type="text"
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            placeholder="Address the Emperor..."
             disabled={loading}
-          >
-            {question}
+            aria-label="Message the Emperor"
+          />
+          <button type="submit" disabled={loading || !input.trim()}>
+            {loading ? 'Awaiting reply…' : 'Send'}
           </button>
-        ))}
-      </div>
+        </form>
 
+        <div className="suggestions">
+          <span>Suggested questions to ask:</span>
+          {suggestions.map((question) => (
+            <button
+              key={question}
+              type="button"
+              onClick={() => selectSuggestion(question)}
+              disabled={loading}
+            >
+              {question}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

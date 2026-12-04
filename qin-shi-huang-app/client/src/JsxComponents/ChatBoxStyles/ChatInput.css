@@ -1,0 +1,82 @@
+/* Input area */
+.chat-form {
+  display: flex;
+  gap: 5px;
+
+  flex-shrink: 0;
+  padding: 6px 8px;
+
+  background: transparent;
+  border: none;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 10px;
+
+  background: rgba(255, 250, 240, 0.65);
+  color: #49391e;
+
+  border: 1px solid #a88b54;
+  border-radius: 2px;
+
+  font-family: Georgia, serif;
+  font-size: 13px;
+  outline: none;
+
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.chat-form input:focus {
+  border-color: #604b32;
+  background: rgba(255, 250, 240, 0.9);
+}
+
+.chat-form input::placeholder {
+  color: #9b896c;
+  font-style: italic;
+}
+
+.chat-form button {
+  padding: 8px 16px;
+
+  background: linear-gradient(
+    to bottom,
+    #806b3f,
+    #604b2d
+  );
+
+  color: #f1dfb5;
+
+  border: 1px solid #49391e;
+  border-radius: 2px;
+
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-form button:hover:not(:disabled) {
+  background: linear-gradient(
+    to bottom,
+    #a88b54,
+    #806b3f
+  );
+
+  color: white;
+  box-shadow: 0 0 5px rgba(128, 107, 63, 0.4);
+}
+
+.chat-form button:hover {
+  background: #604b32;
+}
+
+.chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
