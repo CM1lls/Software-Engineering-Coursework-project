@@ -34,6 +34,7 @@ function ChatBox({
   setTrustScore,
   setMood,
   setImperialDialogue,
+  setPortraitState,
 }) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([]);
@@ -110,6 +111,7 @@ function ChatBox({
     setInput('');
     setLoading(true);
     setLoadingMessage('Qin Shi Huang is considering your words...');
+    setPortraitState('thinking');
     setImperialDialogue({ text: '', status: 'thinking' });
 
     try {
@@ -146,11 +148,19 @@ function ChatBox({
 
       // Reveal the Mandarin response first, and wait for the panel to
       // report that its character-by-character animation has completed.
+      // Switch to the talking portrait as the Mandarin response begins.
+      setPortraitState('talking');
+
       await new Promise((resolve) => {
         setImperialDialogue({
           text: data.mandarinReply,
           status: 'speaking',
-          onRevealComplete: resolve,
+
+          // Return to neutral once the Mandarin typing animation finishes.
+          onRevealComplete: () => {
+            setPortraitState('neutral');
+            resolve();
+          },
         });
       });
 
@@ -185,6 +195,7 @@ function ChatBox({
       }
     } catch (error) {
       console.error('Unable to complete the Emperor dialogue:', error);
+      setPortraitState('neutral');
       setImperialDialogue({ text: '', status: 'idle' });
       setMessages((previous) => [
         ...previous,
@@ -195,6 +206,7 @@ function ChatBox({
         },
       ]);
     } finally {
+      setPortraitState('neutral');
       setLoading(false);
       setLoadingMessage('Qin Shi Huang is considering your words...');
     }

@@ -11,12 +11,16 @@ import TransitionScreen from './JsxComponents/TransitionScreen';
 import './App.css';
 
 export default function App() {
-
+  // State to track whether the user has entered/is entering the palace
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
-
+  // State to track the Emperor's trust score and mood
   const [trustScore, setTrustScore] = useState(50);
   const [mood, setMood] = useState('Regal');
+  // State to track the Emperor's current portrait expression.
+  const [portraitState, setPortraitState] = useState('neutral');
+
+  // SState to track the Emperor's current dialogue text and status.
   const [imperialDialogue, setImperialDialogue] = useState({
     text: '',
     status: 'idle',
@@ -77,7 +81,7 @@ export default function App() {
           <Frame />
 
           {/* Emperor portrait display */}
-          <Portrait />
+          <Portrait state={portraitState} />
 
           {/* Emperor dialogue display */}
           <EmperorDialogue
@@ -91,6 +95,7 @@ export default function App() {
             setTrustScore={setTrustScore}
             setMood={setMood}
             setImperialDialogue={setImperialDialogue}
+            setPortraitState={setPortraitState}
           />
         </div>
       )}
