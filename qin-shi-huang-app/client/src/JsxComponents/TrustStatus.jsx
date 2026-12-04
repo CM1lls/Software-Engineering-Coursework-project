@@ -1,5 +1,5 @@
 
-import './TrustStatus.css';
+import '../StyleSheets/TrustStatus.css';
 
 function TrustStatus({ trustScore, mood }) {
 

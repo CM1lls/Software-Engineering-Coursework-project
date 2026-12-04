@@ -1,4 +1,4 @@
-import './IntroScreen.css';
+import '../StyleSheets/IntroScreen.css';
 import Palace from '../assets/Palace.png';
 
 // Display the introductory title screen.

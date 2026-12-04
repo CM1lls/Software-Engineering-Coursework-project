@@ -1,5 +1,5 @@
 import Neutral from '../assets/Neutral.png';
-import './Portrait.css';
+import '../StyleSheets/Portrait.css';
 
 export default function Portrait() {
   return (
