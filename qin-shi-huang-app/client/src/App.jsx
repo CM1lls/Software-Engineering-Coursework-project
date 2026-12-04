@@ -17,6 +17,11 @@ export default function App() {
 
   const [trustScore, setTrustScore] = useState(50);
   const [mood, setMood] = useState('Regal');
+  const [imperialDialogue, setImperialDialogue] = useState({
+    text: '',
+    status: 'idle',
+    onRevealComplete: null,
+  });
 
   // Handle entering the palace
   const handleEnter = () => {
@@ -75,12 +80,17 @@ export default function App() {
           <Portrait />
 
           {/* Emperor dialogue display */}
-          <EmperorDialogue />
+          <EmperorDialogue
+            text={imperialDialogue.text}
+            status={imperialDialogue.status}
+            onRevealComplete={imperialDialogue.onRevealComplete}
+          />
 
           {/* Chat display */}
           <ChatBox
             setTrustScore={setTrustScore}
             setMood={setMood}
+            setImperialDialogue={setImperialDialogue}
           />
         </div>
       )}

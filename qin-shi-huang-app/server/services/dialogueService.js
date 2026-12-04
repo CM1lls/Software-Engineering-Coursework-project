@@ -120,6 +120,11 @@ const isValidDialogueDraft = (draft) => {
     draft.reply.trim().length > 0 &&
     draft.reply.length <= 2000;
 
+  const validMandarinReply =
+    typeof draft.mandarinReply === 'string' &&
+    draft.mandarinReply.trim().length > 0 &&
+    draft.mandarinReply.length <= 2000;
+
   const validTrustDelta =
     Number.isInteger(draft.trustDelta) &&
     draft.trustDelta >= -5 &&
@@ -145,6 +150,7 @@ const isValidDialogueDraft = (draft) => {
     validId &&
     validTriggers &&
     validReply &&
+    validMandarinReply &&
     validTrustDelta &&
     validMood &&
     validFollowUps

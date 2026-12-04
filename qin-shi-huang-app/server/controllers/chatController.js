@@ -1,4 +1,3 @@
-
 /**
  * @file ChatController.js
  * @description Handles incoming chat requests from the frontend.

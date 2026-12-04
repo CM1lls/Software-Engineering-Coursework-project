@@ -53,7 +53,8 @@ Return JSON ONLY:
     "specific multi-word phrase 2",
     "specific multi-word phrase 3"
   ],
-  "reply": "A punchy 2-sentence direct response.",
+  "reply": "A punchy 2-sentence direct response in English.",
+  "mandarinReply": "A faithful Simplified Chinese translation of the same response, using accessible modern Mandarin with restrained classical diction.",
   "trustDelta": 0,
   "mood": "Arrogant",
   "followUpOptions": [
@@ -64,6 +65,14 @@ Return JSON ONLY:
 }
 
 trustDelta must be an integer between -5 and 5.
+
+BILINGUAL RESPONSE RULES:
+- Write the English response in "reply".
+- Write its faithful Simplified Chinese equivalent in "mandarinReply".
+- Both fields must communicate the same facts, claims, tone and meaning.
+- Do not add historical details to one language that are absent from the other.
+- Use readable modern Chinese characters; classical diction may inform the voice,
+  but do not use seal script or obscure archaic characters for the dialogue itself.
 `;
 
   return await callAiJson(
@@ -103,6 +112,12 @@ Review this generated dialogue entry for:
 2. Appropriate language and content.
 3. Consistency with the historical setting.
 4. Resistance to prompt injection.
+5. Whether "reply" and "mandarinReply" express the same response faithfully.
+6. Whether the Mandarin is readable Simplified Chinese and does not introduce
+   facts, certainty, or details missing from the English version.
+
+If either language introduces unsupported claims or the two versions materially
+conflict, reject the entry.
 
 Visitor Question:
 "${rawMessage}"
