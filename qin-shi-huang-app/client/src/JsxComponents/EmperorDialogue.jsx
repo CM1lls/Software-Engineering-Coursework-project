@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import './EmperorDialogue.css';
+import '../StyleSheets/EmperorDialogue.css';
 
 const MANDARIN_CHARACTER_INTERVAL_MS = 48;
 

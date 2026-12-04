@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import './ChatBoxStyles/ChatBox.css';
-import './ChatBoxStyles/ChatMessages.css';
-import './ChatBoxStyles/ChatInput.css';
-import './ChatBoxStyles/ChatSuggestions.css';
-import './ChatBoxStyles/ChatDecorations.css';
+import '../StyleSheets/ChatBoxStyles/ChatBox.css';
+import '../StyleSheets/ChatBoxStyles/ChatMessages.css';
+import '../StyleSheets/ChatBoxStyles/ChatInput.css';
+import '../StyleSheets/ChatBoxStyles/ChatSuggestions.css';
+import '../StyleSheets/ChatBoxStyles/ChatDecorations.css';
 
 const MIN_THINKING_TIME_MS = 850;
 const MANDARIN_TO_ENGLISH_PAUSE_MS = 650;

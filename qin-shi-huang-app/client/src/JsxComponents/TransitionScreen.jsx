@@ -1,4 +1,4 @@
-import './TransitionScreen.css';
+import '../StyleSheets/TransitionScreen.css';
 
 export default function TransitionScreen({ active }) {
   return (

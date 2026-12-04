@@ -1,5 +1,5 @@
 import FrameImage from '../assets/FrameImage.png';
-import './Frame.css';
+import '../StyleSheets/Frame.css';
 
 export default function Frame() {
   return (
