@@ -27,6 +27,10 @@ function ChatBox({
   setPortraitState,
   setIsDead,
   isDead,
+  hasMaxTrust,
+  setHasMaxTrust,
+  onMaxTrustAchieved,
+  isAchievementOpen,
 }) {
   // Retrieve the chat state and actions from the custom hook.
   const {
@@ -47,6 +51,9 @@ function ChatBox({
     setPortraitState,
     setIsDead,
     isDead,
+    hasMaxTrust,
+    setHasMaxTrust,
+    onMaxTrustAchieved,
   });
 
   return (
@@ -67,6 +74,7 @@ function ChatBox({
           sendMessage={sendMessage}
           loading={loading}
           isDead={isDead}
+          isAchievementOpen={isAchievementOpen}
         />
 
         <ChatSuggestions
@@ -74,6 +82,7 @@ function ChatBox({
           onSelectSuggestion={selectSuggestion}
           loading={loading}
           isDead={isDead}
+          isAchievementOpen={isAchievementOpen}
         />
       </div>
     </div>

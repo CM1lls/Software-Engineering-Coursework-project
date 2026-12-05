@@ -8,6 +8,7 @@ import EmperorDialogue from './JsxComponents/EmperorDialogue';
 import IntroScreen from './JsxComponents/IntroScreen';
 import TransitionScreen from './JsxComponents/TransitionScreen';
 import DeathScreen from './JsxComponents/DeathScreen';
+import AchievementScreen from './JsxComponents/AchievementScreen';
 
 import './App.css';
 
@@ -15,11 +16,20 @@ export default function App() {
   // States to track whether the user has entered/is entering the palace
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
+
   // States to track the Emperor's trust score and mood
   const [trustScore, setTrustScore] = useState(50);
   const [mood, setMood] = useState('Regal');
+
+  // Tracks whether the visitor has achieved maximum imperial trust.
+  const [hasMaxTrust, setHasMaxTrust] = useState(false);
+
+  // Controls the visibility of the maximum-trust achievement popup.
+  const [showMaxTrustAchievement, setShowMaxTrustAchievement] = useState(false);
+
   // State to track the Emperor's current portrait expression.
   const [portraitState, setPortraitState] = useState('idle');
+  
   // Tracks whether the visitor has been executed.
   const [isDead, setIsDead] = useState(false);  
 
@@ -90,6 +100,7 @@ export default function App() {
           <TrustStatus
             trustScore={trustScore}
             mood={mood}
+            hasMaxTrust={hasMaxTrust}
           />
 
           {/* Framed images display */}
@@ -114,6 +125,10 @@ export default function App() {
             setPortraitState={setPortraitState}
             setIsDead={setIsDead}
             isDead={isDead}
+            hasMaxTrust={hasMaxTrust}
+            setHasMaxTrust={setHasMaxTrust}
+            onMaxTrustAchieved={() => setShowMaxTrustAchievement(true)}
+            isAchievementOpen={showMaxTrustAchievement}
           />
         </div>
       )}
@@ -121,6 +136,12 @@ export default function App() {
 
       {/* Display the execution sequence when the visitor reaches zero trust. */}
       <DeathScreen active={isDead} />
+
+      {/* Display the imperial achievement when maximum trust is reached. */}
+      <AchievementScreen
+        active={showMaxTrustAchievement}
+        onContinue={() => setShowMaxTrustAchievement(false)}
+      />
     </>
   );
 

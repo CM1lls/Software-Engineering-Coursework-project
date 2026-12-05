@@ -27,6 +27,9 @@ const wait = (duration) =>
  * @param {Function} props.setPortraitState - Updates the Emperor's portrait.
  * @param {Function} props.setIsDead - Triggers the visitor death sequence.
  * @param {boolean} props.isDead - Whether the visitor has been executed.
+ * @param {boolean} props.hasMaxTrust - Whether maximum trust has been achieved.
+ * @param {Function} props.setHasMaxTrust - Records the maximum-trust achievement.
+ * @param {Function} props.onMaxTrustAchieved - Displays the achievement popup.
  * @returns {Object} Chat state, actions and scroll reference.
  */
 function useChat({
@@ -37,6 +40,9 @@ function useChat({
   setPortraitState,
   setIsDead,
   isDead,
+  hasMaxTrust,
+  setHasMaxTrust,
+  onMaxTrustAchieved,
 }) {
   // Chat interface state.
   const [input, setInput] = useState('');
@@ -183,19 +189,31 @@ function useChat({
       setMood(data.mood || 'Regal');
 
       // Calculate the resulting trust score, keeping it between 0 and 100.
+      // Once maximum trust is achieved, the score cannot change
       const trustDelta = Number(data.trustDelta ?? 0);
 
       const safeTrustDelta = Number.isFinite(trustDelta)
         ? trustDelta
         : 0;
 
-      const updatedTrustScore = Math.max(
-        0,
-        Math.min(100, trustScore + safeTrustDelta)
+      const updatedTrustScore =  hasMaxTrust
+      ? 100
+      : Math.max(0,Math.min(100, trustScore + safeTrustDelta)
       );
 
-      setTrustScore(updatedTrustScore);
+      // Record whether this response achieves maximum trust for the first time.
+      const reachedMaxTrust = !hasMaxTrust && updatedTrustScore === 100;
+      
+      // Only update trust score if it has not already been locked 
+      if (!hasMaxTrust) {
+        setTrustScore(updatedTrustScore);
+      }
 
+      // Permanently record the achievement 
+      if (reachedMaxTrust) {
+        setHasMaxTrust(true);
+      }
+      
       // Reveal the Mandarin response first, and wait for the panel to
       // report that its character-by-character animation has completed.
       setPortraitState('talking');
@@ -236,6 +254,15 @@ function useChat({
           text: data.reply,
         });
       });
+
+      // Display the maximum-trust achievement only after the
+      // Emperor's complete English response has finished appearing.
+      if (reachedMaxTrust) {
+        // Allow the visitor a moment to read the completed English translation.
+        await wait(1200);
+
+        onMaxTrustAchieved?.();
+      }
 
       // Execute the visitor if the Emperor's trust has reached zero.
       if (updatedTrustScore === 0) {

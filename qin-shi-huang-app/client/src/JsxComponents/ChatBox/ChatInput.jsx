@@ -15,6 +15,7 @@ function ChatInput({
   sendMessage,
   loading,
   isDead,
+  isAchievementOpen,
 }) {
   return (
     <form className="chat-form" onSubmit={sendMessage}>
@@ -23,13 +24,13 @@ function ChatInput({
         value={input}
         onChange={(event) => setInput(event.target.value)}
         placeholder="Address the Emperor..."
-        disabled={loading || isDead}
+        disabled={loading || isDead || isAchievementOpen}
         aria-label="Message the Emperor"
       />
 
       <button
         type="submit"
-        disabled={loading || isDead || !input.trim()}
+        disabled={loading || isDead || isAchievementOpen || !input.trim()}
       >
         {loading ? 'Awaiting reply…' : 'Send'}
       </button>

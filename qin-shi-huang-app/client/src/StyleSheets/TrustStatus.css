@@ -55,3 +55,67 @@
     width 0.5s ease,
     background-color 0.5s ease;
 }
+
+
+/* Trust score and imperial seal */
+.trust-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Imperial seal */
+.imperial-seal {
+  width: 27px;
+  height: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    145deg,
+    #f3d98e,
+    #c49338
+  );
+
+  border: 2px solid #8f6828;
+  border-radius: 5px;
+
+  color: #642d1c;
+  font-family: serif;
+  font-size: 17px;
+  font-weight: bold;
+
+  box-shadow:
+    0 0 6px rgba(229, 189, 101, 0.6),
+    inset 0 0 3px rgba(255, 255, 255, 0.5);
+
+  animation: imperial-seal-appear 0.7s ease-out;
+}
+
+/* Seal entrance animation */
+@keyframes imperial-seal-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-25deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.2) rotate(5deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .imperial-seal {
+    animation: none;
+  }
+}
+

@@ -13,6 +13,7 @@ function ChatSuggestions({
   onSelectSuggestion,
   loading,
   isDead,
+  isAchievementOpen,
 }) {
   return (
     <div className="suggestions">
@@ -23,7 +24,7 @@ function ChatSuggestions({
           key={question}
           type="button"
           onClick={() => onSelectSuggestion(question)}
-          disabled={loading || isDead}
+          disabled={loading || isDead || isAchievementOpen}
         >
           {question}
         </button>
