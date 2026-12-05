@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-import ChatBox from './JsxComponents/ChatBox';
+import ChatBox from './JsxComponents/ChatBox/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
 import Portrait from './JsxComponents/Portrait';
 import Frame from './JsxComponents/Frame';
@@ -16,7 +16,7 @@ export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
   // States to track the Emperor's trust score and mood
-  const [trustScore, setTrustScore] = useState(1);
+  const [trustScore, setTrustScore] = useState(50);
   const [mood, setMood] = useState('Regal');
   // State to track the Emperor's current portrait expression.
   const [portraitState, setPortraitState] = useState('idle');

@@ -1,9 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import '../StyleSheets/ChatBoxStyles/ChatBox.css';
-import '../StyleSheets/ChatBoxStyles/ChatMessages.css';
-import '../StyleSheets/ChatBoxStyles/ChatInput.css';
-import '../StyleSheets/ChatBoxStyles/ChatSuggestions.css';
-import '../StyleSheets/ChatBoxStyles/ChatDecorations.css';
 
 const MIN_THINKING_TIME_MS = 850;
 const MANDARIN_TO_ENGLISH_PAUSE_MS = 650;
@@ -19,18 +14,22 @@ const wait = (duration) =>
   new Promise((resolve) => window.setTimeout(resolve, duration));
 
 /**
- * Chat interface for the museum visitor.
+ * Manages the museum chat's state, API communication and response animations.
  *
- * The English response is displayed in the chat while its matching
- * Mandarin version is revealed in the Emperor Dialogue panel.
+ * The English response is displayed in the chat after the matching
+ * Mandarin response has finished appearing in the Emperor Dialogue panel.
  *
- * @param {Object} props - Component properties.
- * @param {(score: number | ((previous: number) => number)) => void} props.setTrustScore
- * @param {(mood: string) => void} props.setMood
- * @param {(dialogue: { text: string, status: string, onRevealComplete?: () => void }) => void} props.setImperialDialogue
- * @returns {JSX.Element}
+ * @param {Object} props - Hook configuration.
+ * @param {number} props.trustScore - Current visitor trust score.
+ * @param {Function} props.setTrustScore - Updates the visitor trust score.
+ * @param {Function} props.setMood - Updates the Emperor's mood.
+ * @param {Function} props.setImperialDialogue - Updates the Mandarin dialogue.
+ * @param {Function} props.setPortraitState - Updates the Emperor's portrait.
+ * @param {Function} props.setIsDead - Triggers the visitor death sequence.
+ * @param {boolean} props.isDead - Whether the visitor has been executed.
+ * @returns {Object} Chat state, actions and scroll reference.
  */
-function ChatBox({
+function useChat({
   trustScore,
   setTrustScore,
   setMood,
@@ -39,6 +38,7 @@ function ChatBox({
   setIsDead,
   isDead,
 }) {
+  // Chat interface state.
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([]);
   const [suggestions, setSuggestions] = useState([
@@ -50,15 +50,21 @@ function ChatBox({
   const [loadingMessage, setLoadingMessage] = useState(
     'Qin Shi Huang is considering your words...'
   );
+
+  // State used to control the English character-by-character animation.
   const [typingMessage, setTypingMessage] = useState(null);
 
+  // References used for scrolling, message IDs and animation completion.
   const chatEndRef = useRef(null);
   const messageIdRef = useRef(0);
   const typingResolverRef = useRef(null);
 
   // Keep the newest conversation visible as messages are added or typed.
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    chatEndRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'end',
+    });
   }, [messages, loading]);
 
   // Animate the English translation after the Mandarin reveal has finished.
@@ -118,6 +124,7 @@ function ChatBox({
     event.preventDefault();
 
     const userText = input.trim();
+
     if (!userText || loading || isDead) return;
 
     const userMessage = {
@@ -127,6 +134,7 @@ function ChatBox({
     };
 
     const updatedMessages = [...messages, userMessage];
+
     setMessages(updatedMessages);
     setInput('');
     setLoading(true);
@@ -142,7 +150,10 @@ function ChatBox({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: userText,
-          history: updatedMessages.map(({ sender, text }) => ({ sender, text })),
+          history: updatedMessages.map(({ sender, text }) => ({
+            sender,
+            text,
+          })),
         }),
       });
 
@@ -163,7 +174,9 @@ function ChatBox({
         typeof data.mandarinReply !== 'string' ||
         !data.mandarinReply.trim()
       ) {
-        throw new Error('The server response is missing its English or Mandarin dialogue.');
+        throw new Error(
+          'The server response is missing its English or Mandarin dialogue.'
+        );
       }
 
       // Update the visitor's relationship with the Emperor.
@@ -181,17 +194,12 @@ function ChatBox({
         Math.min(100, trustScore + safeTrustDelta)
       );
 
-      console.log('Trust score:', trustScore);
-      console.log('Trust change:', data.trustDelta);
-      console.log('Updated trust score:', updatedTrustScore);
-
       setTrustScore(updatedTrustScore);
 
       // Reveal the Mandarin response first, and wait for the panel to
       // report that its character-by-character animation has completed.
-      // Switch to the talking portrait as the Mandarin response begins.
       setPortraitState('talking');
-      setLoadingMessage("The Emperor is speaking...");
+      setLoadingMessage('The Emperor is speaking...');
 
       await new Promise((resolve) => {
         setImperialDialogue({
@@ -206,8 +214,6 @@ function ChatBox({
         });
       });
 
-
-
       // The Emperor has finished speaking; the English translation begins.
       setLoadingMessage("Translating the Emperor's words...");
 
@@ -219,16 +225,17 @@ function ChatBox({
         sender: 'Qin Shi Huang',
         text: '',
       };
+
       setMessages((previous) => [...previous, emperorMessage]);
 
       await new Promise((resolve) => {
         typingResolverRef.current = resolve;
+
         setTypingMessage({
           id: emperorMessage.id,
           text: data.reply,
         });
       });
-
 
       // Execute the visitor if the Emperor's trust has reached zero.
       if (updatedTrustScore === 0) {
@@ -240,14 +247,19 @@ function ChatBox({
         return;
       }
 
-
-      if (Array.isArray(data.followUpOptions) && data.followUpOptions.length > 0) {
+      // Display any follow-up questions returned by the server.
+      if (
+        Array.isArray(data.followUpOptions) &&
+        data.followUpOptions.length > 0
+      ) {
         setSuggestions(data.followUpOptions);
       }
     } catch (error) {
       console.error('Unable to complete the Emperor dialogue:', error);
+
       setPortraitState('idle');
       setImperialDialogue({ text: '', status: 'idle' });
+
       setMessages((previous) => [
         ...previous,
         {
@@ -270,62 +282,18 @@ function ChatBox({
    */
   const selectSuggestion = (question) => setInput(question);
 
-  return (
-    <div className="chat-panel">
-      <div className="scroll-content">
-        <h2 className="chat-heading">❖Message Qin Shi Huang❖</h2>
-
-        <div className="chat-messages" aria-live="polite" aria-relevant="additions text">
-          {messages.map((message) => (
-            <div
-              key={message.id}
-              className={`message ${
-                message.sender === 'You' ? 'user-message' : 'emperor-message'
-              }`}
-            >
-              <strong>{message.sender}:</strong>
-              <p>{message.text}</p>
-            </div>
-          ))}
-
-          {loading && (
-            <p className="thinking" role="status">
-              {loadingMessage}
-            </p>
-          )}
-          <div ref={chatEndRef} />
-        </div>
-
-        <form className="chat-form" onSubmit={sendMessage}>
-          <input
-            type="text"
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-            placeholder="Address the Emperor..."
-            disabled={loading || isDead}
-            aria-label="Message the Emperor"
-          />
-          <button type="submit" disabled={loading || isDead || !input.trim()}>
-            {loading ? 'Awaiting reply…' : 'Send'}
-          </button>
-        </form>
-
-        <div className="suggestions">
-          <span>Suggested questions to ask:</span>
-          {suggestions.map((question) => (
-            <button
-              key={question}
-              type="button"
-              onClick={() => selectSuggestion(question)}
-              disabled={loading || isDead}
-            >
-              {question}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+  // Expose only the state and functions required by the ChatBox component.
+  return {
+    input,
+    setInput,
+    messages,
+    suggestions,
+    loading,
+    loadingMessage,
+    chatEndRef,
+    sendMessage,
+    selectSuggestion,
+  };
 }
 
-export default ChatBox;
+export default useChat;
