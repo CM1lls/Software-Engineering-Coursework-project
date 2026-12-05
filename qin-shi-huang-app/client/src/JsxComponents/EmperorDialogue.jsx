@@ -65,7 +65,7 @@ export default function EmperorDialogue({
       aria-label="The Emperor's Mandarin dialogue"
     >
       <span className="dialogue-tag">IMPERIAL DECREE</span>
-      <h3>Words of the Emperor</h3>
+      <h3>Words of the Emperor:</h3>
 
       <div
         className="dialogue-content"

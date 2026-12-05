@@ -11,22 +11,34 @@ import TransitionScreen from './JsxComponents/TransitionScreen';
 import './App.css';
 
 export default function App() {
-  // State to track whether the user has entered/is entering the palace
+  // States to track whether the user has entered/is entering the palace
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
-  // State to track the Emperor's trust score and mood
+  // States to track the Emperor's trust score and mood
   const [trustScore, setTrustScore] = useState(50);
   const [mood, setMood] = useState('Regal');
   // State to track the Emperor's current portrait expression.
-  const [portraitState, setPortraitState] = useState('neutral');
+  const [portraitState, setPortraitState] = useState('idle');
 
-  // SState to track the Emperor's current dialogue text and status.
+  // State to track the Emperor's current dialogue text and status.
   const [imperialDialogue, setImperialDialogue] = useState({
     text: '',
     status: 'idle',
     onRevealComplete: null,
   });
 
+  // Determine the Emperor's expression from the visitor's trust score.
+  const trustExpression =
+    trustScore < 30
+      ? 'angry'
+      : trustScore > 70
+        ? 'pleased'
+        : 'neutral';
+
+  // Thinking and talking take priority over the trust-based expression.
+  const currentPortraitState =
+    portraitState === 'idle' ? trustExpression : portraitState;
+    
   // Handle entering the palace
   const handleEnter = () => {
     if (transitioning) return;
@@ -81,7 +93,7 @@ export default function App() {
           <Frame />
 
           {/* Emperor portrait display */}
-          <Portrait state={portraitState} />
+          <Portrait state={currentPortraitState} />
 
           {/* Emperor dialogue display */}
           <EmperorDialogue

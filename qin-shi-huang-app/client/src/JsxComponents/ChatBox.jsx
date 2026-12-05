@@ -146,10 +146,18 @@ function ChatBox({
         throw new Error('The server response is missing its English or Mandarin dialogue.');
       }
 
+      // Update the visitor's relationship with the Emperor.
+      setMood(data.mood || 'Regal');
+
+      setTrustScore((previous) =>
+        Math.max(0, Math.min(100, previous + (data.trustDelta || 0)))
+      );
+
       // Reveal the Mandarin response first, and wait for the panel to
       // report that its character-by-character animation has completed.
       // Switch to the talking portrait as the Mandarin response begins.
       setPortraitState('talking');
+      setLoadingMessage("The Emperor is speaking...");
 
       await new Promise((resolve) => {
         setImperialDialogue({
@@ -158,7 +166,7 @@ function ChatBox({
 
           // Return to neutral once the Mandarin typing animation finishes.
           onRevealComplete: () => {
-            setPortraitState('neutral');
+            setPortraitState('idle');
             resolve();
           },
         });
@@ -185,17 +193,13 @@ function ChatBox({
         });
       });
 
-      setMood(data.mood || 'Regal');
-      setTrustScore((previous) =>
-        Math.max(0, Math.min(100, previous + (data.trustDelta || 0)))
-      );
 
       if (Array.isArray(data.followUpOptions) && data.followUpOptions.length > 0) {
         setSuggestions(data.followUpOptions);
       }
     } catch (error) {
       console.error('Unable to complete the Emperor dialogue:', error);
-      setPortraitState('neutral');
+      setPortraitState('idle');
       setImperialDialogue({ text: '', status: 'idle' });
       setMessages((previous) => [
         ...previous,
@@ -206,7 +210,7 @@ function ChatBox({
         },
       ]);
     } finally {
-      setPortraitState('neutral');
+      setPortraitState('idle');
       setLoading(false);
       setLoadingMessage('Qin Shi Huang is considering your words...');
     }
