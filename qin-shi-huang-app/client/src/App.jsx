@@ -16,7 +16,7 @@ export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
   // States to track the Emperor's trust score and mood
-  const [trustScore, setTrustScore] = useState(50);
+  const [trustScore, setTrustScore] = useState(1);
   const [mood, setMood] = useState('Regal');
   // State to track the Emperor's current portrait expression.
   const [portraitState, setPortraitState] = useState('idle');

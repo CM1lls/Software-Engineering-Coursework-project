@@ -230,7 +230,6 @@ function ChatBox({
       });
 
 
-
       // Execute the visitor if the Emperor's trust has reached zero.
       if (updatedTrustScore === 0) {
         // Allow the visitor a moment to read the completed English translation.
