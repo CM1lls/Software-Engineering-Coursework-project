@@ -31,10 +31,13 @@ const wait = (duration) =>
  * @returns {JSX.Element}
  */
 function ChatBox({
+  trustScore,
   setTrustScore,
   setMood,
   setImperialDialogue,
   setPortraitState,
+  setIsDead,
+  isDead,
 }) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([]);
@@ -79,9 +82,26 @@ function ChatBox({
 
       if (visibleCount >= characters.length) {
         window.clearInterval(timer);
+
+        // Ensure the complete English translation is displayed.
+        setMessages((previous) =>
+          previous.map((message) =>
+            message.id === typingMessage.id
+              ? { ...message, text: typingMessage.text }
+              : message
+          )
+        );
+
         setTypingMessage(null);
-        typingResolverRef.current?.();
-        typingResolverRef.current = null;
+
+        // Resolve only after React has had an opportunity to render
+        // the completed translation.
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            typingResolverRef.current?.();
+            typingResolverRef.current = null;
+          });
+        });
       }
     }, ENGLISH_CHARACTER_INTERVAL_MS);
 
@@ -98,7 +118,7 @@ function ChatBox({
     event.preventDefault();
 
     const userText = input.trim();
-    if (!userText || loading) return;
+    if (!userText || loading || isDead) return;
 
     const userMessage = {
       id: ++messageIdRef.current,
@@ -149,9 +169,23 @@ function ChatBox({
       // Update the visitor's relationship with the Emperor.
       setMood(data.mood || 'Regal');
 
-      setTrustScore((previous) =>
-        Math.max(0, Math.min(100, previous + (data.trustDelta || 0)))
+      // Calculate the resulting trust score, keeping it between 0 and 100.
+      const trustDelta = Number(data.trustDelta ?? 0);
+
+      const safeTrustDelta = Number.isFinite(trustDelta)
+        ? trustDelta
+        : 0;
+
+      const updatedTrustScore = Math.max(
+        0,
+        Math.min(100, trustScore + safeTrustDelta)
       );
+
+      console.log('Trust score:', trustScore);
+      console.log('Trust change:', data.trustDelta);
+      console.log('Updated trust score:', updatedTrustScore);
+
+      setTrustScore(updatedTrustScore);
 
       // Reveal the Mandarin response first, and wait for the panel to
       // report that its character-by-character animation has completed.
@@ -171,6 +205,8 @@ function ChatBox({
           },
         });
       });
+
+
 
       // The Emperor has finished speaking; the English translation begins.
       setLoadingMessage("Translating the Emperor's words...");
@@ -192,6 +228,18 @@ function ChatBox({
           text: data.reply,
         });
       });
+
+
+
+      // Execute the visitor if the Emperor's trust has reached zero.
+      if (updatedTrustScore === 0) {
+        // Allow the visitor a moment to read the completed English translation.
+        await wait(1200);
+
+        console.log('Death sequence triggered');
+        setIsDead(true);
+        return;
+      }
 
 
       if (Array.isArray(data.followUpOptions) && data.followUpOptions.length > 0) {
@@ -255,10 +303,10 @@ function ChatBox({
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder="Address the Emperor..."
-            disabled={loading}
+            disabled={loading || isDead}
             aria-label="Message the Emperor"
           />
-          <button type="submit" disabled={loading || !input.trim()}>
+          <button type="submit" disabled={loading || isDead || !input.trim()}>
             {loading ? 'Awaiting reply…' : 'Send'}
           </button>
         </form>
@@ -270,7 +318,7 @@ function ChatBox({
               key={question}
               type="button"
               onClick={() => selectSuggestion(question)}
-              disabled={loading}
+              disabled={loading || isDead}
             >
               {question}
             </button>

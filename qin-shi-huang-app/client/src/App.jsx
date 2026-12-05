@@ -7,6 +7,7 @@ import Frame from './JsxComponents/Frame';
 import EmperorDialogue from './JsxComponents/EmperorDialogue';
 import IntroScreen from './JsxComponents/IntroScreen';
 import TransitionScreen from './JsxComponents/TransitionScreen';
+import DeathScreen from './JsxComponents/DeathScreen';
 
 import './App.css';
 
@@ -19,6 +20,8 @@ export default function App() {
   const [mood, setMood] = useState('Regal');
   // State to track the Emperor's current portrait expression.
   const [portraitState, setPortraitState] = useState('idle');
+  // Tracks whether the visitor has been executed.
+  const [isDead, setIsDead] = useState(false);  
 
   // State to track the Emperor's current dialogue text and status.
   const [imperialDialogue, setImperialDialogue] = useState({
@@ -72,7 +75,7 @@ export default function App() {
       {!hasEntered ? (
         <IntroScreen onEnter={handleEnter} />
       ) : (
-        <div className="palace-container">
+        <div className={`palace-container ${isDead ? 'death-shake' : ''}`}>
 
           {/* Palace heading */}
           <header className="palace-header">
@@ -104,14 +107,20 @@ export default function App() {
 
           {/* Chat display */}
           <ChatBox
+            trustScore={trustScore}
             setTrustScore={setTrustScore}
             setMood={setMood}
             setImperialDialogue={setImperialDialogue}
             setPortraitState={setPortraitState}
+            setIsDead={setIsDead}
+            isDead={isDead}
           />
         </div>
       )}
       <TransitionScreen active={transitioning} />
+
+      {/* Display the execution sequence when the visitor reaches zero trust. */}
+      <DeathScreen active={isDead} />
     </>
   );
 
