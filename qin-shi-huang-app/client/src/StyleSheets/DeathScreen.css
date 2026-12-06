@@ -1,0 +1,100 @@
+/* Full-screen overlay for the execution sequence. */
+.death-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #000000;
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+/* Activate the execution and fade-to-black animation. */
+.death-screen.active {
+  pointer-events: auto;
+  animation: death-fade 5.2s ease-in forwards;
+}
+
+/* Final message displayed after the screen becomes black. */
+.death-message {
+  width: min(90%, 650px);
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(15px);
+
+  animation: death-message-appear 0.9s ease-out 2.2s forwards;
+}
+
+.death-message h1 {
+  margin-bottom: 25px;
+
+  color: #c9ad78;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 4px;
+}
+
+.death-message p {
+  color: #d0d0d0;
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.8;
+}
+
+.death-divider {
+  width: 100px;
+  height: 2px;
+
+  margin: 35px auto;
+
+  background: #806b4d;
+}
+
+.death-message span {
+  color: #806b4d;
+  font-family: Georgia, serif;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+}
+
+/* Red flash followed by the transition to complete darkness. */
+@keyframes death-fade {
+  0% {
+    opacity: 0;
+    background: #000000;
+  }
+
+  15% {
+    opacity: 1;
+    background: #700000;
+  }
+
+  35% {
+    opacity: 1;
+    background: #000000;
+  }
+
+  100% {
+    opacity: 1;
+    background: #000000;
+  }
+}
+
+/* Reveal the final death message. */
+@keyframes death-message-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
