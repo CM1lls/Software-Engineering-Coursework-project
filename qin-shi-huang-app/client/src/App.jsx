@@ -96,25 +96,30 @@ export default function App() {
             <div className="header-decoration"></div>
           </header>
 
-          {/* Trust status display */}
-          <TrustStatus
-            trustScore={trustScore}
-            mood={mood}
-            hasMaxTrust={hasMaxTrust}
-          />
+          {/* Emperor portrait and overlay elements */}
+          <div className="emperor-panel">
+
+            {/* Full-column portrait background */}
+            <Portrait state={currentPortraitState} />
+
+            {/* Trust status displayed over the portrait */}
+            <TrustStatus
+              trustScore={trustScore}
+              mood={mood}
+              hasMaxTrust={hasMaxTrust}
+            />
+
+            {/* Mandarin dialogue displayed over the portrait */}
+            <EmperorDialogue
+              text={imperialDialogue.text}
+              status={imperialDialogue.status}
+              onRevealComplete={imperialDialogue.onRevealComplete}
+            />
+
+          </div>
 
           {/* Framed images display */}
           <Frame />
-
-          {/* Emperor portrait display */}
-          <Portrait state={currentPortraitState} />
-
-          {/* Emperor dialogue display */}
-          <EmperorDialogue
-            text={imperialDialogue.text}
-            status={imperialDialogue.status}
-            onRevealComplete={imperialDialogue.onRevealComplete}
-          />
 
           {/* Chat display */}
           <ChatBox

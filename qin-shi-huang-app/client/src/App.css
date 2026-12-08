@@ -21,13 +21,11 @@ html, body, #root {
 
   /* One grid controls the entire palace */
   grid-template-columns: 0.9fr 1.25fr 0.85fr;
-  grid-template-rows: 70px 1fr 0.25fr 0.5fr;
+  grid-template-rows: 105px minmax(0, 1fr);
 
   grid-template-areas:
-    "header header header "
-    "emperor chat framedimages"
-    "trust chat framedimages"
-    "dialogue chat  framedimages";
+  "header header header"
+  "emperor chat framedimages";
 
   gap: 6px;
 
@@ -87,6 +85,53 @@ html, body, #root {
   border-bottom: 1px solid #493c29;
 }
 
+/* Combined portrait and overlay container */
+.emperor-panel {
+  grid-area: emperor;
+
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+/* Position the trust display over the portrait */
+.emperor-panel .trust-status {
+  position: absolute;
+
+  top: 12px;
+  left: 5%;
+
+  width: 90%;
+
+  z-index: 2;
+
+  background: rgba(33, 24, 8, 0.65);
+  border: 1px solid #806b4d;
+  border-radius: 4px;
+}
+
+/* Position the Mandarin dialogue over the portrait */
+.emperor-panel .dialogue {
+  position: absolute;
+
+  bottom: 12px;
+  left: 7%;
+
+  width: 86%;
+  height: clamp(115px, 22%, 165px);
+  min-height: 0;
+
+  padding: 8px 14px 20px;
+  
+  z-index: 2;
+}
+
 /* Trust display */
 .trust {
   grid-area: trust;
@@ -97,13 +142,6 @@ html, body, #root {
 /* Emperor display */
 .emperor {
   grid-area: emperor;
-  min-width: 0;
-  min-height: 0;
-}
-
-/* Events display */
-.events {
-  grid-area: events;
   min-width: 0;
   min-height: 0;
 }
@@ -166,13 +204,11 @@ html, body, #root {
     padding: 12px;
 
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 80px auto auto auto auto;
+    grid-template-rows: 80px minmax(500px, auto) auto;
 
     grid-template-areas:
       "header header"
-      "trust framedimages"
       "emperor framedimages"
-      "emperor dialogue"
       "chat chat";
   }
 
@@ -180,17 +216,15 @@ html, body, #root {
     font-size: 28px;
   }
 
-  .trust,
-  .events {
+  /* Maintain enough space for the portrait and overlays */
+  .emperor-panel {
+    min-height: 500px;
+  }
+
+  /* Keep dialogue readable on smaller screens */
+  .emperor-panel .dialogue {
+    height: 32%;
     min-height: 150px;
-  }
-
-  .emperor {
-    min-height: 400px;
-  }
-
-  .translator {
-    min-height: 100px;
   }
 
   .chat-panel {

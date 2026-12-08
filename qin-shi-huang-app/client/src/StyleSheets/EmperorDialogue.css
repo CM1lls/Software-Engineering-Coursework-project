@@ -1,5 +1,4 @@
 .dialogue {
-  grid-area: dialogue;
   position: relative;
   width: 100%;
   height: 100%;
@@ -41,7 +40,7 @@
   display: inline-block;
   position: relative;
   margin-bottom: 4px;
-  padding: 3px 8px;
+  padding: 2px 8px;
   font-size: 0.65rem;
   letter-spacing: 1.5px;
   color: #fff8e9;
@@ -54,7 +53,7 @@
 .dialogue h3 {
   position: relative;
   margin: 0 0 5px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: normal;
   letter-spacing: 0.04em;
   color: #49391e;
@@ -72,7 +71,7 @@
 
 .dialogue-content p {
   margin: 0;
-  line-height: 1.65;
+  line-height: 1;
   color: #30291f;
 }
 
@@ -84,7 +83,7 @@
 
 .dialogue-mandarin {
   font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-size: clamp(0.95rem, 1.35vw, 1.2rem);
   letter-spacing: 0.06em;
 }
 

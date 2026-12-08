@@ -1,8 +1,6 @@
 
 /* Overall trust and mood container */
 .trust-status {
-  grid-area: trust;
-
   width: 75%;
   justify-self: center;
   align-self: end;
