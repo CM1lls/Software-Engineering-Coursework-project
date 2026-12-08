@@ -1,0 +1,88 @@
+{
+  "topics": [
+    {
+      "id": "greeting",
+      "triggers": ["hello", "hi", "greetings", "good day", "hey", "salutations", "your majesty", "hail"]
+    },
+    {
+      "id": "who_are_you",
+      "triggers": ["who are you", "your name", "introduce yourself", "ying zheng", "first emperor"]
+    },
+    {
+      "id": "death_mortality",
+      "triggers": ["die", "died", "death", "when did you die", "dead", "pass away", "mortal", "grave", "dying experience", "die without immortality"]
+    },
+    {
+      "id": "unification",
+      "triggers": ["unify", "unification", "warring states", "conquer", "conquests", "six states", "unite china"]
+    },
+    {
+      "id": "standardization",
+      "triggers": ["standardize", "standardization", "currency", "coins", "writing", "script", "weights", "measures", "axles"]
+    },
+    {
+      "id": "great_wall",
+      "triggers": ["great wall", "wall", "build the wall", "fortress", "stone dragon", "northern border"]
+    },
+    {
+      "id": "northern_campaigns",
+      "triggers": ["fight the northern tribes", "battle the xiongnu", "fight the xiongnu", "northern tribes", "xiongnu war", "meng tian campaign", "defeat the xiongnu"]
+    },
+    {
+      "id": "terracotta_army",
+      "triggers": ["terracotta", "clay soldiers", "tomb", "mausoleum", "burial", "afterlife", "mount li", "statues"]
+    },
+    {
+      "id": "immortality",
+      "triggers": ["immortality", "immortal", "elixir", "eternal life", "live forever", "xu fu", "alchemy", "mercury"]
+    },
+    {
+      "id": "burning_books",
+      "triggers": ["burn books", "burning of books", "confucian", "confucius", "scholars", "burying scholars", "li si", "censorship"]
+    },
+    {
+      "id": "legalism",
+      "triggers": ["legalism", "laws", "punishment", "justice", "rules", "han fei", "strict", "harsh"]
+    },
+    {
+      "id": "assassination",
+      "triggers": ["assassination", "assassin", "jing ke", "dagger", "attempt", "murder", "kill you", "safety"]
+    },
+    {
+      "id": "military_army",
+      "triggers": ["army", "military", "soldiers", "weapons", "crossbow", "generals", "meng tian"]
+    },
+    {
+      "id": "roads_canals",
+      "triggers": ["roads", "canals", "lingqu", "infrastructure", "travel", "trade", "transport"]
+    },
+    {
+      "id": "capital_xianyang",
+      "triggers": ["capital", "xianyang", "palace", "epang", "throne", "court", "city"]
+    },
+    {
+      "id": "advisors_li_si",
+      "triggers": ["advisor", "advisors", "li si", "zhao gao", "chancellor", "ministers", "trust"]
+    },
+    {
+      "id": "provinces_governance",
+      "triggers": ["govern", "governance", "provinces", "feudal", "nobles", "commanderies", "administration"]
+    },
+    {
+      "id": "peasants_taxes",
+      "triggers": ["peasants", "farmers", "taxes", "labor", "workers", "people", "citizens", "suffering"]
+    },
+    {
+      "id": "rebellion",
+      "triggers": ["rebellion", "revolt", "uprising", "overthrow", "dynasty fall", "future", "succession"]
+    },
+    {
+      "id": "family_childhood",
+      "triggers": ["childhood", "mother", "father", "family", "zhao", "hostage", "young", "boy"]
+    },
+    {
+      "id": "farewell",
+      "triggers": ["bye", "goodbye", "farewell", "leave", "exit", "quit", "see you", "depart"]
+    }
+  ]
+}

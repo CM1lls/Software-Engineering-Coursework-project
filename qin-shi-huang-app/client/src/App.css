@@ -21,7 +21,7 @@ html, body, #root {
 
   /* One grid controls the entire palace */
   grid-template-columns: 0.9fr 1.25fr 0.85fr;
-  grid-template-rows: 105px minmax(0, 1fr);
+  grid-template-rows: 75px minmax(0, 1fr);
 
   grid-template-areas:
   "header header header"
@@ -66,7 +66,7 @@ html, body, #root {
   color: #d8c18b;
 
   font-family: Georgia, serif;
-  font-size: clamp(24px, 3.2vw, 35px);
+  font-size: clamp(20px, 3.2vw, 35px);
   font-weight: normal;
 
   letter-spacing: 5px;
@@ -101,19 +101,25 @@ html, body, #root {
 }
 
 /* Position the trust display over the portrait */
+/* Trust bar positioned directly above the Mandarin dialogue */
 .emperor-panel .trust-status {
   position: absolute;
 
-  top: 12px;
-  left: 5%;
+  /* Align with the dialogue box */
+  left: 7%;
+  width: 86%;
 
-  width: 90%;
+  /* Position immediately above the dialogue */
+  top: auto;
+  bottom: calc(clamp(115px, 22%, 165px) + 20px);
 
   z-index: 2;
 
-  background: rgba(33, 24, 8, 0.65);
+  background: rgba(33, 24, 8, 0.75);
   border: 1px solid #806b4d;
   border-radius: 4px;
+
+  padding: 5px 8px;
 }
 
 /* Position the Mandarin dialogue over the portrait */
@@ -128,7 +134,7 @@ html, body, #root {
   min-height: 0;
 
   padding: 8px 14px 20px;
-  
+
   z-index: 2;
 }
 
@@ -221,13 +227,44 @@ html, body, #root {
     min-height: 500px;
   }
 
-  /* Keep dialogue readable on smaller screens */
+  /* Mobile Mandarin dialogue positioning */
   .emperor-panel .dialogue {
-    height: 32%;
-    min-height: 150px;
+    position: absolute;
+
+    left: 5%;
+    bottom: 12px;
+
+    width: 90%;
+    height: 130px;
+    min-height: 130px;
+
+    padding: 7px 12px 16px;
+
+    z-index: 2;
   }
 
   .chat-panel {
     min-height: 600px;
+  }
+
+    /* Mobile trust bar positioning */
+  .emperor-panel .trust-status {
+    position: absolute;
+
+    left: 5%;
+    width: 90%;
+
+    /* Keep it directly above the dialogue */
+    top: auto;
+    bottom: 155px;
+
+    z-index: 3;
+
+    /* Improve visibility against the portrait */
+    background: rgba(33, 24, 8, 0.92);
+    border: 1px solid #a88b54;
+    border-radius: 4px;
+
+    padding: 5px 8px;
   }
 }

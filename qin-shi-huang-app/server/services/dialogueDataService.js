@@ -1,37 +1,33 @@
 /**
  * @file dialogueDataService.js
- * @description Handles reading and writing dialogue data stored
- * in the application's JSON files.
+ * @description Handles reading, combining and writing dialogue
+ * data stored across four separate JSON files.
  *
- * This service separates file-system operations from the
- * conversation logic.
+ * Trigger phrases and responses are linked using topic IDs.
  */
 
 const fs = require('fs');
 const path = require('path');
 
+
 // ---------------------------------------------------------
 // FILE PATHS
 // ---------------------------------------------------------
 
-/**
- * Location of the original, manually curated dialogue data.
- *
- * @type {string}
- */
-const CORE_DATA_PATH = path.join(
-  __dirname,
-  '../data/dialogueData.json'
+const CORE_TRIGGERS_PATH = path.join(
+  __dirname, '../data/dialogueTriggers.json'
 );
 
-/**
- * Location of AI-generated and verified dialogue topics.
- *
- * @type {string}
- */
-const AI_DATA_PATH = path.join(
-  __dirname,
-  '../data/aiGeneratedData.json'
+const CORE_RESPONSES_PATH = path.join(
+  __dirname, '../data/dialogueResponses.json'
+);
+
+const AI_TRIGGERS_PATH = path.join(
+  __dirname, '../data/aiGeneratedTriggers.json'
+);
+
+const AI_RESPONSES_PATH = path.join(
+  __dirname, '../data/aiGeneratedResponses.json'
 );
 
 
@@ -42,27 +38,19 @@ const AI_DATA_PATH = path.join(
 /**
  * Reads and parses a JSON file.
  *
- * @param {string} filePath - Absolute path to the JSON file.
+ * @param {string} filePath - Path to the JSON file.
  * @returns {Object} Parsed JSON data.
- * @throws {Error} If the file cannot be read or parsed.
  */
 const readJson = (filePath) => {
-  const fileContents = fs.readFileSync(filePath, 'utf-8');
-
-  return JSON.parse(fileContents);
+  return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 };
 
 
 /**
- * Writes an object to a JSON file.
+ * Writes data to a JSON file.
  *
- * The file is formatted with two-space indentation
- * for readability.
- *
- * @param {string} filePath - Absolute path to the JSON file.
+ * @param {string} filePath - Path to the JSON file.
  * @param {Object} data - Data to save.
- * @returns {void}
- * @throws {Error} If the file cannot be written.
  */
 const writeJson = (filePath, data) => {
   fs.writeFileSync(
@@ -74,65 +62,121 @@ const writeJson = (filePath, data) => {
 
 
 // ---------------------------------------------------------
+// DATA COMBINATION
+// ---------------------------------------------------------
+
+/**
+ * Combines trigger and response records using their shared IDs.
+ *
+ * @param {Object} triggerData - Data containing triggers.
+ * @param {Object} responseData - Data containing responses.
+ * @returns {Array<Object>} Combined dialogue topics.
+ */
+const combineTopics = (triggerData, responseData) => {
+  if (
+    !Array.isArray(triggerData.topics) ||
+    !Array.isArray(responseData.topics)
+  ) {
+    throw new Error('Dialogue data has an invalid structure.');
+  }
+
+  return triggerData.topics.map((triggerTopic) => {
+    const responseTopic = responseData.topics.find(
+      (topic) => topic.id === triggerTopic.id
+    );
+
+    if (!responseTopic) {
+      throw new Error(
+        `Missing response for dialogue topic: ${triggerTopic.id}`
+      );
+    }
+
+    return {
+      ...responseTopic,
+      ...triggerTopic,
+    };
+  });
+};
+
+
+// ---------------------------------------------------------
 // DATA ACCESS FUNCTIONS
 // ---------------------------------------------------------
 
 /**
- * Loads the original dialogue database.
+ * Loads the core dialogue database.
  *
- * @returns {Object} Core dialogue data.
+ * @returns {Object} Combined core dialogue data.
  */
 const getCoreDialogueData = () => {
-  return readJson(CORE_DATA_PATH);
+  const triggerData = readJson(CORE_TRIGGERS_PATH);
+  const responseData = readJson(CORE_RESPONSES_PATH);
+
+  return {
+    topics: combineTopics(triggerData, responseData),
+    fallback: responseData.fallback,
+  };
 };
 
 
 /**
  * Loads the AI-generated dialogue database.
  *
- * @returns {Object} AI-generated dialogue data.
+ * @returns {Object} Combined AI dialogue data.
  */
 const getAiDialogueData = () => {
-  return readJson(AI_DATA_PATH);
+  const triggerData = readJson(AI_TRIGGERS_PATH);
+  const responseData = readJson(AI_RESPONSES_PATH);
+
+  return {
+    topics: combineTopics(triggerData, responseData),
+  };
 };
 
 
 /**
- * Saves changes to the original dialogue database.
+ * Saves updated core dialogue triggers.
  *
- * @param {Object} data - Updated core dialogue data.
- * @returns {void}
+ * @param {Object} data - Combined core dialogue data.
  */
 const saveCoreDialogueData = (data) => {
-  writeJson(CORE_DATA_PATH, data);
+  writeJson(CORE_TRIGGERS_PATH, {
+    topics: data.topics.map(({ id, triggers }) => ({
+      id,
+      triggers,
+    })),
+  });
 };
 
 
 /**
- * Saves changes to the AI-generated dialogue database.
+ * Adds a newly generated dialogue topic to the AI database.
  *
- * @param {Object} data - Updated AI dialogue data.
- * @returns {void}
- */
-const saveAiDialogueData = (data) => {
-  writeJson(AI_DATA_PATH, data);
-};
-
-
-/**
- * Adds a newly generated dialogue entry to the AI database.
- *
- * @param {Object} topic - Verified dialogue entry.
+ * @param {Object} topic - Verified dialogue topic.
  * @returns {Object} Updated AI dialogue data.
  */
 const addAiDialogueTopic = (topic) => {
-  const aiData = getAiDialogueData();
+  const triggerData = readJson(AI_TRIGGERS_PATH);
+  const responseData = readJson(AI_RESPONSES_PATH);
 
-  aiData.topics.push(topic);
+  // Prevent duplicate topic IDs.
+  if (triggerData.topics.some((entry) => entry.id === topic.id)) {
+    throw new Error(`AI dialogue topic already exists: ${topic.id}`);
+  }
 
-  saveAiDialogueData(aiData);
+  // Separate triggers from response information.
+  const { id, triggers, ...responseFields } = topic;
 
-  return aiData;
+  triggerData.topics.push({ id, triggers });
+  responseData.topics.push({ id, ...responseFields });
+
+  // Save each part to its respective file.
+  writeJson(AI_TRIGGERS_PATH, triggerData);
+  writeJson(AI_RESPONSES_PATH, responseData);
+
+  return {
+    topics: combineTopics(triggerData, responseData),
+  };
 };
 
 
@@ -144,6 +188,5 @@ module.exports = {
   getCoreDialogueData,
   getAiDialogueData,
   saveCoreDialogueData,
-  saveAiDialogueData,
   addAiDialogueTopic,
 };
