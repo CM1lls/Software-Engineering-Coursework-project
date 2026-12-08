@@ -20,8 +20,8 @@ html, body, #root {
   display: grid;
 
   /* One grid controls the entire palace */
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: 105px 1fr 0.25fr 0.5fr;
+  grid-template-columns: 0.9fr 1.25fr 0.85fr;
+  grid-template-rows: 70px 1fr 0.25fr 0.5fr;
 
   grid-template-areas:
     "header header header "
@@ -68,7 +68,7 @@ html, body, #root {
   color: #d8c18b;
 
   font-family: Georgia, serif;
-  font-size: clamp(24px, 3.2vw, 42px);
+  font-size: clamp(24px, 3.2vw, 35px);
   font-weight: normal;
 
   letter-spacing: 5px;
