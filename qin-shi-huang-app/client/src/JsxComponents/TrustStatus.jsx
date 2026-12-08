@@ -1,7 +1,6 @@
-
 import '../StyleSheets/TrustStatus.css';
 
-function TrustStatus({ trustScore, mood, hasMaxTrust }) {
+function TrustStatus({ trustScore, hasMaxTrust }) {
 
   // Determine trust bar colour
   const getTrustColour = () => {
@@ -16,11 +15,6 @@ function TrustStatus({ trustScore, mood, hasMaxTrust }) {
 
   return (
     <div className={`trust-status ${hasMaxTrust ? 'maximum-trust' : ''}`}>
-
-      {/* Current mood */}
-      <div className="mood-display">
-        <strong>Mood:</strong> {mood}
-      </div>
 
       {/* Imperial trust */}
       <div className="trust-display">

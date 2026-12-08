@@ -17,9 +17,8 @@ export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
 
-  // States to track the Emperor's trust score and mood
+  // States to track the Emperor's trust score
   const [trustScore, setTrustScore] = useState(50);
-  const [mood, setMood] = useState('Regal');
 
   // Tracks whether the visitor has achieved maximum imperial trust.
   const [hasMaxTrust, setHasMaxTrust] = useState(false);
@@ -105,7 +104,6 @@ export default function App() {
             {/* Trust status displayed over the portrait */}
             <TrustStatus
               trustScore={trustScore}
-              mood={mood}
               hasMaxTrust={hasMaxTrust}
             />
 
@@ -125,7 +123,6 @@ export default function App() {
           <ChatBox
             trustScore={trustScore}
             setTrustScore={setTrustScore}
-            setMood={setMood}
             setImperialDialogue={setImperialDialogue}
             setPortraitState={setPortraitState}
             setIsDead={setIsDead}

@@ -22,7 +22,6 @@ const wait = (duration) =>
  * @param {Object} props - Hook configuration.
  * @param {number} props.trustScore - Current visitor trust score.
  * @param {Function} props.setTrustScore - Updates the visitor trust score.
- * @param {Function} props.setMood - Updates the Emperor's mood.
  * @param {Function} props.setImperialDialogue - Updates the Mandarin dialogue.
  * @param {Function} props.setPortraitState - Updates the Emperor's portrait.
  * @param {Function} props.setIsDead - Triggers the visitor death sequence.
@@ -35,7 +34,6 @@ const wait = (duration) =>
 function useChat({
   trustScore,
   setTrustScore,
-  setMood,
   setImperialDialogue,
   setPortraitState,
   setIsDead,
@@ -184,9 +182,6 @@ function useChat({
           'The server response is missing its English or Mandarin dialogue.'
         );
       }
-
-      // Update the visitor's relationship with the Emperor.
-      setMood(data.mood || 'Regal');
 
       // Calculate the resulting trust score, keeping it between 0 and 100.
       // Once maximum trust is achieved, the score cannot change

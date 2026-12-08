@@ -56,7 +56,6 @@ Return JSON ONLY:
   "reply": "A punchy 2-sentence direct response in English.",
   "mandarinReply": "A faithful Simplified Chinese translation of the same response, using accessible modern Mandarin with restrained classical diction.",
   "trustDelta": 0,
-  "mood": "Arrogant",
   "followUpOptions": [
     "Suggestion 1",
     "Suggestion 2",

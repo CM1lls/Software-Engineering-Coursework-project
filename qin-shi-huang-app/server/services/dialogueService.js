@@ -130,11 +130,6 @@ const isValidDialogueDraft = (draft) => {
     draft.trustDelta >= -5 &&
     draft.trustDelta <= 5;
 
-  const validMood =
-    typeof draft.mood === 'string' &&
-    draft.mood.trim().length > 0 &&
-    draft.mood.length <= 50;
-
   const validFollowUps =
     Array.isArray(draft.followUpOptions) &&
     draft.followUpOptions.length >= 1 &&
@@ -152,7 +147,6 @@ const isValidDialogueDraft = (draft) => {
     validReply &&
     validMandarinReply &&
     validTrustDelta &&
-    validMood &&
     validFollowUps
   );
 };
@@ -400,7 +394,7 @@ const generateAndSaveDialogue = async (
  * @param {Array<Object>} history - Previous conversation messages.
  *
  * @returns {Promise<Object>} The complete dialogue response,
- * including reply, mood, trustDelta and followUpOptions.
+ * including reply, trustDelta and followUpOptions.
  */
 const getDialogueResponse = async (message, history = []) => {
   const rawMessage = message.trim();
