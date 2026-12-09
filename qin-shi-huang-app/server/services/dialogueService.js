@@ -1,17 +1,18 @@
 /**
- * @file dialogueService.js
- * @description Coordinates the complete Qin Shi Huang dialogue pipeline.
+- @file dialogueService.js
+- @description Coordinates the complete Qin Shi Huang dialogue pipeline.
  *
- * Responsibilities:
- * 1. Load existing dialogue data.
- * 2. Search for deterministic and approximate topic matches.
- * 3. Perform AI-assisted semantic matching.
- * 4. Generate new dialogue when no suitable topic exists.
- * 5. Verify and validate generated dialogue.
- * 6. Save newly verified dialogue entries.
+- Responsibilities:
+- 1. Evaluate answers to active Emperor questions (core and AI-generated).
+- 2. Load existing dialogue data.
+- 3. Search for deterministic and approximate topic matches.
+- 4. Perform AI-assisted semantic matching.
+- 5. Generate new dialogue when no suitable topic exists.
+- 6. Verify and validate generated dialogue.
+- 7. Save newly verified dialogue entries.
  *
- * This service acts as the central coordinator between the
- * application's supporting services.
+- This service acts as the central coordinator between the
+- application's supporting services.
  */
 
 const {
@@ -42,13 +43,13 @@ const {
 // ---------------------------------------------------------
 
 /**
- * Formats recent conversation history into a readable transcript.
+- Formats recent conversation history into a readable transcript.
  *
- * Only the six most recent messages are included to keep
- * AI prompts reasonably concise.
+- Only the six most recent messages are included to keep
+- AI prompts reasonably concise.
  *
- * @param {Array<Object>} history - Previous conversation messages.
- * @returns {string} Formatted conversation transcript.
+- @param {Array<Object>} history - Previous conversation messages.
+- @returns {string} Formatted conversation transcript.
  */
 const formatConversationLog = (history = []) => {
   if (!Array.isArray(history) || history.length === 0) {
@@ -63,21 +64,146 @@ const formatConversationLog = (history = []) => {
 
 
 /**
- * Checks whether a candidate reply was already used in the
- * visitor's recent conversation.
+- Checks whether a candidate reply was already used in the
+- visitor's last 4 responses from Qin Shi Huang.
  *
- * @param {string} replyText - Candidate dialogue response.
- * @param {Array<Object>} history - Previous conversation messages.
- * @returns {boolean} Whether the reply was just spoken.
+- @param {string} replyText - Candidate dialogue response.
+- @param {Array<Object>} history - Previous conversation messages.
+- @returns {boolean} Whether the reply was recently spoken.
  */
 const wasJustSpoken = (replyText, history = []) => {
-  const lastBotMessage = [...history]
-    .reverse()
-    .find((message) => message.sender === 'Qin Shi Huang');
+  if (!replyText || !Array.isArray(history) || history.length === 0) {
+    return false;
+  }
 
-  return Boolean(
-    lastBotMessage && lastBotMessage.text === replyText
+  const recentBotMessages = history
+    .filter((message) => message.sender === 'Qin Shi Huang')
+    .slice(-4);
+
+  return recentBotMessages.some(
+    (message) =>
+      typeof message.text === 'string' &&
+      (message.text === replyText || message.text.startsWith(replyText))
   );
+};
+
+
+// ---------------------------------------------------------
+// EMPEROR QUESTION HELPERS
+// ---------------------------------------------------------
+
+/**
+- Evaluates a visitor's answer when Qin Shi Huang has asked a question.
+- Searches both core and AI-generated topics.
+ *
+- @param {string} userInput - Normalised visitor message.
+- @param {string} pendingQuestionId - Topic ID of the active question.
+- @param {Object} coreData - Original dialogue database.
+- @param {Object} aiData - AI-generated dialogue database.
+- @returns {Object|null} Graded response or null if topic not found.
+ */
+const evaluateEmperorAnswer = (
+  userInput,
+  pendingQuestionId,
+  coreData,
+  aiData
+) => {
+  const allTopics = [
+    ...(Array.isArray(coreData.topics) ? coreData.topics : []),
+    ...(Array.isArray(aiData.topics) ? aiData.topics : []),
+  ];
+
+  const topic = allTopics.find((item) => item.id === pendingQuestionId);
+
+  if (!topic || !topic.emperorQuestion) {
+    return null;
+  }
+
+  const question = topic.emperorQuestion;
+  const keywords = Array.isArray(question.acceptableKeywords)
+    ? question.acceptableKeywords
+    : [];
+
+  const isCorrect = keywords.some((keyword) =>
+    userInput.includes(keyword.toLowerCase().trim())
+  );
+
+  if (isCorrect) {
+    return {
+      id: `${topic.id}_answer_pass`,
+      reply: question.successReply,
+      mandarinReply: question.successMandarinReply,
+      trustDelta: question.successTrustDelta ?? 3,
+      mood: question.successMood || 'Pleased',
+      followUpOptions: topic.followUpOptions || [],
+      pendingQuestion: null,
+      source: 'emperor-question-pass',
+    };
+  }
+
+  return {
+    id: `${topic.id}_answer_fail`,
+    reply: question.failureReply,
+    mandarinReply: question.failureMandarinReply,
+    trustDelta: question.failureTrustDelta ?? -3,
+    mood: question.failureMood || 'Furious',
+    followUpOptions: topic.followUpOptions || [],
+    pendingQuestion: null,
+    source: 'emperor-question-fail',
+  };
+};
+
+
+/**
+- Attaches Qin Shi Huang's question to a matched topic response if available
+- and not already asked in the conversation.
+ *
+- @param {Object} response - Matched dialogue response.
+- @param {Array<Object>} history - Conversation history.
+- @returns {Object} Response enriched with the Emperor's question if applicable.
+ */
+const attachEmperorQuestion = (response, history = []) => {
+  if (!response || !response.emperorQuestion) {
+    return {
+      ...response,
+      pendingQuestion: null,
+    };
+  }
+
+  const question = response.emperorQuestion;
+
+  if (!question.prompt || !question.mandarinPrompt) {
+    return {
+      ...response,
+      pendingQuestion: null,
+    };
+  }
+
+  const alreadyAsked = history.some(
+    (msg) =>
+      msg.sender === 'Qin Shi Huang' &&
+      typeof msg.text === 'string' &&
+      msg.text.includes(question.prompt)
+  );
+
+  if (alreadyAsked) {
+    return {
+      ...response,
+      pendingQuestion: null,
+    };
+  }
+
+  return {
+    ...response,
+    reply: `${response.reply}\n\n${question.prompt}`,
+    mandarinReply: `${response.mandarinReply}\n\n${question.mandarinPrompt}`,
+    followUpOptions:
+      Array.isArray(question.suggestedAnswers) &&
+      question.suggestedAnswers.length > 0
+        ? question.suggestedAnswers
+        : response.followUpOptions,
+    pendingQuestion: response.id,
+  };
 };
 
 
@@ -86,14 +212,83 @@ const wasJustSpoken = (replyText, history = []) => {
 // ---------------------------------------------------------
 
 /**
- * Checks whether an AI-generated dialogue entry has the
- * required structure and acceptable field values.
+- Validates an optional emperorQuestion object on an AI draft.
  *
- * This is a structural validation step, not a replacement
- * for the independent AI verification process.
+- @param {Object|null|undefined} question - Optional Emperor question object.
+- @returns {boolean} Whether the question object is absent/null or structurally valid.
+ */
+const isValidEmperorQuestion = (question) => {
+  if (question === undefined || question === null) {
+    return true;
+  }
+
+  if (typeof question !== 'object' || Array.isArray(question)) {
+    return false;
+  }
+
+  const validPrompt =
+    typeof question.prompt === 'string' &&
+    question.prompt.trim().length > 0 &&
+    question.prompt.length <= 1000;
+
+  const validMandarinPrompt =
+    typeof question.mandarinPrompt === 'string' &&
+    question.mandarinPrompt.trim().length > 0 &&
+    question.mandarinPrompt.length <= 1000;
+
+  const validKeywords =
+    Array.isArray(question.acceptableKeywords) &&
+    question.acceptableKeywords.length >= 1 &&
+    question.acceptableKeywords.every(
+      (kw) => typeof kw === 'string' && kw.trim().length > 0
+    );
+
+  const validSuggestedAnswers =
+    Array.isArray(question.suggestedAnswers) &&
+    question.suggestedAnswers.length >= 2 &&
+    question.suggestedAnswers.length <= 4 &&
+    question.suggestedAnswers.every(
+      (ans) => typeof ans === 'string' && ans.trim().length > 0
+    );
+
+  const validSuccessReply =
+    typeof question.successReply === 'string' &&
+    question.successReply.trim().length > 0;
+
+  const validSuccessMandarinReply =
+    typeof question.successMandarinReply === 'string' &&
+    question.successMandarinReply.trim().length > 0;
+
+  const validFailureReply =
+    typeof question.failureReply === 'string' &&
+    question.failureReply.trim().length > 0;
+
+  const validFailureMandarinReply =
+    typeof question.failureMandarinReply === 'string' &&
+    question.failureMandarinReply.trim().length > 0;
+
+  return (
+    validPrompt &&
+    validMandarinPrompt &&
+    validKeywords &&
+    validSuggestedAnswers &&
+    validSuccessReply &&
+    validSuccessMandarinReply &&
+    validFailureReply &&
+    validFailureMandarinReply
+  );
+};
+
+
+/**
+- Checks whether an AI-generated dialogue entry has the
+- required structure and acceptable field values.
  *
- * @param {Object} draft - AI-generated dialogue entry.
- * @returns {boolean} Whether the entry has a valid structure.
+- This is a structural validation step, not a replacement
+- for the independent AI verification process.
+ *
+- @param {Object} draft - AI-generated dialogue entry.
+- @returns {boolean} Whether the entry has a valid structure.
  */
 const isValidDialogueDraft = (draft) => {
   if (!draft || typeof draft !== 'object' || Array.isArray(draft)) {
@@ -153,7 +348,8 @@ const isValidDialogueDraft = (draft) => {
     validMandarinReply &&
     validTrustDelta &&
     validMood &&
-    validFollowUps
+    validFollowUps &&
+    isValidEmperorQuestion(draft.emperorQuestion)
   );
 };
 
@@ -163,13 +359,13 @@ const isValidDialogueDraft = (draft) => {
 // ---------------------------------------------------------
 
 /**
- * Searches the original dialogue database for an exact
- * trigger phrase match.
+- Searches the original dialogue database for an exact
+- trigger phrase match.
  *
- * @param {string} userInput - Normalised visitor message.
- * @param {Object} coreData - Original dialogue database.
- * @param {Array<Object>} history - Conversation history.
- * @returns {Object|null} Matching response or null.
+- @param {string} userInput - Normalised visitor message.
+- @param {Object} coreData - Original dialogue database.
+- @param {Array<Object>} history - Conversation history.
+- @returns {Object|null} Matching response or null.
  */
 const findCoreMatch = (userInput, coreData, history) => {
   const match = findDeterministicMatch(
@@ -189,13 +385,13 @@ const findCoreMatch = (userInput, coreData, history) => {
 
 
 /**
- * Searches the AI-generated dialogue database for an exact
- * trigger phrase match.
+- Searches the AI-generated dialogue database for an exact
+- trigger phrase match.
  *
- * @param {string} userInput - Normalised visitor message.
- * @param {Object} aiData - AI-generated dialogue database.
- * @param {Array<Object>} history - Conversation history.
- * @returns {Object|null} Matching response or null.
+- @param {string} userInput - Normalised visitor message.
+- @param {Object} aiData - AI-generated dialogue database.
+- @param {Array<Object>} history - Conversation history.
+- @returns {Object|null} Matching response or null.
  */
 const findAiCacheMatch = (userInput, aiData, history) => {
   const match = findDeterministicMatch(
@@ -215,13 +411,13 @@ const findAiCacheMatch = (userInput, aiData, history) => {
 
 
 /**
- * Searches the original dialogue database using approximate
- * word-stem matching.
+- Searches the original dialogue database using approximate
+- word-stem matching.
  *
- * @param {string} userInput - Normalised visitor message.
- * @param {Object} coreData - Original dialogue database.
- * @param {Array<Object>} history - Conversation history.
- * @returns {Object|null} Matching response or null.
+- @param {string} userInput - Normalised visitor message.
+- @param {Object} coreData - Original dialogue database.
+- @param {Array<Object>} history - Conversation history.
+- @returns {Object|null} Matching response or null.
  */
 const findStemMatch = (userInput, coreData, history) => {
   const match = findLocalStemMatch(
@@ -245,17 +441,17 @@ const findStemMatch = (userInput, coreData, history) => {
 // ---------------------------------------------------------
 
 /**
- * Uses AI to determine whether the visitor's question matches
- * the intent of an existing core dialogue topic.
+- Uses AI to determine whether the visitor's question matches
+- the intent of an existing core dialogue topic.
  *
- * Newly discovered trigger phrases are saved to the core
- * dialogue database to improve future matching.
+- Newly discovered trigger phrases are saved to the core
+- dialogue database to improve future matching.
  *
- * @param {string} rawMessage - Original visitor message.
- * @param {string} transcript - Recent conversation transcript.
- * @param {Object} coreData - Original dialogue database.
- * @param {Array<Object>} history - Conversation history.
- * @returns {Promise<Object|null>} Matching response or null.
+- @param {string} rawMessage - Original visitor message.
+- @param {string} transcript - Recent conversation transcript.
+- @param {Object} coreData - Original dialogue database.
+- @param {Array<Object>} history - Conversation history.
+- @returns {Promise<Object|null>} Matching response or null.
  */
 const findSemanticTopicMatch = async (
   rawMessage,
@@ -319,28 +515,56 @@ const findSemanticTopicMatch = async (
 // ---------------------------------------------------------
 
 /**
- * Generates a new dialogue entry, verifies it and saves it
- * to the AI-generated dialogue database.
+- Collects all unique trigger phrases from both dialogue databases
+- so newly generated entries avoid colliding with them.
  *
- * @param {string} rawMessage - Original visitor message.
- * @param {string} transcript - Recent conversation transcript.
- * @returns {Promise<Object>} Generated dialogue response.
+- @param {Object} coreData - Original dialogue database.
+- @param {Object} aiData - AI-generated dialogue database.
+- @returns {Array<string>} Unique trigger phrases.
+ */
+const getAllExistingTriggers = (coreData, aiData) => {
+  const triggers = new Set();
+
+  [...(coreData.topics || []), ...(aiData.topics || [])].forEach((topic) => {
+    if (Array.isArray(topic.triggers)) {
+      topic.triggers.forEach((t) => triggers.add(t.toLowerCase().trim()));
+    }
+  });
+
+  return Array.from(triggers);
+};
+
+
+/**
+- Generates a new dialogue entry, verifies it and saves it
+- to the AI-generated dialogue database.
+ *
+- @param {string} rawMessage - Original visitor message.
+- @param {string} transcript - Recent conversation transcript.
+- @param {Array<string>} existingTriggers - Triggers already in use.
+- @returns {Promise<Object>} Generated dialogue response.
  */
 const generateAndSaveDialogue = async (
   rawMessage,
-  transcript
+  transcript,
+  existingTriggers = []
 ) => {
   // Generate a new dialogue entry.
   const {
     data: generatedDraft,
     provider: generatorProvider,
-  } = await generateDialogue(rawMessage, transcript);
+  } = await generateDialogue(rawMessage, transcript, existingTriggers);
 
   // Reject malformed AI-generated responses.
   if (!isValidDialogueDraft(generatedDraft)) {
     console.warn('[Dialogue Validation] Generated entry was invalid.');
 
     return null;
+  }
+
+  // Strip null emperorQuestion if the AI returned null instead of omitting it.
+  if (generatedDraft.emperorQuestion === null) {
+    delete generatedDraft.emperorQuestion;
   }
 
   // Independently verify the generated response.
@@ -385,24 +609,20 @@ const generateAndSaveDialogue = async (
 // ---------------------------------------------------------
 
 /**
- * Processes a visitor's message and determines Qin Shi Huang's
- * response using the complete dialogue pipeline.
+- Processes a visitor's message and determines Qin Shi Huang's
+- response using the complete dialogue pipeline.
  *
- * The matching order is:
+- @param {string} message - Visitor's message.
+- @param {Array<Object>} history - Previous conversation messages.
+- @param {string|null} pendingQuestion - Topic ID of an unanswered question from Qin Shi Huang.
  *
- * 1. Original dialogue database.
- * 2. AI-generated dialogue database.
- * 3. Local word-stem matching.
- * 4. AI-assisted semantic matching.
- * 5. New AI-generated dialogue.
- *
- * @param {string} message - Visitor's message.
- * @param {Array<Object>} history - Previous conversation messages.
- *
- * @returns {Promise<Object>} The complete dialogue response,
- * including reply, mood, trustDelta and followUpOptions.
+- @returns {Promise<Object>} The complete dialogue response.
  */
-const getDialogueResponse = async (message, history = []) => {
+const getDialogueResponse = async (
+  message,
+  history = [],
+  pendingQuestion = null
+) => {
   const rawMessage = message.trim();
   const userInput = rawMessage.toLowerCase();
 
@@ -424,6 +644,25 @@ const getDialogueResponse = async (message, history = []) => {
     typeof coreData.fallback.reply !== 'string'
   ) {
     throw new Error('Dialogue database has an invalid structure.');
+  }
+
+  // -------------------------------------------------------
+  // STAGE 0: EVALUATE ANSWER TO EMPEROR'S QUESTION
+  // -------------------------------------------------------
+
+  if (pendingQuestion) {
+    const answerResponse = evaluateEmperorAnswer(
+      userInput,
+      pendingQuestion,
+      coreData,
+      aiData
+    );
+
+    if (answerResponse) {
+      console.log(`[CHAT LOG] Response source: ${answerResponse.source}`);
+
+      return answerResponse;
+    }
   }
 
   // -------------------------------------------------------
@@ -452,11 +691,11 @@ const getDialogueResponse = async (message, history = []) => {
     );
   }
 
-  // Return an existing topic match immediately.
+  // Return an existing topic match immediately (attaching any Emperor question).
   if (response) {
     console.log(`[CHAT LOG] Response source: ${response.source}`);
 
-    return response;
+    return attachEmperorQuestion(response, history);
   }
 
   // Prepare recent conversation history.
@@ -475,6 +714,7 @@ const getDialogueResponse = async (message, history = []) => {
     return {
       ...coreData.fallback,
       topicId: 'fallback',
+      pendingQuestion: null,
       source: 'fallback',
     };
   }
@@ -489,16 +729,19 @@ const getDialogueResponse = async (message, history = []) => {
   if (response) {
     console.log(`[CHAT LOG] Response source: ${response.source}`);
 
-    return response;
+    return attachEmperorQuestion(response, history);
   }
 
   // -------------------------------------------------------
   // STAGE 3: GENERATE AND VERIFY NEW DIALOGUE
   // -------------------------------------------------------
 
+  const existingTriggers = getAllExistingTriggers(coreData, aiData);
+
   response = await generateAndSaveDialogue(
     rawMessage,
-    transcript
+    transcript,
+    existingTriggers
   );
 
   // If generation or verification fails, use the original
@@ -507,6 +750,7 @@ const getDialogueResponse = async (message, history = []) => {
     return {
       ...coreData.fallback,
       topicId: 'fallback',
+      pendingQuestion: null,
       source: 'fallback-rejected-ai',
     };
   }
@@ -515,7 +759,7 @@ const getDialogueResponse = async (message, history = []) => {
     `[CHAT LOG] Response source: ${response.source}`
   );
 
-  return response;
+  return attachEmperorQuestion(response, history);
 };
 
 
