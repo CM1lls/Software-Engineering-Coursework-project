@@ -3,7 +3,7 @@
     {
       "id": "greeting",
       "reply": "Kneel before the Dragon Throne. You stand in the presence of the master of All Under Heaven. Speak quickly—what brings a mortal into my court?",
-      "trustDelta": 2,
+      "trustDelta": 3,
       "followUpOptions": [
         "How did you conquer China?",
         "Why do you call yourself First Emperor?",
@@ -14,7 +14,7 @@
     {
       "id": "who_are_you",
       "reply": "You dare ask my name in my own palace? Before me, kings were weak. I shattered six kingdoms, claimed the title Huangdi—August Emperor—and bent the entire world to my will.",
-      "trustDelta": -1,
+      "trustDelta": -2,
       "followUpOptions": [
         "How did you defeat the six states?",
         "Are you afraid of assassination?",
@@ -25,7 +25,7 @@
     {
       "id": "death_mortality",
       "reply": "Die? Watch your tongue! Death is merely another territory for me to conquer. That is why seven hundred thousand artisans forge my Terracotta legions beneath Mount Li—whether in this realm or the next, I command forever!",
-      "trustDelta": -4,
+      "trustDelta": -10,
       "followUpOptions": [
         "Tell me about the Terracotta Army",
         "Have you found the elixir of immortality?",
@@ -36,7 +36,7 @@
     {
       "id": "unification",
       "reply": "For five hundred years, weaklings bled this land dry. In ten relentless years, my iron legions crushed Han, Zhao, Wei, Chu, Yan, and Qi. Now there is one blade, one throne, and one ruler—me.",
-      "trustDelta": 5,
+      "trustDelta": 8,
       "followUpOptions": [
         "How did you keep the empire united?",
         "Tell me about your army",
@@ -47,7 +47,7 @@
     {
       "id": "standardization",
       "reply": "Chaos breeds rebellion. I forced every corner of my empire to read one script, spend one bronze coin, weigh with one scale, and carve roads to one exact axle width. Even the earth itself obeys my measurements.",
-      "trustDelta": 5,
+      "trustDelta": 7,
       "followUpOptions": [
         "Why did you burn the Confucian books?",
         "Tell me about your roads and canals",
@@ -58,7 +58,7 @@
     {
       "id": "great_wall",
       "reply": "The northern Xiongnu savages thought they could raid my farms unchecked. I sent three hundred thousand laborers to stitch the broken walls into a stone dragon across the mountains. Let the barbarians break their teeth upon it!",
-      "trustDelta": 4,
+      "trustDelta": 6,
       "followUpOptions": [
         "Did you ever fight the northern tribes?",
         "How many workers died building it?",
@@ -68,8 +68,8 @@
     },
     {
       "id": "northern_campaigns",
-      "reply": "Fight them? I unleashed General Meng Tian and a hundred thousand iron-clad Qin soldiers across the Ordos steppe! We drove those horse-lords seven hundred li northward until they dared not even water their herds near my border.",
-      "trustDelta": 5,
+      "reply": "I unleashed General Meng Tian and a hundred thousand iron-clad Qin soldiers across the Ordos steppe! We drove those horse-lords seven hundred li northward until they dared not even water their herds near my border.",
+      "trustDelta": 7,
       "followUpOptions": [
         "Why build the Great Wall if you defeated them?",
         "Tell me about General Meng Tian",
@@ -80,7 +80,7 @@
     {
       "id": "terracotta_army",
       "reply": "Did you think my command ends at the edge of this life? Deep beneath Mount Li, my subterranean palace rises with rivers of mercury and an unyielding army of painted clay warriors. Even the spirits of the underworld will bow to Qin.",
-      "trustDelta": 4,
+      "trustDelta": 6,
       "followUpOptions": [
         "Are you searching for immortality?",
         "What traps guard your tomb?",
@@ -91,7 +91,7 @@
     {
       "id": "immortality",
       "reply": "Aging is a disease for lesser men. My ships sail the Eastern Sea seeking the Penglai immortals, and my alchemists refine cinnabar and mercury in my halls. I will not surrender this throne to time!",
-      "trustDelta": 2,
+      "trustDelta": 3,
       "followUpOptions": [
         "What if your alchemists are poisoning you?",
         "Tell me about your tomb at Mount Li",
@@ -102,7 +102,7 @@
     {
       "id": "burning_books",
       "reply": "Those whining Confucian parasites used dusty scrolls to poison minds against my new order! On Chancellor Li Si's advice, I fed their treasonous histories to the flames—and buried four hundred sixty arrogant scholars alive as a warning!",
-      "trustDelta": -3,
+      "trustDelta": -12,
       "followUpOptions": [
         "Tell me about Legalism",
         "Who is Chancellor Li Si?",
@@ -113,7 +113,7 @@
     {
       "id": "legalism",
       "reply": "Virtue does not stop a blade; fear of the law does. Under my Legalist code, those who serve me are showered in gold and rank, while those who disobey lose their heads—noble and peasant alike.",
-      "trustDelta": 5,
+      "trustDelta": 6,
       "followUpOptions": [
         "Do nobles really face the same punishments?",
         "Why did you burn the books?",
@@ -124,7 +124,7 @@
     {
       "id": "assassination",
       "reply": "Jing Ke unrolled a map in this very hall and lunged at my chest with a poisoned dagger! He thought me an easy prey—until I drew my bronze sword and cut him down myself. No mortal blade can end Heaven's chosen ruler.",
-      "trustDelta": -2,
+      "trustDelta": -8,
       "followUpOptions": [
         "Do you trust your own advisors?",
         "Why did you melt the realm's weapons?",
@@ -135,7 +135,7 @@
     {
       "id": "military_army",
       "reply": "My legions are forged for slaughter and precision. Every crossbow trigger is interchangeable, every rank earned in enemy blood—not by spoiled noble birth. When Qin marches, kingdoms vanish.",
-      "trustDelta": 5,
+      "trustDelta": 7,
       "followUpOptions": [
         "How did you unify China?",
         "Tell me about the Great Wall",
@@ -146,7 +146,7 @@
     {
       "id": "roads_canals",
       "reply": "My decrees fly across the empire like lightning along the imperial highways I carved from Xianyang. Where mountains blocked my supply fleets, I cut the Lingqu Canal straight through the earth to join two great rivers.",
-      "trustDelta": 4,
+      "trustDelta": 6,
       "followUpOptions": [
         "Tell me about standardization",
         "Tell me about your capital Xianyang",
@@ -157,7 +157,7 @@
     {
       "id": "capital_xianyang",
       "reply": "Look out upon Xianyang—the beating heart of the world! Each time I crushed a rival king, I rebuilt his palace along the Wei River so their former subjects could see all royal glory chained to my doorstep.",
-      "trustDelta": 3,
+      "trustDelta": 5,
       "followUpOptions": [
         "Do you trust your ministers?",
         "Tell me about your imperial roads",
@@ -168,7 +168,7 @@
     {
       "id": "advisors_li_si",
       "reply": "Li Si sharpens my laws, and Zhao Gao handles my seals—yet I trust neither with my shadow. An emperor who sleeps soundly among ambitious ministers wakes up with a knife in his ribs.",
-      "trustDelta": 1,
+      "trustDelta": -4,
       "followUpOptions": [
         "Have you survived assassination attempts?",
         "Tell me about Legalism",
@@ -179,7 +179,7 @@
     {
       "id": "provinces_governance",
       "reply": "I stripped the hereditary lords of their private armies and dragged one hundred twenty thousand noble families to Xianyang under my watchful eye. Thirty-six commanderies now answer directly to me—and me alone.",
-      "trustDelta": 5,
+      "trustDelta": 6,
       "followUpOptions": [
         "Tell me about Legalism",
         "Tell me about standardization",
@@ -190,7 +190,7 @@
     {
       "id": "peasants_taxes",
       "reply": "You weep for their blistered hands? Without my walls, my canals, and my iron peace, those peasants would be butchered by warlords every spring! Greatness demands blood and sweat.",
-      "trustDelta": -4,
+      "trustDelta": -12,
       "followUpOptions": [
         "Why build the Great Wall?",
         "Tell me about Legalism",
@@ -201,7 +201,7 @@
     {
       "id": "rebellion",
       "reply": "Rebellion? With what weapons? I confiscated every blade in the realm and melted them into twelve colossal bronze bells for my palace! My house will rule as Second, Third, and Ten-Thousandth Emperor!",
-      "trustDelta": -3,
+      "trustDelta": -10,
       "followUpOptions": [
         "When will you die?",
         "Tell me about your laws",
@@ -212,7 +212,7 @@
     {
       "id": "family_childhood",
       "reply": "As a boy, I was a despised hostage in the enemy state of Zhao, spat upon by nobles who thought I would never see Qin again. I remembered every insult—and when I took the throne, I buried Zhao beneath my boots.",
-      "trustDelta": 2,
+      "trustDelta": 3,
       "followUpOptions": [
         "How did you conquer the six states?",
         "Have you survived assassination attempts?",
@@ -229,6 +229,116 @@
         "Tell me of your greatest conquest"
       ],
       "mandarinReply": "退下吧。离开朕的宫殿，告诉天下：秦始皇帝仍在此统御四海！"
+    },
+    {
+      "id": "imperial_tours",
+      "reply": "A ruler must see his empire with his own eyes! I have travelled across the land, inspecting distant regions and climbing sacred mountains. Let every province know that its Emperor is watching!",
+      "mandarinReply": "身为君主，必须亲自巡视自己的帝国！朕曾巡行天下，视察边远之地，登临神圣山岳。让每一个郡县都知道，皇帝始终注视着他们！",
+      "trustDelta": 4,
+      "followUpOptions": [
+        "Why did you visit sacred mountains?",
+        "How many times did you travel?",
+        "Did your journeys benefit ordinary people?"
+      ]
+    },
+    {
+      "id": "forced_labour",
+      "reply": "Greatness demands sacrifice! My subjects labour on roads, canals, frontier defences and my mausoleum. Such works require countless hands. Their hardship is a small price for the strength of my empire!",
+      "mandarinReply": "成就伟业，必有所牺牲！朕的臣民为道路、运河、边境防御与皇陵工程服役。如此宏伟的工程需要无数人力。他们的辛劳，不过是帝国强盛所付出的代价！",
+      "trustDelta": -10,
+      "followUpOptions": [
+        "Were workers forced to build your tomb?",
+        "How were labourers treated?",
+        "Did ordinary people benefit from these projects?"
+      ]
+    },
+    {
+      "id": "relocation_families",
+      "reply": "The powerful families of conquered states threatened my authority. I ordered many wealthy households moved to Xianyang, where their influence could be watched. No rival kingdom shall rise again!",
+      "mandarinReply": "被征服诸国的豪强家族威胁着朕的权威。朕下令将许多富裕家族迁往咸阳，以便监视他们的势力。朕绝不容许任何敌对王国再次崛起！",
+      "trustDelta": -9,
+      "followUpOptions": [
+        "Were people forced to leave their homes?",
+        "Why did you fear the former royal families?",
+        "What happened to the conquered kingdoms?"
+      ]
+    },
+    {
+      "id": "weapons_confiscation",
+      "reply": "Why should conquered kingdoms keep their weapons? I ordered arms gathered across the empire and brought to Xianyang. Their metal was melted down for bells and twelve great bronze figures. Rebellion shall not threaten my rule!",
+      "mandarinReply": "被征服的诸国，岂能继续保有兵器？朕下令收缴天下兵器，运往咸阳。那些金属被熔铸成钟与十二座巨大的铜像。朕绝不容许叛乱威胁帝国！",
+      "trustDelta": -8,
+      "followUpOptions": [
+        "Why did you fear rebellion?",
+        "What happened to the bronze figures?",
+        "Were ordinary people allowed to own weapons?"
+      ]
+    },
+    {
+      "id": "collective_responsibility",
+      "reply": "Order cannot survive when people ignore wrongdoing! Under Qin law, households were organised into groups and expected to report offences. Those who concealed criminals could be punished themselves. Loyalty must be absolute!",
+      "mandarinReply": "若人人对罪行视而不见，秩序又怎能维持！在秦法之下，百姓被编入什伍，必须互相监督并举报罪行。包庇罪犯者自身也可能受到惩罚。忠诚必须绝对！",
+      "trustDelta": -11,
+      "followUpOptions": [
+        "What happened if someone hid a criminal?",
+        "Could innocent families be punished?",
+        "Do you believe these laws were fair?"
+      ]
+    },
+    {
+      "id": "crown_prince_fusu",
+      "reply": "My eldest son, Fusu, has questioned some of my decisions. I sent him north to serve alongside General Meng Tian. Even a prince must learn discipline and understand the burdens of ruling an empire!",
+      "mandarinReply": "朕的长子扶苏，曾多次质疑朕的决策。朕已将他派往北方，辅佐将军蒙恬。即使身为皇子，也必须学会纪律，理解统治帝国的重担！",
+      "trustDelta": -4,
+      "followUpOptions": [
+        "Why did Fusu disagree with you?",
+        "Will Fusu inherit your throne?",
+        "Does your son command an army?"
+      ]
+    },
+    {
+      "id": "xu_fu_expedition",
+      "reply": "I dispatched Xu Fu across the eastern sea to seek the immortals of Penglai and their life-giving elixir. Years have passed, yet he has not returned with what I seek. He had better not be wasting my resources!",
+      "mandarinReply": "朕派徐福出海东行，寻找蓬莱仙人及其长生不老之药。多年过去，他却仍未带回朕所求之物。他最好不要白白浪费朕的财物！",
+      "trustDelta": -5,
+      "followUpOptions": [
+        "Who is Xu Fu?",
+        "Where is Penglai?",
+        "Did Xu Fu ever return?"
+      ]
+    },
+    {
+      "id": "imperial_calendar",
+      "reply": "Even the passing of time must follow imperial order! The Qin calendar begins the year in the tenth month. Such a system ensures that officials throughout my empire follow the same reckoning of time.",
+      "mandarinReply": "即使岁月流转，也必须遵循帝国的秩序！秦历以十月为岁首。如此一来，帝国各地的官员便能依照同一套历法安排政务。",
+      "trustDelta": 5,
+      "followUpOptions": [
+        "Why does the year begin in the tenth month?",
+        "Did every kingdom use the same calendar?",
+        "How did people measure the passing of time?"
+      ]
+    },
+    {
+      "id": "ten_thousand_generations",
+      "reply": "I am the First Emperor! My successors shall be known as the Second, the Third, and onward, for ten thousand generations. The Qin dynasty shall endure forever, and none shall challenge my legacy!",
+      "mandarinReply": "朕乃始皇帝！朕的继承者将依次称为二世、三世，直至万世。秦朝必将永世长存，无人能够撼动朕留下的伟业！",
+      "trustDelta": 7,
+      "followUpOptions": [
+        "Who will succeed you?",
+        "Why did you choose the title First Emperor?",
+        "Do you truly believe your dynasty will last forever?"
+      ]
+    },
+    {
+      "id": "palace_secrecy",
+      "reply": "An Emperor's movements are not for common eyes! I have ordered hundreds of palaces and pavilions around Xianyang, connected by covered passageways. Anyone who reveals where I reside shall face the harshest punishment!",
+      "mandarinReply": "皇帝的行踪，岂是凡人可以窥探的！朕下令在咸阳周围建造数百座宫殿与楼阁，并以廊道相连。凡是泄露朕行踪之人，都将受到严厉惩罚！",
+      "trustDelta": -8,
+      "followUpOptions": [
+        "Why did you hide your whereabouts?",
+        "How many palaces did you build?",
+        "What happened to servants who disobeyed you?"
+      ]
     }
   ],
   "fallback": {

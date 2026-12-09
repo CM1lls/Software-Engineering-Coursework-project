@@ -96,55 +96,63 @@ const extractContentWords = (str) =>
 // STAGE 1: DETERMINISTIC MATCHING
 // ---------------------------------------------------------
 
+
 /**
  * Searches existing topics for the most specific trigger match.
  *
- * Multi-word triggers are prioritised over single-word triggers.
- * If two triggers have the same word count, the longer phrase
- * receives priority.
+ * Multi-word triggers receive priority over single-word triggers.
+ * If multiple topics share the highest score, no match is returned
+ * so that later semantic matching can resolve the ambiguity.
  *
  * @param {string} userInput - The visitor's message.
  * @param {Array<Object>} topics - Available dialogue topics.
  * @returns {Object|null} The best matching topic, or null.
  */
 const findDeterministicMatch = (userInput, topics) => {
-  let bestMatch = null;
   let bestScore = 0;
+  const bestMatches = new Map();
 
   for (const topic of topics) {
     for (const trigger of topic.triggers) {
-      if (matchesWholeWord(userInput, trigger)) {
-        const wordCount = trigger.trim().split(/\s+/).length;
+      if (!matchesWholeWord(userInput, trigger)) {
+        continue;
+      }
 
-        const score = wordCount * 100 + trigger.length;
+      const wordCount = trigger.trim().split(/\s+/).length;
+      const score = wordCount * 100 + trigger.length;
 
-        if (score > bestScore) {
-          bestMatch = topic;
-          bestScore = score;
-        }
+      if (score > bestScore) {
+        bestScore = score;
+        bestMatches.clear();
+      }
+
+      if (score === bestScore) {
+        bestMatches.set(topic.id, topic);
       }
     }
   }
 
-  return bestMatch;
+  // Only return a result when one topic clearly wins.
+  return bestMatches.size === 1
+    ? bestMatches.values().next().value
+    : null;
 };
-
 
 // ---------------------------------------------------------
 // STAGE 2: LOCAL WORD-STEM MATCHING
 // ---------------------------------------------------------
 
+
 /**
  * Attempts to match a short visitor query against existing topics
  * using the first five characters of meaningful words.
  *
- * This is deliberately restricted to queries containing no more
- * than two meaningful words to avoid incorrectly matching
- * more specific questions.
+ * If multiple topics match, the function returns null rather
+ * than selecting an arbitrary topic.
  *
  * @param {string} userInput - The visitor's message.
  * @param {Array<Object>} topics - Available dialogue topics.
- * @returns {Object|null} A matching topic, or null.
+ * @returns {Object|null} A unique matching topic, or null.
  */
 const findLocalStemMatch = (userInput, topics) => {
   const inputWords = extractContentWords(userInput);
@@ -153,6 +161,8 @@ const findLocalStemMatch = (userInput, topics) => {
   if (inputWords.length === 0 || inputWords.length > 2) {
     return null;
   }
+
+  const matchedTopics = new Map();
 
   for (const topic of topics) {
     for (const trigger of topic.triggers) {
@@ -163,15 +173,19 @@ const findLocalStemMatch = (userInput, topics) => {
       for (const inputWord of inputWords) {
         for (const triggerWord of triggerWords) {
           if (inputWord.slice(0, 5) === triggerWord.slice(0, 5)) {
-            return topic;
+            matchedTopics.set(topic.id, topic);
           }
         }
       }
     }
   }
 
-  return null;
+  // Only return a result if exactly one topic matched.
+  return matchedTopics.size === 1
+    ? matchedTopics.values().next().value
+    : null;
 };
+
 
 
 // ---------------------------------------------------------

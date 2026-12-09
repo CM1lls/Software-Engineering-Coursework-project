@@ -2,87 +2,265 @@
   "topics": [
     {
       "id": "greeting",
-      "triggers": ["hello", "hi", "greetings", "good day", "hey", "salutations", "your majesty", "hail"]
+      "triggers": [
+        "hello", "hi", "greetings", "good day",
+        "hey", "salutations", "your majesty", "hail"
+      ]
     },
     {
       "id": "who_are_you",
-      "triggers": ["who are you", "your name", "introduce yourself", "ying zheng", "first emperor"]
+      "triggers": [
+        "who are you", "your name", "introduce yourself",
+        "ying zheng", "first emperor"
+      ]
     },
     {
       "id": "death_mortality",
-      "triggers": ["die", "died", "death", "when did you die", "dead", "pass away", "mortal", "grave", "dying experience", "die without immortality"]
+      "triggers": [
+        "die", "died", "death", "dead", "pass away",
+        "mortal", "mortality", "grave", "dying"
+      ]
     },
     {
       "id": "unification",
-      "triggers": ["unify", "unification", "warring states", "conquer", "conquests", "six states", "unite china"]
+      "triggers": [
+        "unify", "unification", "warring states", "conquer",
+        "conquests", "six states", "unite china",
+        "conquered kingdoms", "greatest conquest"
+      ]
     },
     {
       "id": "standardization",
-      "triggers": ["standardize", "standardization", "currency", "coins", "writing", "script", "weights", "measures", "axles"]
+      "triggers": [
+        "standardize", "standardization", "currency", "coins",
+        "writing", "script", "weights", "measures",
+        "axles", "standard units"
+      ]
     },
     {
       "id": "great_wall",
-      "triggers": ["great wall", "wall", "build the wall", "fortress", "stone dragon", "northern border"]
+      "triggers": [
+        "great wall", "wall", "fortress", "stone dragon",
+        "northern border", "wall construction"
+      ]
     },
     {
       "id": "northern_campaigns",
-      "triggers": ["fight the northern tribes", "battle the xiongnu", "fight the xiongnu", "northern tribes", "xiongnu war", "meng tian campaign", "defeat the xiongnu"]
+      "triggers": [
+        "xiongnu", "northern tribes", "northern campaigns",
+        "meng tian", "meng tian campaign"
+      ]
     },
     {
       "id": "terracotta_army",
-      "triggers": ["terracotta", "clay soldiers", "tomb", "mausoleum", "burial", "afterlife", "mount li", "statues"]
+      "triggers": [
+        "terracotta", "clay soldiers", "tomb", "mausoleum",
+        "burial", "afterlife", "mount li", "statues",
+        "terracotta warriors"
+      ]
     },
     {
       "id": "immortality",
-      "triggers": ["immortality", "immortal", "elixir", "eternal life", "live forever", "xu fu", "alchemy", "mercury"]
+      "triggers": [
+        "immortality", "immortal", "elixir", "eternal life",
+        "live forever", "alchemy", "mercury", "alchemists",
+        "alchemist poisoning"
+      ]
     },
     {
       "id": "burning_books",
-      "triggers": ["burn books", "burning of books", "confucian", "confucius", "scholars", "burying scholars", "li si", "censorship"]
+      "triggers": [
+        "burn books", "burning books", "confucian",
+        "confucius", "scholars", "burying scholars",
+        "censorship", "forbidden texts"
+      ]
     },
     {
       "id": "legalism",
-      "triggers": ["legalism", "laws", "punishment", "justice", "rules", "han fei", "strict", "harsh"]
+      "triggers": [
+        "legalism", "laws", "punishment", "justice",
+        "rules", "han fei", "strict", "harsh", "legal code",
+        "brutal methods", "fair laws", "same punishments",
+        "equal punishments"
+      ]
     },
     {
       "id": "assassination",
-      "triggers": ["assassination", "assassin", "jing ke", "dagger", "attempt", "murder", "kill you", "safety"]
+      "triggers": [
+        "assassination", "assassin", "jing ke", "dagger",
+        "murder", "kill you", "safety",
+        "attempted assassination"
+      ]
     },
     {
       "id": "military_army",
-      "triggers": ["army", "military", "soldiers", "weapons", "crossbow", "generals", "meng tian"]
+      "triggers": [
+        "army", "military", "soldiers", "weapons",
+        "crossbow", "generals", "troops",
+        "military strength", "son command army"
+      ]
     },
     {
       "id": "roads_canals",
-      "triggers": ["roads", "canals", "lingqu", "infrastructure", "travel", "trade", "transport"]
+      "triggers": [
+        "roads", "canals", "lingqu", "infrastructure",
+        "trade", "transport"
+      ]
     },
     {
       "id": "capital_xianyang",
-      "triggers": ["capital", "xianyang", "palace", "epang", "throne", "court", "city"]
+      "triggers": [
+        "capital", "xianyang", "epang", "throne",
+        "court", "city"
+      ]
     },
     {
       "id": "advisors_li_si",
-      "triggers": ["advisor", "advisors", "li si", "zhao gao", "chancellor", "ministers", "trust"]
+      "triggers": [
+        "advisor", "advisors", "li si", "zhao gao",
+        "chancellor", "ministers", "trust advisors",
+        "trust ministers", "trust anyone"
+      ]
     },
     {
       "id": "provinces_governance",
-      "triggers": ["govern", "governance", "provinces", "feudal", "nobles", "commanderies", "administration"]
+      "triggers": [
+        "govern", "governance", "provinces", "feudal",
+        "nobles", "commanderies", "administration",
+        "imperial administration", "empire united"
+      ]
     },
     {
       "id": "peasants_taxes",
-      "triggers": ["peasants", "farmers", "taxes", "labor", "workers", "people", "citizens", "suffering"]
+      "triggers": [
+        "peasants", "farmers", "taxes", "workers",
+        "citizens", "suffering", "commoners"
+      ]
     },
     {
       "id": "rebellion",
-      "triggers": ["rebellion", "revolt", "uprising", "overthrow", "dynasty fall", "future", "succession"]
+      "triggers": [
+        "rebellion", "revolt", "uprising", "overthrow",
+        "dynasty fall", "revolts"
+      ]
     },
     {
       "id": "family_childhood",
-      "triggers": ["childhood", "mother", "father", "family", "zhao", "hostage", "young", "boy"]
+      "triggers": [
+        "childhood", "mother", "father", "family",
+        "zhao", "hostage", "young", "boy"
+      ]
     },
     {
       "id": "farewell",
-      "triggers": ["bye", "goodbye", "farewell", "leave", "exit", "quit", "see you", "depart"]
+      "triggers": [
+        "bye", "goodbye", "farewell", "leave",
+        "exit", "quit", "see you", "depart"
+      ]
+    },
+    {
+      "id": "imperial_tours",
+      "triggers": [
+        "imperial tours", "inspection tours", "journeys",
+        "travelling the empire", "travel across china",
+        "sacred mountains", "mount tai", "imperial journeys",
+        "travel", "journeys benefit"
+      ]
+    },
+    {
+      "id": "forced_labour",
+      "triggers": [
+        "forced labour", "forced labor", "corvee",
+        "corvée", "labourers", "laborers",
+        "building your tomb", "building the mausoleum",
+        "forced workers", "labour conscription",
+        "labor conscription", "tomb construction",
+        "build your tomb", "worker treatment",
+        "worker deaths", "workers died", "workers treated", "fund these works"
+      ]
+    },
+    {
+      "id": "relocation_families",
+      "triggers": [
+        "relocated families", "relocation", "moving families",
+        "moved to xianyang", "wealthy families",
+        "conquered families", "former nobles",
+        "forced migration", "royal families",
+        "forced relocation", "leave their homes"
+      ]
+    },
+    {
+      "id": "weapons_confiscation",
+      "triggers": [
+        "confiscated weapons", "weapons confiscation",
+        "banned weapons", "melted weapons", "bronze statues",
+        "twelve bronze statues", "twelve bronze figures",
+        "disarming the population", "melt weapons",
+        "bronze figures", "own weapons", "weapon melting",
+        "realm's weapons"
+      ]
+    },
+    {
+      "id": "collective_responsibility",
+      "triggers": [
+        "collective responsibility", "mutual responsibility",
+        "household groups", "five household groups",
+        "ten household groups", "reporting crimes",
+        "hiding criminals", "informing on neighbours",
+        "informing on neighbors",
+        "punished for someone else's crime",
+        "hide criminals", "innocent families",
+        "hid a criminal"
+      ]
+    },
+    {
+      "id": "crown_prince_fusu",
+      "triggers": [
+        "fusu", "fu su", "your eldest son",
+        "your first son", "your heir", "crown prince",
+        "prince fusu"
+      ]
+    },
+    {
+      "id": "xu_fu_expedition",
+      "triggers": [
+        "xu fu's expedition", "xu fu's voyage", "xu fu",
+        "expedition to penglai", "voyage to the east",
+        "search for the immortals", "eastern sea expedition",
+        "penglai"
+      ]
+    },
+    {
+      "id": "imperial_calendar",
+      "triggers": [
+        "imperial calendar", "qin calendar", "calendar reform",
+        "tenth month", "first month of the year",
+        "beginning of the year", "measuring time",
+        "same calendar"
+      ]
+    },
+    {
+      "id": "ten_thousand_generations",
+      "triggers": [
+        "ten thousand generations",
+        "ten thousandth generation", "your dynasty",
+        "qin dynasty", "future generations",
+        "how long will qin last",
+        "will your dynasty survive", "succession",
+        "inherit your throne", "succeed you",
+        "empire after you", "rule after you"
+      ]
+    },
+    {
+      "id": "palace_secrecy",
+      "triggers": [
+        "palace secrecy", "secret palaces", "270 palaces",
+        "palaces around xianyang", "hidden whereabouts",
+        "your whereabouts", "where you stay",
+        "palace attendants", "revealing your location",
+        "disobedient servants", "servants", "servant disobedience",
+        "palaces", "servants disobeyed"
+      ]
     }
   ]
 }
