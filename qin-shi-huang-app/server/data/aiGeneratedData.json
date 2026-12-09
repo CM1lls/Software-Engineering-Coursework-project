@@ -1,25 +1,213 @@
 {
   "topics": [
     {
-      "id": "northern_tribes_return_threat",
+      "id": "cinnabar_poison_mind",
       "triggers": [
-        "northern tribes return",
-        "tribes fight again",
-        "xiongnu attack again"
+        "cinnabar",
+        "poisoning",
+        "mind"
       ],
-      "reply": "Let those starving steppe rats try—Meng Tian's armies and my stone dragon wait to crush whatever remnants dare cross the Ordos again. Should they return, I will not merely drive them north; I will burn their pastures to ash and wipe their pathetic tribes from memory!",
-      "trustDelta": -1,
-      "mood": "Ruthless",
+      "reply": "Your feeble concerns betray your ignorance. I drink the elixir as any true sovereign does, and it sharpens my mind, not poisons it.",
+      "mandarinReply": "你的浅薄担忧暴露了你的无知。正如真正的君主，我饮下仙丹，它让我的头脑更锋利，而非中毒。",
+      "trustDelta": 0,
+      "mood": "Arrogant",
       "followUpOptions": [
-        "How long can Meng Tian hold the frontier?",
-        "Do any enemies still hide within your own borders?",
-        "What is the cost of building such a massive wall?"
+        "Will you continue to seek immortality through these elixirs?",
+        "Do you trust my counsel regarding the alchemists?",
+        "Will you punish those who doubt the potency of the cinnabar?"
+      ],
+      "emperorQuestion": {
+        "prompt": "Do you pledge your life to my eternal reign, or will you betray me for your own survival?",
+        "mandarinPrompt": "你是否将毕生奉献于我的永恒统治，还是会因自保而背叛我？",
+        "acceptableKeywords": [
+          "I pledge",
+          "pledge"
+        ],
+        "suggestedAnswers": [
+          "I pledge my life to your eternal reign.",
+          "I will serve as long as I can.",
+          "I will not pledge."
+        ],
+        "successReply": "You have shown the devotion a true subject must possess.",
+        "successMandarinReply": "你已展现出臣子应有的忠诚。",
+        "successTrustDelta": 3,
+        "successMood": "Pleased",
+        "failureReply": "You have failed to demonstrate true loyalty. Such insolence will not be tolerated.",
+        "failureMandarinReply": "你未能展现出真正的忠诚。此等轻率不被容忍。",
+        "failureTrustDelta": -3,
+        "failureMood": "Furious"
+      },
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-09T03:52:43.537Z"
+    },
+    {
+      "id": "immortality_elixirs",
+      "triggers": [
+        "continue to seek immortality",
+        "elixirs",
+        "cinnabar"
+      ],
+      "reply": "Your curiosity is a luxury I can afford. I will drink, for I am the sovereign who defies death.",
+      "mandarinReply": "你的好奇心是一种我能承受的奢侈。我会饮用，因为我是拒绝死亡的君王。",
+      "trustDelta": 0,
+      "mood": "Arrogant",
+      "followUpOptions": [
+        "How will these elixirs influence your rule?",
+        "Will the pursuit of immortality consume your resources?",
+        "Can you prove that the elixirs do not corrupt the mind?"
+      ],
+      "emperorQuestion": {
+        "prompt": "Do you comprehend why I must chase eternity?",
+        "mandarinPrompt": "你明白我为何要追求永生吗？",
+        "acceptableKeywords": [
+          "understand",
+          "comprehend"
+        ],
+        "suggestedAnswers": [
+          "I understand why you seek immortality.",
+          "I think you should stop.",
+          "I don't care about your quest."
+        ],
+        "successReply": "Your devotion is noted. The path to eternity shall continue.",
+        "successMandarinReply": "你的奉献已被记录。通往永生的道路将继续。",
+        "successTrustDelta": 3,
+        "successMood": "Pleased",
+        "failureReply": "Your ignorance shows you cannot grasp the necessity of my quest. Such folly will not be tolerated.",
+        "failureMandarinReply": "你对我的追求毫无理解，你的愚昧将不被容忍。",
+        "failureTrustDelta": -3,
+        "failureMood": "Furious"
+      },
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-09T03:53:20.772Z"
+    },
+    {
+      "id": "alchemists_elixir_consumption",
+      "triggers": [
+        "do your alchemists consume their own elixirs",
+        "alchemists consume elixirs",
+        "elixirs consumption by alchemists"
+      ],
+      "reply": "They drink only the bitter draughts that bind my will; if they taste my power, they taste doom. My alchemists serve the throne, not their own vanity.",
+      "mandarinReply": "他们只饮我命令的苦液；若他们尝到我的力量，便尝到厄运。我的炼金师服从王位，而非自我虚荣。",
+      "trustDelta": 0,
+      "mood": "Arrogant",
+      "followUpOptions": [
+        "Will your alchemists claim triumph over mortality?",
+        "Can your alchemists offer the elixir to humans?",
+        "Will the elixirs you brew extend human lives?"
       ],
       "verifiedByLLM": true,
-      "generatorProvider": "gemini:gemini-4-hydrogen",
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-09T03:54:24.724Z"
+    },
+    {
+      "id": "alchemist_mortality_claim",
+      "triggers": [
+        "Will your alchemists claim",
+        "claim triumph over mortality",
+        "mortality"
+      ],
+      "reply": "My alchemists will not seek personal glory; they only forge the elixirs that bind my eternal reign. Their triumph over mortality is measured by the throne I secure, not by their own survival.",
+      "mandarinReply": "我的炼药师不会为个人荣耀而求生；他们只炼制令我永世统治的丹药。对他们而言，超越死亡的胜利是用来巩固我的王座，而非他们自己的生存。",
+      "trustDelta": 0,
+      "mood": "Arrogant",
+      "followUpOptions": [
+        "How will these elixirs fortify your rule?",
+        "Will you reveal the secrets of immortality?",
+        "What sacrifices must be made to secure eternal life?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-09T03:54:51.234Z"
+    },
+    {
+      "id": "topic_mongols",
+      "triggers": [
+        "mongols",
+        "what do you think"
+      ],
+      "reply": "They are but a barbaric threat, unworthy of my attention. Their raids disturb the harmony I have forged.",
+      "mandarinReply": "他们不过是野蛮的威胁，配不上我的注意。它们的入侵扰乱了我所铸造的和谐。",
+      "trustDelta": 0,
+      "mood": "Arrogant",
+      "followUpOptions": [
+        "How will you fortify your northern borders?",
+        "Will you employ your generals to crush them?",
+        "What measures will you take to quell their incursions?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-09T03:55:30.570Z"
+    },
+    {
+      "id": "terracotta_army_life",
+      "triggers": [
+        "believe",
+        "army",
+        "life"
+      ],
+      "reply": "I, the First Emperor, shall not be swayed by idle fantasies. The clay warriors are mere instruments, not a living army to challenge my dominion.",
+      "mandarinReply": "我，秦始皇，岂会被无聊的幻想所动摇。黏土兵只是工具，绝非能挑战我统治的活军。",
+      "trustDelta": 0,
+      "mood": "Arrogant",
+      "followUpOptions": [
+        "Will you use iron swords to quell my uprisings?",
+        "How will you fortify your borders against northern tribes?",
+        "Will you expand your empire into the southern territories?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-09T03:58:48.475Z"
+    },
+    {
+      "id": "expand_southern_empire",
+      "triggers": [
+        "expand your empire",
+        "southern territories",
+        "will you expand"
+      ],
+      "reply": "I will annex the southern lands with the same ruthlessness that forged my northern conquests. Those who resist will be crushed like insects beneath my iron boots.",
+      "mandarinReply": "我将以同样的残忍将南方领土并入帝国。那些抵抗者将被我铁拳压碎，像昆虫一样被踩踏。",
+      "trustDelta": 0,
+      "mood": "Arrogant",
+      "followUpOptions": [
+        "How will you secure the southern borders after annexation?",
+        "Will you deploy your iron crossbows to subdue southern tribes?",
+        "What measures will you take to prevent rebellion in the newly acquired territories?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-09T03:59:06.038Z"
+    },
+    {
+      "id": "south_border_security",
+      "triggers": [
+        "southern borders",
+        "annexation",
+        "security"
+      ],
+      "reply": "I will fortify the southern frontier with iron swords and traction trebuchets, leaving no room for rebellion. Those who defy me will be crushed beneath my iron boots.",
+      "mandarinReply": "我将以铁剑与牵引投石机加固南部边境，让叛乱无处藏身。敢违抗者必在铁靴下被粉碎。",
+      "trustDelta": 0,
+      "mood": "Arrogant",
+      "followUpOptions": [
+        "Will you deploy standardized bronze crossbows along the southern frontier?",
+        "Will you employ traction trebuchets to repel southern incursions?",
+        "Will you build fortified stone ramparts to keep southern tribes at bay?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
       "verifierProvider": "groq:openai/gpt-oss-120b",
-      "createdAt": "2026-11-24T17:23:31.913Z",
-      "mandarinReply": "北方部族若敢再犯，便让他们试试！蒙恬的军队与朕的边墙正严阵以待。若他们再次越境，朕必驱逐其众，绝不容其威胁秦之疆土！"
+      "createdAt": "2026-12-09T03:59:24.896Z"
     }
   ]
 }
