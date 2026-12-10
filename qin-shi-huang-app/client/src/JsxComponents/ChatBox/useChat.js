@@ -183,31 +183,11 @@ function useChat({
         );
       }
 
-      // Calculate the resulting trust score, keeping it between 0 and 100.
-      // Once maximum trust is achieved, the score cannot change
-      const trustDelta = Number(data.trustDelta ?? 0);
+      // Apply the authoritative trust state returned by the backend.
+      setTrustScore(data.trustScore);
+      setHasMaxTrust(data.hasMaxTrust);
 
-      const safeTrustDelta = Number.isFinite(trustDelta)
-        ? trustDelta
-        : 0;
-
-      const updatedTrustScore =  hasMaxTrust
-      ? 100
-      : Math.max(0,Math.min(100, trustScore + safeTrustDelta)
-      );
-
-      // Record whether this response achieves maximum trust for the first time.
-      const reachedMaxTrust = !hasMaxTrust && updatedTrustScore === 100;
-      
-      // Only update trust score if it has not already been locked 
-      if (!hasMaxTrust) {
-        setTrustScore(updatedTrustScore);
-      }
-
-      // Permanently record the achievement 
-      if (reachedMaxTrust) {
-        setHasMaxTrust(true);
-      }
+      const reachedMaxTrust = data.reachedMaxTrust;
       
       // Reveal the Mandarin response first, and wait for the panel to
       // report that its character-by-character animation has completed.
@@ -260,7 +240,7 @@ function useChat({
       }
 
       // Execute the visitor if the Emperor's trust has reached zero.
-      if (updatedTrustScore === 0) {
+      if (data.reachedZeroTrust) {
         // Allow the visitor a moment to read the completed English translation.
         await wait(1200);
 

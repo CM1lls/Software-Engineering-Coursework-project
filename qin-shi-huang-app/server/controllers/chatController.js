@@ -15,9 +15,12 @@ const {
   getDialogueResponse,
 } = require('../services/dialogueService');
 
+const {
+  updateTrust,
+} = require('../services/trustService');
 
 /**
- * Processes an incoming chat request.
+ * Processes an incoming chat request and updates the visitor's trust.
  *
  * @param {Object} req - Express request object.
  * @param {Object} res - Express response object.
@@ -44,23 +47,30 @@ exports.handleChat = async (req, res) => {
       });
     }
 
-    // Request a response from the dialogue service.
+    // Retrieve the dialogue response.
     const response = await getDialogueResponse(
       message,
       history
     );
 
-    // Return the dialogue response to the frontend.
-    return res.json(response);
+    // Apply the dialogue's trust adjustment on the backend.
+    const trustState = updateTrust(
+      response.trustDelta
+    );
+
+    // Return the dialogue and updated trust information.
+    return res.json({
+      ...response,
+      ...trustState,
+    });
 
   } catch (error) {
-    console.error(
-      '[Chat Controller Error]',
-      error
-    );
+    console.error('[Chat Controller Error]', error);
 
     return res.status(500).json({
       error: 'An error occurred while processing your message.',
     });
   }
 };
+
+
