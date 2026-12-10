@@ -1,17 +1,28 @@
 
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
 /* Remove default browser spacing */
 * {
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   width: 100%;
   height: 100%;
   margin: 0;
 }
 
-/* Main application layout */
+/* =========================================
+   MAIN APPLICATION LAYOUT
+========================================= */
+
 .palace-container {
+  --imperial-gold: rgba(190, 148, 75, 0.35);
+
   width: 100%;
   height: 100vh;
   height: 100dvh;
@@ -24,33 +35,230 @@ html, body, #root {
   grid-template-rows: 75px minmax(0, 1fr);
 
   grid-template-areas:
-  "header header header"
-  "emperor chat framedimages";
+    "header header header"
+    "emperor chat framedimages";
 
   gap: 6px;
 
-  background: #211808;
+  background: #1c0b0a;
   font-family: Georgia, serif;
   overflow: hidden;
+
+  /* Background positioning and layering */
+  position: relative;
+  isolation: isolate;
 }
 
-/* Title banner */
+/* Background Layers for palace container */
+.palace-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-color: #29100d;
+
+  background-image:
+
+    /* Central golden atmospheric lighting */
+    radial-gradient(
+      ellipse at 50% 38%,
+      rgba(192, 143, 67, 0.17),
+      transparent 65%
+    ),
+
+    /* Ceiling: dark lacquered wooden panels */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 90px,
+      rgba(0, 0, 0, 0.25) 92px,
+      transparent 96px
+    ),
+
+    /* Main ceiling beam */
+    linear-gradient(
+      to bottom,
+      #160807 0%,
+      #160807 2.5%,
+      #80602e 2.7%,
+      #c19a50 3%,
+      #4b2916 3.4%,
+      #200b09 5.5%,
+      transparent 6%
+    ),
+
+    /* Secondary ceiling beam */
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 8%,
+      #58351b 8.2%,
+      #b18a48 8.5%,
+      #32140e 9.2%,
+      transparent 9.5%
+    ),
+
+    /* Left imperial pillar */
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 3.2%,
+      #100605 3.5%,
+      #532516 4%,
+      #986b35 4.3%,
+      #32120d 4.8%,
+      #190807 5.2%,
+      transparent 5.5%
+    ),
+
+    /* Right imperial pillar */
+    linear-gradient(
+      90deg,
+      transparent 94.5%,
+      #190807 94.8%,
+      #32120d 95.2%,
+      #986b35 95.7%,
+      #532516 96%,
+      #100605 96.5%,
+      transparent 96.8%
+    ),
+
+    /* Subtle vertical wall panels */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 115px,
+      rgba(5, 0, 0, 0.3) 116px,
+      rgba(5, 0, 0, 0.3) 119px,
+      transparent 122px
+    );
+
+  background-repeat: no-repeat;
+}
+
+
+/* =========================================
+   IMPERIAL PALACE FLOOR
+========================================= */
+
+.palace-container::after {
+  content: "";
+  position: absolute;
+
+  left: -15%;
+  right: -15%;
+  bottom: -2%;
+
+  height: 34%;
+
+  z-index: 0;
+  pointer-events: none;
+
+  /* Perspective transforms the flat gradients
+     into a receding tiled stone floor */
+  transform:
+    perspective(550px)
+    rotateX(52deg)
+    scaleX(1.25);
+
+  transform-origin: bottom center;
+
+  background:
+
+    /* Soft central golden reflection */
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(194, 148, 75, 0.16) 0%,
+      rgba(150, 105, 48, 0.07) 35%,
+      transparent 75%
+    ),
+
+    /* Horizontal tile joints */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 79px,
+      rgba(190, 151, 91, 0.22) 80px,
+      rgba(190, 151, 91, 0.22) 81px,
+      transparent 82px
+    ),
+
+    /* Vertical tile joints */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 119px,
+      rgba(190, 151, 91, 0.18) 120px,
+      rgba(190, 151, 91, 0.18) 121px,
+      transparent 122px
+    ),
+
+    /* Dark polished stone surface */
+    linear-gradient(
+      to bottom,
+      #49301d 0%,
+      #291a12 30%,
+      #17100d 100%
+    );
+
+  /* Prevent excessive brightness */
+  opacity: 1;
+
+  /* Soft transition into the floor */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 18%,
+    black 100%
+  );
+}
+
+
+
+/* Keep all interface components above the background */
+.palace-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   TITLE BANNER
+========================================= */
+
 .palace-header {
   grid-area: header;
 
   width: 100%;
   position: relative;
+  z-index: 5;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 
-  background: transparent;
-  border: none;
+  /* Imperial black lacquer finish */
+  background: linear-gradient(
+    to bottom,
+    #202220,
+    #101211
+  );
+
+  /* Antique gold border */
+  border: 1px solid rgba(190, 148, 75, 0.8);
+  border-radius: 4px;
 
   padding: 5px 20px 15px;
+
+  /* Subtle depth and golden highlights */
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.5),
+    inset 0 0 12px rgba(190, 148, 75, 0.1),
+    inset 0 1px 0 rgba(230, 195, 125, 0.2);
 }
+
 
 /* Heading contents */
 .header-title {
@@ -63,7 +271,7 @@ html, body, #root {
 /* Main heading text */
 .palace-header h1 {
   margin: 0;
-  color: #d8c18b;
+  color: #e6ce9b;
 
   font-family: Georgia, serif;
   font-size: clamp(20px, 3.2vw, 35px);
@@ -81,9 +289,13 @@ html, body, #root {
   width: 97%;
   height: 5px;
 
-  border-top: 1px solid #806b4d;
-  border-bottom: 1px solid #493c29;
+  border-top: 1px solid rgba(210, 174, 105, 0.85);
+  border-bottom: 1px solid rgba(120, 85, 42, 0.8);
 }
+
+/* =========================================
+   EMPEROR PANEL
+========================================= */
 
 /* Combined portrait and overlay container */
 .emperor-panel {
@@ -101,7 +313,6 @@ html, body, #root {
 }
 
 /* Position the trust display over the portrait */
-/* Trust bar positioned directly above the Mandarin dialogue */
 .emperor-panel .trust-status {
   position: absolute;
 
@@ -138,6 +349,10 @@ html, body, #root {
   z-index: 2;
 }
 
+/* =========================================
+   OTHER GRID AREAS
+========================================= */
+
 /* Trust display */
 .trust {
   grid-area: trust;
@@ -152,7 +367,11 @@ html, body, #root {
   min-height: 0;
 }
 
-/* Shake the palace when the visitor is executed. */
+/* =========================================
+   DEATH ANIMATION
+========================================= */
+
+/* Shake the palace when the visitor is executed */
 .palace-container.death-shake {
   animation: palace-death-shake 0.8s ease-in-out;
 }
@@ -199,10 +418,12 @@ html, body, #root {
   }
 }
 
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
 
-
-/* Smaller screens */
 @media (max-width: 750px) {
+
   .palace-container {
     height: auto;
     min-height: 100vh;
@@ -247,7 +468,7 @@ html, body, #root {
     min-height: 600px;
   }
 
-    /* Mobile trust bar positioning */
+  /* Mobile trust bar positioning */
   .emperor-panel .trust-status {
     position: absolute;
 
