@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import ChatBox from './JsxComponents/ChatBox/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
@@ -9,6 +9,7 @@ import IntroScreen from './JsxComponents/IntroScreen';
 import TransitionScreen from './JsxComponents/TransitionScreen';
 import DeathScreen from './JsxComponents/DeathScreen';
 import AchievementScreen from './JsxComponents/AchievementScreen';
+import BackgroundMusic from './JsxComponents/BackgroundMusic';
 
 import './App.css';
 
@@ -32,6 +33,9 @@ export default function App() {
   // Tracks whether the visitor has been executed.
   const [isDead, setIsDead] = useState(false);  
 
+  // Provides access to the background music audio element.
+  const audioRef = useRef(null);
+
   // State to track the Emperor's current dialogue text and status.
   const [imperialDialogue, setImperialDialogue] = useState({
     text: '',
@@ -54,8 +58,16 @@ export default function App() {
   // Handle entering the palace
   const handleEnter = () => {
     if (transitioning) return;
+
+    // Start playback directly from the visitor's button click.
+    audioRef.current?.play().catch((error) => {
+    console.warn('Background music could not start:', error);
+    });
+
     setTransitioning(true);
   };
+
+  
 
   // Wait for fade to black before switching screens
   useEffect(() => {
@@ -81,6 +93,12 @@ export default function App() {
   
   return (
     <>
+    <BackgroundMusic
+      audioRef={audioRef}
+      showControls={hasEntered}
+      isDead={isDead}
+    />
+
       {!hasEntered ? (
         <IntroScreen onEnter={handleEnter} />
       ) : (
