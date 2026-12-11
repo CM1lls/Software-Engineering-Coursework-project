@@ -70,8 +70,19 @@
 
 /* Smaller screens */
 @media (max-width: 750px) {
+
   .chat-panel {
-    min-height: 600px;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+
+    overflow: hidden;
+  }
+
+  .scroll-content {
+    height: 74%;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .chat-heading {
