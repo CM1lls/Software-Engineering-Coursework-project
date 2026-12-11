@@ -10,7 +10,13 @@ import { useEffect, useRef, useState } from 'react';
  */
 function useChatState() {
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState([
+    {
+    id: 0,
+    sender: 'Qin Shi Huang',
+    text: 'So, you have come before the First Emperor. I am Qin Shi Huang, ruler of the Qin Dynasty and the man who united the lands beneath Heaven. Speak, and I shall hear your words. But choose them wisely...',
+    },
+  ]);
 
   const [suggestions, setSuggestions] = useState([
     'Greetings, Your Majesty',
