@@ -162,21 +162,26 @@ export default function App() {
           {/* Emperor portrait and overlay elements */}
           <div className="emperor-panel">
 
-            {/* Full-column portrait background */}
-            <Portrait state={currentPortraitState} />
+            {/* Shared container for the portrait and its overlay elements */}
+            <div className="portrait-stage">
 
-            {/* Trust status displayed over the portrait */}
-            <TrustStatus
-              trustScore={trustScore}
-              hasMaxTrust={hasMaxTrust}
-            />
+              {/* Emperor portrait */}
+              <Portrait state={currentPortraitState} />
 
-            {/* Mandarin dialogue displayed over the portrait */}
-            <EmperorDialogue
-              text={imperialDialogue.text}
-              status={imperialDialogue.status}
-              onRevealComplete={imperialDialogue.onRevealComplete}
-            />
+              {/* Trust status displayed over the portrait */}
+              <TrustStatus
+                trustScore={trustScore}
+                hasMaxTrust={hasMaxTrust}
+              />
+
+              {/* Mandarin dialogue displayed over the portrait */}
+              <EmperorDialogue
+                text={imperialDialogue.text}
+                status={imperialDialogue.status}
+                onRevealComplete={imperialDialogue.onRevealComplete}
+              />
+
+            </div>
 
           </div>
 

@@ -297,7 +297,7 @@ body,
    EMPEROR PANEL
 ========================================= */
 
-/* Combined portrait and overlay container */
+/* Main panel containing the Emperor's display */
 .emperor-panel {
   grid-area: emperor;
 
@@ -312,17 +312,29 @@ body,
   overflow: hidden;
 }
 
-/* Position the trust display over the portrait */
-.emperor-panel .trust-status {
+/* Shared container for all Emperor display elements */
+.portrait-stage {
+  --dialogue-height: clamp(115px, 22%, 165px);
+
   position: absolute;
 
-  /* Align with the dialogue box */
+  width: 85%;
+  height: 85%;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+/* Position the trust display relative to the portrait */
+.portrait-stage .trust-status {
+  position: absolute;
+
   left: 7%;
   width: 86%;
 
-  /* Position immediately above the dialogue */
-  top: auto;
-  bottom: calc(clamp(115px, 22%, 165px) + 20px);
+  bottom: calc(var(--dialogue-height) + 20px);
 
   z-index: 2;
 
@@ -333,15 +345,15 @@ body,
   padding: 5px 8px;
 }
 
-/* Position the Mandarin dialogue over the portrait */
-.emperor-panel .dialogue {
+/* Position the Mandarin dialogue relative to the portrait */
+.portrait-stage .dialogue {
   position: absolute;
 
-  bottom: 12px;
   left: 7%;
+  bottom: 12px;
 
   width: 86%;
-  height: clamp(115px, 22%, 165px);
+  height: var(--dialogue-height);
   min-height: 0;
 
   padding: 8px 14px 20px;
@@ -448,44 +460,41 @@ body,
     min-height: 500px;
   }
 
-  /* Mobile Mandarin dialogue positioning */
-  .emperor-panel .dialogue {
-    position: absolute;
+  /* Mobile portrait container */
+  .portrait-stage {
+    --dialogue-height: 130px;
 
+    width: 90%;
+    height: 90%;
+  }
+
+  /* Mobile Mandarin dialogue positioning */
+  .portrait-stage .dialogue {
     left: 5%;
     bottom: 12px;
 
     width: 90%;
-    height: 130px;
-    min-height: 130px;
+    height: var(--dialogue-height);
+    min-height: var(--dialogue-height);
 
     padding: 7px 12px 16px;
-
-    z-index: 2;
-  }
-
-  .chat-panel {
-    min-height: 600px;
   }
 
   /* Mobile trust bar positioning */
-  .emperor-panel .trust-status {
-    position: absolute;
-
+  .portrait-stage .trust-status {
     left: 5%;
     width: 90%;
 
-    /* Keep it directly above the dialogue */
-    top: auto;
-    bottom: 155px;
+    bottom: calc(var(--dialogue-height) + 20px);
 
-    z-index: 3;
-
-    /* Improve visibility against the portrait */
     background: rgba(33, 24, 8, 0.92);
     border: 1px solid #a88b54;
     border-radius: 4px;
 
     padding: 5px 8px;
   }
-}
+  }
+
+  .chat-panel {
+    min-height: 600px;
+  }
