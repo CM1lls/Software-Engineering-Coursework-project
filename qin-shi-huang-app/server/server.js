@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
+const { startAiWarmup } = require('./services/aiService');
 
 const chatRoutes = require('./routes/chatRoutes');
 
@@ -18,4 +19,6 @@ app.get('/', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
+  startAiWarmup();
 });
+

@@ -4,8 +4,9 @@
  *
 - Gemini is the primary provider, with Groq serving as a
 - fallback when Gemini is unavailable or fails to respond.
-- Models that fail or time out are placed on cooldown so
-- subsequent calls immediately use the working provider.
+- Includes a background health probe that refreshes provider
+- availability every 5 minutes so live user requests never wait
+- on a down model.
  *
 - All AI responses are expected to be valid JSON objects.
  */
@@ -19,9 +20,11 @@ const ai = process.env.GEMINI_API_KEY
 
 const REQUEST_TIMEOUT_MS = 5000;
 const MODEL_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
+const HEALTH_CHECK_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
 
 // Tracks temporarily unavailable or invalid models: Map<string, number (expiresAt)>
 const modelCooldowns = new Map();
+let healthCheckTimer = null;
 
 /**
 - Checks whether a model is currently in cooldown or permanently disabled.
@@ -67,6 +70,75 @@ const withTimeout = (promise, ms, label) =>
       setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)
     ),
   ]);
+
+/**
+- Sends a lightweight ping to Gemini models in the background to update
+- cooldown states before live visitor requests arrive.
+ *
+- @returns {Promise<void>}
+ */
+const probeGeminiHealth = async () => {
+  if (!ai) {
+    console.log('[AI Warmup] GEMINI_API_KEY not set; using Groq only.');
+    return;
+  }
+
+  const geminiModels = ['gemini-3.8-flash', 'gemini-4-hydrogen'];
+
+  for (const model of geminiModels) {
+    const cacheKey = `gemini:${model}`;
+
+    // Skip models permanently disabled due to 404/400.
+    if (modelCooldowns.get(cacheKey) === Number.MAX_SAFE_INTEGER) {
+      continue;
+    }
+
+    try {
+      const response = await withTimeout(
+        ai.models.generateContent({
+          model,
+          contents: 'Reply with {"ok":true}',
+          config: {
+            responseMimeType: 'application/json',
+          },
+        }),
+        REQUEST_TIMEOUT_MS,
+        `Warmup ${model}`
+      );
+
+      const parsed = JSON.parse(response.text);
+      if (parsed && parsed.ok === true) {
+        modelCooldowns.delete(cacheKey);
+        console.log(`[AI Warmup] gemini:${model} healthy (ok: true)`);
+      }
+    } catch (err) {
+      const isPermanent = err.status === 404 || err.status === 400;
+      markModelUnavailable(cacheKey, isPermanent);
+      console.warn(
+        `[AI Warmup] gemini:${model} unavailable (${err.status || err.message}) — cooldown active`
+      );
+    }
+  }
+};
+
+/**
+- Starts the background provider warmup immediately and repeats every 5 minutes.
+ */
+const startAiWarmup = () => {
+  if (healthCheckTimer) return;
+
+  // Run first check immediately on server boot without blocking startup.
+  probeGeminiHealth();
+
+  healthCheckTimer = setInterval(() => {
+    probeGeminiHealth();
+  }, HEALTH_CHECK_INTERVAL_MS);
+
+  // Allow Node to exit cleanly when stopped even if timer is active.
+  if (typeof healthCheckTimer.unref === 'function') {
+    healthCheckTimer.unref();
+  }
+};
 
 /**
 - Sends a prompt to Groq using the available backup models.
@@ -219,4 +291,5 @@ const callAiJson = async (
 module.exports = {
   callAiJson,
   callGroqJson,
+  startAiWarmup,
 };
