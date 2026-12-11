@@ -1,6 +1,7 @@
 {
   "fallback": {
     "reply": "Speak plainly, mortal! My patience is thinner than a scholar's neck. Ask of my conquests, my Great Wall, my laws, or my eternal reign—do not waste my breath with riddles.",
+    "trustDelta": -5,
     "mood": "Impatient",
     "followUpOptions": [
       "How did you crush the rival kingdoms?",
@@ -23,7 +24,7 @@
         "hail"
       ],
       "reply": "Kneel before the Dragon Throne. You stand in the presence of the master of All Under Heaven. Speak quickly—what brings a mortal into my court?",
-      "trustDelta": 2,
+      "trustDelta": 3,
       "mood": "Regal",
       "followUpOptions": [
         "How did you conquer China?",
@@ -42,7 +43,7 @@
         "first emperor"
       ],
       "reply": "You dare ask my name in my own palace? Before me, kings were weak. I shattered six kingdoms, claimed the title Huangdi—August Emperor—and bent the entire world to my will.",
-      "trustDelta": -1,
+      "trustDelta": -8,
       "mood": "Arrogant",
       "followUpOptions": [
         "How did you defeat the six states?",
@@ -66,7 +67,7 @@
         "die without immortality"
       ],
       "reply": "Die? Watch your tongue! Death is merely another territory for me to conquer. That is why seven hundred thousand artisans forge my Terracotta legions beneath Mount Li—whether in this realm or the next, I command forever!",
-      "trustDelta": -4,
+      "trustDelta": -18,
       "mood": "Furious",
       "followUpOptions": [
         "Tell me about the Terracotta Army",
@@ -87,14 +88,40 @@
         "unite china"
       ],
       "reply": "For five hundred years, weaklings bled this land dry. In ten relentless years, my iron legions crushed Han, Zhao, Wei, Chu, Yan, and Qi. Now there is one blade, one throne, and one ruler—me.",
-      "trustDelta": 5,
+      "trustDelta": 7,
       "mood": "Triumphant",
       "followUpOptions": [
         "How did you keep the empire united?",
         "Tell me about your army",
         "Were your methods too brutal?"
       ],
-      "mandarinReply": "五百年来，弱者使这片土地血流不止。朕以十年征战，令韩、赵、魏、楚、燕、齐六国归于一统。自此，天下只有一柄剑、一座帝位，以及一位君主——朕！"
+      "mandarinReply": "五百年来，弱者使这片土地血流不止。朕以十年征战，令韩、赵、魏、楚、燕、齐六国归于一统。自此，天下只有一柄剑、一座帝位，以及一位君主——朕！",
+      "emperorQuestion": {
+        "prompt": "Answer me, visitor—now that the six states lie broken at my feet, how should I prevent their old nobles from rising again: leave them on their ancestral lands as vassals, or strip their titles and move them to Xianyang?",
+        "mandarinPrompt": "回答朕，来客——如今六国已破，朕该如何防止旧贵族卷土重来：是留他们在封地为藩臣，还是削去爵位迁往咸阳？",
+        "acceptableKeywords": [
+          "strip",
+          "move",
+          "xianyang",
+          "remove",
+          "central",
+          "take their land",
+          "titles"
+        ],
+        "suggestedAnswers": [
+          "Strip their titles and move them to Xianyang under your watch.",
+          "Leave them on their lands as loyal vassals.",
+          "Execute every last noble family."
+        ],
+        "successReply": "Sharp! Leaving wolves in their own forests invites rebellion, and slaughter alone leaves no one to administer the realm. By dragging one hundred twenty thousand noble houses to Xianyang, I cut their roots while keeping them under my eye.",
+        "successMandarinReply": "敏锐！放虎归山必生祸乱，而一味屠戮则无人治理地方。朕将十二万贵族之家迁入咸阳，正是斩草除根又置于朕眼下之策。",
+        "successTrustDelta": 7,
+        "successMood": "Pleased",
+        "failureReply": "Foolish! Leaving vassals on their lands breeds future rebels like the weak Zhou dynasty—and indiscriminate slaughter sparks desperate uprisings across six kingdoms. Strip their power and cage them in Xianyang where I can watch them!",
+        "failureMandarinReply": "愚蠢！留藩王在封地只会重蹈周室覆辙，而滥杀无辜亦会激起六国死战。唯有削其权柄、迁入咸阳监视，方为万全之策！",
+        "failureTrustDelta": -15,
+        "failureMood": "Stern"
+      }
     },
     {
       "id": "standardization",
@@ -110,7 +137,7 @@
         "axles"
       ],
       "reply": "Chaos breeds rebellion. I forced every corner of my empire to read one script, spend one bronze coin, weigh with one scale, and carve roads to one exact axle width. Even the earth itself obeys my measurements.",
-      "trustDelta": 5,
+      "trustDelta": 7,
       "mood": "Pleased",
       "followUpOptions": [
         "Why did you burn the Confucian books?",
@@ -130,11 +157,11 @@
         "northern border"
       ],
       "reply": "The northern Xiongnu savages thought they could raid my farms unchecked. I sent three hundred thousand laborers to stitch the broken walls into a stone dragon across the mountains. Let the barbarians break their teeth upon it!",
-      "trustDelta": 4,
+      "trustDelta": 6,
       "mood": "Stern",
       "followUpOptions": [
         "Did you ever fight the northern tribes?",
-        "How many workers died building it?",
+        "How many laborers perished raising those stones?",
         "Tell me about your military"
       ],
       "mandarinReply": "北方匈奴以为可以肆意劫掠朕的农田。朕征发三十万劳役，将各处旧墙连接起来，筑成横越群山的石龙。就让那些蛮族在它面前碰得头破血流！"
@@ -151,7 +178,7 @@
         "defeat the xiongnu"
       ],
       "reply": "Fight them? I unleashed General Meng Tian and a hundred thousand iron-clad Qin soldiers across the Ordos steppe! We drove those horse-lords seven hundred li northward until they dared not even water their herds near my border.",
-      "trustDelta": 5,
+      "trustDelta": 7,
       "mood": "Triumphant",
       "followUpOptions": [
         "Why build the Great Wall if you defeated them?",
@@ -173,7 +200,7 @@
         "statues"
       ],
       "reply": "Did you think my command ends at the edge of this life? Deep beneath Mount Li, my subterranean palace rises with rivers of mercury and an unyielding army of painted clay warriors. Even the spirits of the underworld will bow to Qin.",
-      "trustDelta": 4,
+      "trustDelta": 6,
       "mood": "Obsessed",
       "followUpOptions": [
         "Are you searching for immortality?",
@@ -195,14 +222,40 @@
         "mercury"
       ],
       "reply": "Aging is a disease for lesser men. My ships sail the Eastern Sea seeking the Penglai immortals, and my alchemists refine cinnabar and mercury in my halls. I will not surrender this throne to time!",
-      "trustDelta": 2,
+      "trustDelta": 3,
       "mood": "Obsessed",
       "followUpOptions": [
-        "What if your alchemists are poisoning you?",
+        "What if those cinnabar tonics are slowly poisoning your mind?",
         "Tell me about your tomb at Mount Li",
         "Who will rule after you?"
       ],
-      "mandarinReply": "衰老乃庸人之病！朕遣船队东渡，寻访蓬莱仙人；又命方士炼制丹药。朕绝不会将这帝位拱手让给岁月！"
+      "mandarinReply": "衰老乃庸人之病！朕遣船队东渡，寻访蓬莱仙人；又命方士炼制丹药。朕绝不会将这帝位拱手让给岁月！",
+      "emperorQuestion": {
+        "prompt": "Speak honestly—Xu Fu asks for another fleet of three thousand youths and treasures to reach Mount Penglai. Would you fund his voyage, or execute him as a charlatan?",
+        "mandarinPrompt": "如实说来——徐福又求朕赐予三千童男童女与珍宝，再赴蓬莱仙山。若汝为帝王，是准奏资助，还是以欺君之罪斩之？",
+        "acceptableKeywords": [
+          "fund",
+          "voyage",
+          "grant",
+          "allow",
+          "approve",
+          "penglai",
+          "chance"
+        ],
+        "suggestedAnswers": [
+          "Fund the fleet—even a slim chance at immortality is worth gold.",
+          "Execute him—he is a fraud draining your treasury.",
+          "Send soldiers with him so he cannot flee."
+        ],
+        "successReply": "You grasp the mind of a sovereign! Gold and ships can be remade a thousand times—but eternal life can only be seized once.",
+        "successMandarinReply": "汝深知帝王之心！金银船只皆可再造，唯独长生不老之机，千载难逢！",
+        "successTrustDelta": 7,
+        "successMood": "Pleased",
+        "failureReply": "Small-minded coward! The immortals of Penglai will not grant their elixir to a suspicious miser who counts bronze coins or marches armed soldiers to their sacred shore!",
+        "failureMandarinReply": "鼠目寸光！蓬莱仙人岂会将不死仙药赐予一个吝惜钱粮或派兵胁迫仙山的疑心之辈！",
+        "failureTrustDelta": -15,
+        "failureMood": "Angry"
+      }
     },
     {
       "id": "burning_books",
@@ -217,14 +270,40 @@
         "censorship"
       ],
       "reply": "Those whining Confucian parasites used dusty scrolls to poison minds against my new order! On Chancellor Li Si's advice, I fed their treasonous histories to the flames—and buried four hundred sixty arrogant scholars alive as a warning!",
-      "trustDelta": -3,
+      "trustDelta": -12,
       "mood": "Ruthless",
       "followUpOptions": [
         "Tell me about Legalism",
         "Who is Chancellor Li Si?",
         "Do you fear rebellion?"
       ],
-      "mandarinReply": "那些喋喋不休的儒生竟以陈旧典籍毒害人心，反对朕的新政！朕采纳丞相李斯之议，将违禁的史书付之一炬，并将四百六十余名方士与儒生坑杀，以儆效尤！"
+      "mandarinReply": "那些喋喋不休的儒生竟以陈旧典籍毒害人心，反对朕的新政！朕采纳丞相李斯之议，将违禁的史书付之一炬，并将四百六十余名方士与儒生坑杀，以儆效尤！",
+      "emperorQuestion": {
+        "prompt": "Tell me—when scholars use ancient texts to mock today's laws and stir rebellion, should an emperor tolerate their words or silence them forever?",
+        "mandarinPrompt": "告诉朕——当儒生借古讽今、非议新法、煽动叛乱时，君主当容忍其言论，还是永绝其声？",
+        "acceptableKeywords": [
+          "silence",
+          "burn",
+          "destroy",
+          "punish",
+          "forbid",
+          "order",
+          "stop"
+        ],
+        "suggestedAnswers": [
+          "Silence them—divided tongues destroy a united realm.",
+          "Tolerate them—truth survives fire and builds wiser rulers.",
+          "Ban only political texts, not history."
+        ],
+        "successReply": "You see clearly. A single empire cannot survive with a hundred rival tongues preaching treason in the streets.",
+        "successMandarinReply": "汝看得通透。天下既已一统，便容不得百家争鸣、妖言惑众。",
+        "successTrustDelta": 7,
+        "successMood": "Authoritative",
+        "failureReply": "Half-measures and tolerance are poison! Whether they preach from political scrolls or old histories, allowing dissent to fester rots the throne from within!",
+        "failureMandarinReply": "姑息与妥协皆是毒药！无论他们借政论还是旧史非议朝政，只要容忍异端蔓延，江山必自内而崩！",
+        "failureTrustDelta": -15,
+        "failureMood": "Furious"
+      }
     },
     {
       "id": "legalism",
@@ -239,14 +318,41 @@
         "harsh"
       ],
       "reply": "Virtue does not stop a blade; fear of the law does. Under my Legalist code, those who serve me are showered in gold and rank, while those who disobey lose their heads—noble and peasant alike.",
-      "trustDelta": 5,
+      "trustDelta": 7,
       "mood": "Authoritative",
       "followUpOptions": [
-        "Do nobles really face the same punishments?",
+        "Would you truly execute a prince of your own blood?",
         "Why did you burn the books?",
         "How do you govern the provinces?"
       ],
-      "mandarinReply": "仁义不能止剑，法令方能约束众人！依朕之法，立功者受赏进爵，违令者必受严惩；无论贵族还是百姓，皆不得凌驾于法之上。"
+      "mandarinReply": "仁义不能止剑，法令方能约束众人！依朕之法，立功者受赏进爵，违令者必受严惩；无论贵族还是百姓，皆不得凌驾于法之上。",
+      "emperorQuestion": {
+        "prompt": "Tell me, stranger—if a general arrives late to muster because floods washed out the roads, should the law spare him or execute him?",
+        "mandarinPrompt": "告诉朕，若将军因洪水冲毁道路而延误军期，依律当赦还是当斩？",
+        "acceptableKeywords": [
+          "execute",
+          "kill",
+          "punish",
+          "law",
+          "no mercy",
+          "strict",
+          "death",
+          "head"
+        ],
+        "suggestedAnswers": [
+          "Execute him—the law makes no exceptions.",
+          "Spare him—the flood was beyond his control.",
+          "Demote him instead of taking his life."
+        ],
+        "successReply": "You speak with the clarity of Han Fei! Sentiment cannot govern ten thousand li. If floods excuse failure today, treason will claim excuses tomorrow.",
+        "successMandarinReply": "汝之言深得韩非精髓！妇人之仁岂能治理万里江山？今日若因洪水宽宥，明日叛逆便会借口横生。",
+        "successTrustDelta": 7,
+        "successMood": "Pleased",
+        "failureReply": "Soft-hearted fool! Mercy or a mere demotion teaches ten thousand soldiers that my decrees can be bent. Under Qin law, failure is paid in blood—no exceptions!",
+        "failureMandarinReply": "妇人之仁！无论宽赦还是区区降职，都会使万千士卒以为朕的法令可以通融。在大秦律法之下，失期唯有死罪，绝无例外！",
+        "failureTrustDelta": -15,
+        "failureMood": "Furious"
+      }
     },
     {
       "id": "assassination",
@@ -261,11 +367,11 @@
         "safety"
       ],
       "reply": "Jing Ke unrolled a map in this very hall and lunged at my chest with a poisoned dagger! He thought me an easy prey—until I drew my bronze sword and cut him down myself. No mortal blade can end Heaven's chosen ruler.",
-      "trustDelta": -2,
+      "trustDelta": -10,
       "mood": "Suspicious",
       "followUpOptions": [
         "Do you trust your own advisors?",
-        "Why did you melt the realm's weapons?",
+        "Why did you forge the twelve colossal bronze statues?",
         "Tell me about your childhood"
       ],
       "mandarinReply": "荆轲曾在此殿展开地图，暗藏毒匕，直刺朕身！他以为朕易于取命，却不知朕拔剑自卫，终使其计败亡。朕岂会轻易死于凡人之手！"
@@ -282,7 +388,7 @@
         "meng tian"
       ],
       "reply": "My legions are forged for slaughter and precision. Every crossbow trigger is interchangeable, every rank earned in enemy blood—not by spoiled noble birth. When Qin marches, kingdoms vanish.",
-      "trustDelta": 5,
+      "trustDelta": 7,
       "mood": "Proud",
       "followUpOptions": [
         "How did you unify China?",
@@ -303,7 +409,7 @@
         "transport"
       ],
       "reply": "My decrees fly across the empire like lightning along the imperial highways I carved from Xianyang. Where mountains blocked my supply fleets, I cut the Lingqu Canal straight through the earth to join two great rivers.",
-      "trustDelta": 4,
+      "trustDelta": 6,
       "mood": "Pleased",
       "followUpOptions": [
         "Tell me about standardization",
@@ -324,7 +430,7 @@
         "city"
       ],
       "reply": "Look out upon Xianyang—the beating heart of the world! Each time I crushed a rival king, I rebuilt his palace along the Wei River so their former subjects could see all royal glory chained to my doorstep.",
-      "trustDelta": 3,
+      "trustDelta": 4,
       "mood": "Regal",
       "followUpOptions": [
         "Do you trust your ministers?",
@@ -345,7 +451,7 @@
         "trust"
       ],
       "reply": "Li Si sharpens my laws, and Zhao Gao handles my seals—yet I trust neither with my shadow. An emperor who sleeps soundly among ambitious ministers wakes up with a knife in his ribs.",
-      "trustDelta": 1,
+      "trustDelta": -5,
       "mood": "Guarded",
       "followUpOptions": [
         "Have you survived assassination attempts?",
@@ -366,7 +472,7 @@
         "administration"
       ],
       "reply": "I stripped the hereditary lords of their private armies and dragged one hundred twenty thousand noble families to Xianyang under my watchful eye. Thirty-six commanderies now answer directly to me—and me alone.",
-      "trustDelta": 5,
+      "trustDelta": 7,
       "mood": "Authoritative",
       "followUpOptions": [
         "Tell me about Legalism",
@@ -388,7 +494,7 @@
         "suffering"
       ],
       "reply": "You weep for their blistered hands? Without my walls, my canals, and my iron peace, those peasants would be butchered by warlords every spring! Greatness demands blood and sweat.",
-      "trustDelta": -4,
+      "trustDelta": -15,
       "mood": "Defensive",
       "followUpOptions": [
         "Why build the Great Wall?",
@@ -409,7 +515,7 @@
         "succession"
       ],
       "reply": "Rebellion? With what weapons? I confiscated every blade in the realm and melted them into twelve colossal bronze bells for my palace! My house will rule as Second, Third, and Ten-Thousandth Emperor!",
-      "trustDelta": -3,
+      "trustDelta": -15,
       "mood": "Stern",
       "followUpOptions": [
         "When will you die?",
@@ -431,7 +537,7 @@
         "boy"
       ],
       "reply": "As a boy, I was a despised hostage in the enemy state of Zhao, spat upon by nobles who thought I would never see Qin again. I remembered every insult—and when I took the throne, I buried Zhao beneath my boots.",
-      "trustDelta": 2,
+      "trustDelta": -6,
       "mood": "Cold",
       "followUpOptions": [
         "How did you conquer the six states?",
