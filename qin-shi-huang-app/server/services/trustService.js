@@ -40,6 +40,31 @@ const updateTrust = (trustDelta) => {
   };
 };
 
+/**
+ * Retrieves the current visitor trust state.
+ *
+ * @returns {Object} Current trust score and achievement status.
+ */
+const getTrustState = () => ({
+  trustScore,
+  hasMaxTrust,
+  reachedZeroTrust: trustScore === 0,
+});
+
+/**
+ * Resets the visitor's trust state for a new experience.
+ *
+ * @returns {Object} The reset trust state.
+ */
+const resetTrust = () => {
+  trustScore = INITIAL_TRUST_SCORE;
+  hasMaxTrust = false;
+
+  return getTrustState();
+};
+
 module.exports = {
   updateTrust,
+  getTrustState,
+  resetTrust,
 };

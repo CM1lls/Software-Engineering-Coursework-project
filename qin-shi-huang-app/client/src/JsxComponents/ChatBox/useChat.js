@@ -1,4 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import {useRef} from 'react';
+
+import useChatState from './useChatState';
+import useEnglishTyping from './useEnglishTyping';
+import { sendChatMessage } from './useChatCommunication';
+import useMandarinDialogue from './useMandarinDialogue';
 
 const MIN_THINKING_TIME_MS = 850;
 const MANDARIN_TO_ENGLISH_PAUSE_MS = 650;
@@ -42,81 +47,30 @@ function useChat({
   setHasMaxTrust,
   onMaxTrustAchieved,
 }) {
-  // Chat interface state.
-  const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([]);
-  const [suggestions, setSuggestions] = useState([
-    'Greetings, Your Majesty',
-    'How did you conquer China?',
-    'When will you die?',
-  ]);
-  const [loading, setLoading] = useState(false);
-  const [loadingMessage, setLoadingMessage] = useState(
-    'Qin Shi Huang is considering your words...'
-  );
+  // State and references used by the chat interface.
+  const {
+    input,
+    setInput,
+    messages,
+    setMessages,
+    suggestions,
+    setSuggestions,
+    loading,
+    setLoading,
+    loadingMessage,
+    setLoadingMessage,
+    chatEndRef,
+    messageIdRef,
+  } = useChatState();
 
-  // State used to control the English character-by-character animation.
-  const [typingMessage, setTypingMessage] = useState(null);
+  // Handles the character-by-character English translation.
+  const { typeMessage } = useEnglishTyping(setMessages);
 
-  // References used for scrolling, message IDs and animation completion.
-  const chatEndRef = useRef(null);
-  const messageIdRef = useRef(0);
-  const typingResolverRef = useRef(null);
-
-  // Keep the newest conversation visible as messages are added or typed.
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'end',
-    });
-  }, [messages, loading]);
-
-  // Animate the English translation after the Mandarin reveal has finished.
-  useEffect(() => {
-    if (!typingMessage) return undefined;
-
-    const characters = Array.from(typingMessage.text);
-    let visibleCount = 0;
-
-    const timer = window.setInterval(() => {
-      visibleCount = Math.min(visibleCount + 2, characters.length);
-      const visibleText = characters.slice(0, visibleCount).join('');
-
-      setMessages((previous) =>
-        previous.map((message) =>
-          message.id === typingMessage.id
-            ? { ...message, text: visibleText }
-            : message
-        )
-      );
-
-      if (visibleCount >= characters.length) {
-        window.clearInterval(timer);
-
-        // Ensure the complete English translation is displayed.
-        setMessages((previous) =>
-          previous.map((message) =>
-            message.id === typingMessage.id
-              ? { ...message, text: typingMessage.text }
-              : message
-          )
-        );
-
-        setTypingMessage(null);
-
-        // Resolve only after React has had an opportunity to render
-        // the completed translation.
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            typingResolverRef.current?.();
-            typingResolverRef.current = null;
-          });
-        });
-      }
-    }, ENGLISH_CHARACTER_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [typingMessage]);
+  // Handles the reveal of the Mandarin dialogue
+  const { revealMandarin } = useMandarinDialogue({
+  setImperialDialogue,
+  setPortraitState,
+  });
 
   /**
    * Sends a visitor question and coordinates the bilingual response sequence.
@@ -149,39 +103,18 @@ function useChat({
     try {
       // Start the request immediately, while ensuring the visitor sees
       // a brief thinking pause even if the server responds very quickly.
-      const request = fetch('http://localhost:5000/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: userText,
-          history: updatedMessages.map(({ sender, text }) => ({
-            sender,
-            text,
-          })),
-        }),
-      });
+      const request = sendChatMessage(
+        userText,
+        updatedMessages.map(({ sender, text }) => ({
+          sender,
+          text,
+        }))
+      );
 
-      const [response] = await Promise.all([
+      const [data] = await Promise.all([
         request,
         wait(MIN_THINKING_TIME_MS),
       ]);
-
-      if (!response.ok) {
-        throw new Error(`Server responded with status ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      if (
-        typeof data.reply !== 'string' ||
-        !data.reply.trim() ||
-        typeof data.mandarinReply !== 'string' ||
-        !data.mandarinReply.trim()
-      ) {
-        throw new Error(
-          'The server response is missing its English or Mandarin dialogue.'
-        );
-      }
 
       // Apply the authoritative trust state returned by the backend.
       setTrustScore(data.trustScore);
@@ -191,21 +124,9 @@ function useChat({
       
       // Reveal the Mandarin response first, and wait for the panel to
       // report that its character-by-character animation has completed.
-      setPortraitState('talking');
       setLoadingMessage('The Emperor is speaking...');
 
-      await new Promise((resolve) => {
-        setImperialDialogue({
-          text: data.mandarinReply,
-          status: 'speaking',
-
-          // Return to neutral once the Mandarin typing animation finishes.
-          onRevealComplete: () => {
-            setPortraitState('idle');
-            resolve();
-          },
-        });
-      });
+      await revealMandarin(data.mandarinReply);
 
       // The Emperor has finished speaking; the English translation begins.
       setLoadingMessage("Translating the Emperor's words...");
@@ -221,14 +142,7 @@ function useChat({
 
       setMessages((previous) => [...previous, emperorMessage]);
 
-      await new Promise((resolve) => {
-        typingResolverRef.current = resolve;
-
-        setTypingMessage({
-          id: emperorMessage.id,
-          text: data.reply,
-        });
-      });
+      await typeMessage(emperorMessage.id, data.reply);
 
       // Display the maximum-trust achievement only after the
       // Emperor's complete English response has finished appearing.

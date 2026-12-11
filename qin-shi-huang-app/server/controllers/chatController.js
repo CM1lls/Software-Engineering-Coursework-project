@@ -17,6 +17,8 @@ const {
 
 const {
   updateTrust,
+  getTrustState,
+  resetTrust,
 } = require('../services/trustService');
 
 /**
@@ -72,5 +74,49 @@ exports.handleChat = async (req, res) => {
     });
   }
 };
+
+/**
+ * Retrieves the current visitor state when the application starts.
+ *
+ * @param {Object} req - Express request object.
+ * @param {Object} res - Express response object.
+ * @returns {void}
+ */
+exports.getChatState = (req, res) => {
+  try {
+    const trustState = getTrustState();
+
+    return res.json(trustState);
+  } catch (error) {
+    console.error('[Chat State Error]', error);
+
+    return res.status(500).json({
+      error: 'Unable to retrieve the visitor state.',
+    });
+  }
+};
+
+
+/**
+ * Resets the visitor's state when a new museum experience begins.
+ *
+ * @param {Object} req - Express request object.
+ * @param {Object} res - Express response object.
+ * @returns {void}
+ */
+exports.resetChatState = (req, res) => {
+  try {
+    const trustState = resetTrust();
+
+    return res.json(trustState);
+  } catch (error) {
+    console.error('[Chat Reset Error]', error);
+
+    return res.status(500).json({
+      error: 'Unable to reset the visitor state.',
+    });
+  }
+};
+
 
 

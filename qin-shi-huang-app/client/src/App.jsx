@@ -18,8 +18,11 @@ export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
 
-  // States to track the Emperor's trust score
-  const [trustScore, setTrustScore] = useState(50);
+  // Trust state is initially unknown until retrieved from the backend.
+  const [trustScore, setTrustScore] = useState(null);
+
+  // Tracks whether the initial backend state has been retrieved.
+  const [trustLoaded, setTrustLoaded] = useState(false);
 
   // Tracks whether the visitor has achieved maximum imperial trust.
   const [hasMaxTrust, setHasMaxTrust] = useState(false);
@@ -43,13 +46,57 @@ export default function App() {
     onRevealComplete: null,
   });
 
+  /**
+ * Retrieves the initial visitor state from the backend.
+ *
+ * The backend is the single source of truth for trust.
+ */
+  useEffect(() => {
+    const fetchInitialState = async () => {
+      try {
+        const response = await fetch(
+          'http://localhost:5000/api/chat/reset',
+          {
+            method: 'POST',
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            `Server responded with status ${response.status}`
+          );
+        }
+
+        const data = await response.json();
+
+        if (
+          !Number.isFinite(data.trustScore) ||
+          typeof data.hasMaxTrust !== 'boolean'
+        ) {
+          throw new Error('The backend returned an invalid visitor state.');
+        }
+
+        setTrustScore(data.trustScore);
+        setHasMaxTrust(data.hasMaxTrust);
+        setTrustLoaded(true);
+
+      } catch (error) {
+        console.error('Unable to retrieve initial visitor state:', error);
+      }
+    };
+
+    fetchInitialState();
+  }, []);
+
   // Determine the Emperor's expression from the visitor's trust score.
   const trustExpression =
-    trustScore < 30
-      ? 'angry'
-      : trustScore > 70
-        ? 'pleased'
-        : 'neutral';
+    trustScore === null
+      ? 'neutral'
+      : trustScore < 30
+        ? 'angry'
+        : trustScore > 70
+          ? 'pleased'
+          : 'neutral';
 
   // Thinking and talking take priority over the trust-based expression.
   const currentPortraitState =
@@ -57,7 +104,7 @@ export default function App() {
     
   // Handle entering the palace
   const handleEnter = () => {
-    if (transitioning) return;
+    if (transitioning || !trustLoaded) return;
 
     // Start playback directly from the visitor's button click.
     audioRef.current?.play().catch((error) => {
@@ -66,7 +113,6 @@ export default function App() {
 
     setTransitioning(true);
   };
-
   
 
   // Wait for fade to black before switching screens
