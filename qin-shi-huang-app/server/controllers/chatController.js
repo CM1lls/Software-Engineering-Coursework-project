@@ -29,8 +29,5 @@ exports.handleChat = async (req, res) => {
   }
 };
 
-/** Returns the current visitor trust state. */
-exports.getChatState = (_req, res) => res.json(getTrustState());
-
 /** Resets trust for a new single-visitor museum session. */
 exports.resetChatState = (_req, res) => res.json(resetTrust());
