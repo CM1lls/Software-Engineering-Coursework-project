@@ -1,3 +1,13 @@
+/**
+ * @file App.jsx
+ * @description Main application component for the Qin Shi Huang museum
+ * experience. Manages the visitor's palace entry, trust state, Emperor's
+ * portrait and dialogue, background music, and achievement screens.
+ *
+ * Coordinates the main React components and retrieves the initial
+ * visitor state from the Express backend.
+ */
+
 import { useState, useEffect, useRef } from 'react';
 
 import ChatBox from './JsxComponents/ChatBox/ChatBox';
@@ -13,6 +23,15 @@ import BackgroundMusic from './JsxComponents/BackgroundMusic';
 
 import './App.css';
 
+/**
+ * Main application component.
+ *
+ * Manages the overall museum experience, including visitor progression,
+ * trust tracking, portrait expressions, dialogue presentation and
+ * achievement states.
+ *
+ * @returns {JSX.Element} The complete museum experience interface.
+ */
 export default function App() {
   // States to track whether the user has entered/is entering the palace
   const [hasEntered, setHasEntered] = useState(false);
@@ -47,10 +66,16 @@ export default function App() {
   });
 
   /**
- * Retrieves the initial visitor state from the backend.
- *
- * The backend is the single source of truth for trust.
- */
+   * Retrieves the initial visitor state from the backend when the
+   * application first loads.
+   *
+   * Validates the returned trust score and maximum-trust status before
+   * updating the corresponding React states.
+   *
+   * The backend acts as the single source of truth for visitor trust.
+   *
+   * @returns {void}
+   */
   useEffect(() => {
     const fetchInitialState = async () => {
       try {
@@ -88,7 +113,14 @@ export default function App() {
     fetchInitialState();
   }, []);
 
-  // Determine the Emperor's expression from the visitor's trust score.
+  /**
+   * Determines the Emperor's idle facial expression based on the
+   * visitor's current trust score.
+   *
+   * @type {string}
+   * @returns {string} The expression to display: 'neutral', 'angry',
+   * or 'pleased'.
+   */
   const trustExpression =
     trustScore === null
       ? 'neutral'
@@ -98,11 +130,26 @@ export default function App() {
           ? 'pleased'
           : 'neutral';
 
-  // Thinking and talking take priority over the trust-based expression.
+  /**
+   * Determines the portrait state currently displayed.
+   *
+   * Explicit portrait states, such as thinking and talking, take
+   * priority over the expression determined by the trust score.
+   *
+   * @type {string}
+   */
   const currentPortraitState =
     portraitState === 'idle' ? trustExpression : portraitState;
     
-  // Handle entering the palace
+  /**
+   * Handles the visitor's request to enter the Emperor's palace.
+   *
+   * Prevents entry if a transition is already occurring or the initial
+   * visitor state has not yet loaded. Starts background music and
+   * initiates the transition into the palace.
+   *
+   * @returns {void}
+   */
   const handleEnter = () => {
     if (transitioning || !trustLoaded) return;
 
@@ -115,7 +162,15 @@ export default function App() {
   };
   
 
-  // Wait for fade to black before switching screens
+  /**
+   * Handles the transition from the introduction screen to the palace.
+   *
+   * Waits for the fade-to-black transition to complete before displaying
+   * the main palace interface. Clears the timeout if the effect is
+   * cleaned up before completion.
+   *
+   * @returns {void}
+   */
   useEffect(() => {
     if (!transitioning) return;
 
@@ -126,7 +181,16 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [transitioning]);
 
-  // Fade back in after the palace has rendered
+  /**
+   * Handles the fade-in transition after the palace interface has rendered.
+   *
+   * Resets the transitioning state after a short delay, allowing the
+   * palace screen to become visible.
+   *
+   * Clears the timeout when the effect is cleaned up.
+   *
+   * @returns {void}
+   */
   useEffect(() => {
     if (!hasEntered) return;
 

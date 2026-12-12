@@ -1,15 +1,24 @@
+/**
+ * @file DeathScreen.jsx
+ * @description Displays the visitor's execution ending when their
+ * trust with Qin Shi Huang reaches zero.
+ *
+ * Presents a full-screen death message as the final stage of the
+ * visitor's museum experience.
+ */
+
 import '../StyleSheets/DeathScreen.css';
 
 /**
- * Displays the visitor's execution sequence when the Emperor's
- * trust reaches zero.
+ * Displays the visitor's execution ending.
  *
- * The component displays a red flash, fades the screen to black,
- * and subsequently reveals the final death message.
+ * Renders a full-screen message when the death sequence is activated.
+ * Returns null when the sequence is inactive.
  *
  * @param {Object} props - Component properties.
- * @param {boolean} props.active - Whether the death sequence is active.
- * @returns {JSX.Element|null}
+ * @param {boolean} props.active - Determines whether the death screen
+ * should be displayed.
+ * @returns {JSX.Element|null} The death screen, or null if inactive.
  */
 export default function DeathScreen({ active }) {
   if (!active) return null;

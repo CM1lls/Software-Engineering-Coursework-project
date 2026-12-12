@@ -1,12 +1,12 @@
 /**
-- @file dialogueService.js
-- @description Coordinates the complete Qin Shi Huang dialogue pipeline.
+ * @file dialogueService.js
+ * @description Coordinates the complete Qin Shi Huang dialogue pipeline.
  *
-- Responsibilities:
-- 1. Evaluate answers to active Emperor questions.
-- 2. Search deterministic, stem, and semantic topic matches.
-- 3. Generate and synchronously verify new dialogue entries.
-- 4. Attach pending Emperor questions cleanly.
+ * Responsibilities:
+ * 1. Evaluate answers to active Emperor questions.
+ * 2. Search deterministic, stem, and semantic topic matches.
+ * 3. Generate and synchronously verify new dialogue entries.
+ * 4. Attach pending Emperor questions cleanly.
  */
 
 const {
@@ -38,10 +38,12 @@ const {
 } = require('./emperorQuestionService');
 
 /**
-- Formats recent conversation history into a readable transcript.
+ * Formats recent conversation history into a readable transcript.
  *
-- @param {Array<Object>} history - Previous conversation messages.
-- @returns {string} Formatted conversation transcript.
+ * Only the six most recent messages are included.
+ *
+ * @param {Array<Object>} [history=[]] - Previous conversation messages.
+ * @returns {string} Formatted conversation transcript.
  */
 const formatConversationLog = (history = []) => {
   if (!Array.isArray(history) || history.length === 0) {
@@ -55,12 +57,12 @@ const formatConversationLog = (history = []) => {
 };
 
 /**
-- Collects all unique trigger phrases from both dialogue databases
-- so newly generated entries avoid colliding with them.
+ * Collects all unique trigger phrases from both dialogue databases
+ * so newly generated entries avoid colliding with existing triggers.
  *
-- @param {Object} coreData - Original dialogue database.
-- @param {Object} aiData - AI-generated dialogue database.
-- @returns {Array<string>} Unique trigger phrases.
+ * @param {Object} coreData - Original dialogue database.
+ * @param {Object} aiData - AI-generated dialogue database.
+ * @returns {Array<string>} Unique trigger phrases.
  */
 const getAllExistingTriggers = (coreData, aiData) => {
   const triggers = new Set();
@@ -75,14 +77,16 @@ const getAllExistingTriggers = (coreData, aiData) => {
 };
 
 /**
-- Uses AI to determine whether the visitor's question matches
-- the intent of an existing core dialogue topic.
+ * Uses AI to determine whether the visitor's message matches
+ * the intent of an existing core dialogue topic.
  *
-- @param {string} rawMessage - Original visitor message.
-- @param {string} transcript - Recent conversation transcript.
-- @param {Object} coreData - Original dialogue database.
-- @param {Array<Object>} history - Conversation history.
-- @returns {Promise<Object|null>} Matching response or null.
+ * May also learn and save a new trigger phrase for the matched topic.
+ *
+ * @param {string} rawMessage - Original visitor message.
+ * @param {string} transcript - Recent conversation transcript.
+ * @param {Object} coreData - Original dialogue database.
+ * @param {Array<Object>} history - Conversation history.
+ * @returns {Promise<Object|null>} Matching dialogue response or null.
  */
 const findSemanticTopicMatch = async (
   rawMessage,
@@ -138,13 +142,15 @@ const findSemanticTopicMatch = async (
 };
 
 /**
-- Generates a new dialogue entry, verifies it synchronously so
-- no unverified content reaches the visitor, and saves it.
+ * Generates a new dialogue entry, validates and verifies it,
+ * then saves it if verification succeeds.
  *
-- @param {string} rawMessage - Original visitor message.
-- @param {string} transcript - Recent conversation transcript.
-- @param {Array<string>} existingTriggers - Triggers already in use.
-- @returns {Promise<Object|null>} Verified dialogue response or null.
+ * Records the AI providers used for generation and verification.
+ *
+ * @param {string} rawMessage - Original visitor message.
+ * @param {string} transcript - Recent conversation transcript.
+ * @param {Array<string>} [existingTriggers=[]] - Triggers already in use.
+ * @returns {Promise<Object|null>} Verified dialogue response or null.
  */
 const generateAndSaveDialogue = async (
   rawMessage,
@@ -195,13 +201,18 @@ const generateAndSaveDialogue = async (
 };
 
 /**
-- Processes a visitor's message and determines Qin Shi Huang's
-- response using the complete dialogue pipeline.
+ * Processes a visitor's message and determines Qin Shi Huang's
+ * response using the complete dialogue pipeline.
  *
-- @param {string} message - Visitor's message.
-- @param {Array<Object>} history - Previous conversation messages.
-- @param {string|null} pendingQuestion - Topic ID of an unanswered question.
-- @returns {Promise<Object>} The complete dialogue response.
+ * Evaluates pending questions, searches existing dialogue,
+ * attempts semantic matching, and generates new verified dialogue
+ * when no suitable existing response is found.
+ *
+ * @param {string} message - Visitor's message.
+ * @param {Array<Object>} [history=[]] - Previous conversation messages.
+ * @param {string|null} [pendingQuestion=null] - Topic ID of an unanswered question.
+ * @returns {Promise<Object>} The complete dialogue response.
+ * @throws {Error} If the message is empty or the dialogue database is invalid.
  */
 const getDialogueResponse = async (
   message,

@@ -1,4 +1,3 @@
-
 /**
  * @file topicMatchingService.js
  * @description Handles matching visitor questions against existing
@@ -10,6 +9,12 @@
  * 3. AI-assisted intent matching for more nuanced questions.
  */
 
+/**
+ * Sends structured prompts to the configured AI provider and
+ * returns the parsed JSON response.
+ *
+ * @type {Function}
+ */
 const { callAiJson } = require('./aiService');
 
 
@@ -188,11 +193,14 @@ const findLocalStemMatch = (userInput, topics) => {
  * For example, asking about building the Great Wall is different
  * from asking about fighting the northern tribes.
  *
+ * The returned classification contains the ID of a matching
+ * topic, if one exists, and a suggested trigger phrase.
+ *
  * @param {string} rawMessage - The visitor's original message.
  * @param {string} recentChatTranscript - Recent conversation history.
  * @param {Array<Object>} topics - Existing dialogue topics.
- *
- * @returns {Promise<Object>} The AI's intent classification.
+ * @returns {Promise<Object>} The AI classification containing
+ * the matched topic ID and suggested new trigger phrase.
  */
 const findSemanticMatch = async (
   rawMessage,

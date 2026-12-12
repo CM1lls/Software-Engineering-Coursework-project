@@ -1,15 +1,27 @@
+/**
+ * @file AchievementScreen.jsx
+ * @description Displays the visitor's maximum-trust achievement.
+ *
+ * Presents an imperial congratulatory popup when the visitor earns
+ * Qin Shi Huang's complete trust. Displays the awarded title and
+ * allows the visitor to continue their audience with the Emperor.
+ */
+
 import '../StyleSheets/AchievementScreen.css';
 
 /**
- * Displays the visitor's maximum-trust achievement.
+ * Displays the maximum-trust achievement popup.
  *
- * Presents an imperial congratulatory message when the visitor
- * earns the Emperor's complete trust.
+ * Renders an imperial congratulatory message and the visitor's
+ * awarded title when the achievement is active. Returns null
+ * when the achievement has not been unlocked.
  *
  * @param {Object} props - Component properties.
- * @param {boolean} props.active - Whether the achievement popup is visible.
- * @param {Function} props.onContinue - Handles dismissal of the popup.
- * @returns {JSX.Element|null}
+ * @param {boolean} props.active - Determines whether the achievement
+ * popup should be displayed.
+ * @param {Function} props.onContinue - Callback executed when the
+ * visitor dismisses the achievement popup.
+ * @returns {JSX.Element|null} The achievement popup, or null if inactive.
  */
 export default function AchievementScreen({ active, onContinue }) {
   if (!active) return null;

@@ -1,30 +1,73 @@
+/**
+ * @file EmperorDialogue.jsx
+ * @description Displays Qin Shi Huang's Mandarin dialogue during
+ * the museum experience.
+ *
+ * Handles the character-by-character reveal of the Emperor's
+ * responses, automatically scrolls to newly revealed text and
+ * notifies the parent component when the dialogue is complete.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 import '../StyleSheets/EmperorDialogue.css';
 
+/**
+ * Time interval, in milliseconds, between each revealed Mandarin character.
+ *
+ * @constant {number}
+ */
 const MANDARIN_CHARACTER_INTERVAL_MS = 48;
 
 /**
  * Displays the Emperor's Mandarin response with a character-by-character reveal.
  *
+ * Supports three dialogue states: idle, thinking and speaking.
+ * Notifies the parent component when the complete response has been revealed.
+ *
  * @param {Object} props - Component properties.
- * @param {string} props.text - Mandarin response text.
- * @param {'idle'|'thinking'|'speaking'} props.status - Current dialogue state.
- * @param {() => void} props.onRevealComplete - Called when the text is fully shown.
- * @returns {JSX.Element}
+ * @param {string} [props.text=''] - Mandarin response text.
+ * @param {'idle'|'thinking'|'speaking'} [props.status='idle'] -
+ * Current dialogue state.
+ * @param {Function} [props.onRevealComplete] - Optional callback
+ * executed when the dialogue reveal finishes.
+ * @returns {JSX.Element} The Emperor's Mandarin dialogue interface.
  */
 export default function EmperorDialogue({
   text = '',
   status = 'idle',
   onRevealComplete,
 }) {
+  /**
+   * Stores the portion of the Mandarin response currently visible
+   * to the visitor during the typing animation.
+   */
   const [visibleText, setVisibleText] = useState('');
+
+  /**
+   * Stores the latest dialogue completion callback.
+   *
+   * Allows the active typing animation to access the most recent
+   * callback without restarting the animation when the callback changes.
+   */
   const onRevealCompleteRef = useRef(onRevealComplete);
+
+  /**
+   * References the dialogue content container for automatic scrolling.
+   */
   const contentRef = useRef(null);
 
-  // Keep the latest callback without restarting an active reveal.
+  /**
+   * Keeps the callback reference synchronised with the latest prop
+   * without restarting an active dialogue reveal.
+   */
   onRevealCompleteRef.current = onRevealComplete;
 
-  // Automatically scroll to the latest revealed dialogue.
+  /**
+   * Automatically scrolls the dialogue container to its latest content
+   * whenever the visible Mandarin text changes.
+   *
+   * @returns {void}
+   */
   useEffect(() => {
     const content = contentRef.current;
 
@@ -33,6 +76,18 @@ export default function EmperorDialogue({
     }
   }, [visibleText]);
 
+  /**
+   * Controls the character-by-character Mandarin dialogue animation.
+   *
+   * Starts revealing the response when the dialogue status is speaking.
+   * Resets the visible text when the dialogue is inactive or thinking.
+   *
+   * Calls the completion callback once all characters have been revealed
+   * and clears the interval during effect cleanup.
+   *
+   * @returns {Function|undefined} Cleanup function that clears the
+   * animation interval, or undefined when no animation is active.
+   */
   useEffect(() => {
     if (status !== 'speaking' || !text) {
       setVisibleText('');
@@ -56,7 +111,19 @@ export default function EmperorDialogue({
     return () => window.clearInterval(timer);
   }, [text, status]);
 
+  /**
+   * Determines whether the Emperor is currently displaying the
+   * thinking indicator.
+   *
+   * @type {boolean}
+   */
   const isThinking = status === 'thinking';
+
+  /**
+   * Determines whether there is Mandarin dialogue currently visible.
+   *
+   * @type {boolean}
+   */
   const hasText = status === 'speaking' && visibleText.length > 0;
 
   return (

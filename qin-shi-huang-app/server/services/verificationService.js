@@ -1,21 +1,30 @@
 /**
-- @file verificationService.js
-- @description Handles AI-generated dialogue creation and verification.
+ * @file verificationService.js
+ * @description Handles AI-generated dialogue creation and verification.
  *
-- This service generates new dialogue entries for Qin Shi Huang
-- and checks them for historical grounding and appropriateness
-- before they can be stored in the dialogue database.
+ * This service generates new dialogue entries for Qin Shi Huang
+ * and checks them for historical grounding and appropriateness
+ * before they can be stored in the dialogue database.
  */
 
 const { callAiJson } = require('./aiService');
 
 /**
-- Generates a new dialogue entry based on a visitor's question.
+ * Generates a new dialogue entry based on a visitor's question.
  *
-- @param {string} rawMessage - The visitor's latest message.
-- @param {string} recentChatTranscript - Recent conversation history.
-- @param {Array<string>} existingTriggers - All triggers already in core and AI databases.
-- @returns {Promise<{data: Object, provider: string}>}
+ * The generated entry includes an English reply, a Mandarin
+ * translation, trust adjustment, and suggested follow-up questions.
+ * An imperial question challenge is optionally included.
+ *
+ * Existing trigger phrases are supplied to help prevent duplicate
+ * dialogue topics.
+ *
+ * @param {string} rawMessage - The visitor's latest message.
+ * @param {string} recentChatTranscript - Recent conversation history.
+ * @param {Array<string>} [existingTriggers=[]] - Triggers already
+ * present in the core and AI dialogue databases.
+ * @returns {Promise<{data: Object, provider: string}>} The generated
+ * dialogue data and the AI provider used.
  */
 const generateDialogue = async (
   rawMessage,
@@ -93,11 +102,17 @@ Return JSON ONLY:
 };
 
 /**
-- Verifies an AI-generated dialogue entry using the same fast AI routing.
+ * Verifies an AI-generated dialogue entry for historical accuracy,
+ * appropriateness, and consistency with the application's requirements.
  *
-- @param {string} rawMessage - The visitor's original question.
-- @param {Object} generatedDraft - The generated dialogue entry.
-- @returns {Promise<{data: Object, provider: string}>}
+ * The verifier checks the generated response for anachronisms,
+ * inappropriate content, incorrect follow-up perspectives, and
+ * inconsistencies between English and Mandarin replies.
+ *
+ * @param {string} rawMessage - The visitor's original question.
+ * @param {Object} generatedDraft - The generated dialogue entry.
+ * @returns {Promise<{data: Object, provider: string}>} The verification
+ * result and the AI provider used.
  */
 const verifyDialogue = async (rawMessage, generatedDraft) => {
   const verifierPrompt = `

@@ -1,29 +1,56 @@
 /**
-- @file aiService.js
-- @description Handles communication with external AI providers.
+ * @file aiService.js
+ * @description Handles communication with external AI providers.
  *
-- Gemini is the primary provider, with Groq serving as a
-- fallback when Gemini is unavailable or fails to respond.
-- Includes a background health probe that refreshes provider
-- availability every 5 minutes so live user requests never wait
-- on a down model.
+ * Gemini is the primary provider, with Groq serving as a
+ * fallback when Gemini is unavailable or fails to respond.
+ * Includes a background health probe that refreshes provider
+ * availability every 5 minutes so live user requests never wait
+ * on an unavailable model.
  *
-- All AI responses are expected to be valid JSON objects.
+ * All AI responses are expected to be valid JSON objects.
  */
 
 const { GoogleGenAI } = require('@google/genai');
 
-// Initialise Gemini only when an API key is available.
+/**
+ * Initialised Gemini API client, or null if no API key is configured.
+ * @type {GoogleGenAI|null}
+ */
 const ai = process.env.GEMINI_API_KEY
   ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
   : null;
 
+/**
+ * Maximum time allowed for an individual AI provider request.
+ * @type {number}
+ */
 const REQUEST_TIMEOUT_MS = 5000;
-const MODEL_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
-const HEALTH_CHECK_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
 
-// Tracks temporarily unavailable or invalid models: Map<string, number (expiresAt)>
+/**
+ * Duration for which an unavailable model remains in cooldown.
+ * @type {number}
+ */
+const MODEL_COOLDOWN_MS = 5 * 60 * 1000;
+
+/**
+ * Interval between background AI provider health checks.
+ * @type {number}
+ */
+const HEALTH_CHECK_INTERVAL_MS = 5 * 60 * 1000;
+
+/**
+ * Tracks unavailable AI models and their cooldown expiry timestamps.
+ * A value of Number.MAX_SAFE_INTEGER indicates permanent unavailability
+ * until the server restarts.
+ * @type {Map<string, number>}
+ */
 const modelCooldowns = new Map();
+
+/**
+ * Reference to the recurring background health-check timer.
+ * @type {NodeJS.Timeout|null}
+ */
 let healthCheckTimer = null;
 
 /**
@@ -122,7 +149,12 @@ const probeGeminiHealth = async () => {
 };
 
 /**
-- Starts the background provider warmup immediately and repeats every 5 minutes.
+ * Starts the background provider health checks immediately and
+ * repeats them at the configured health-check interval.
+ *
+ * Prevents multiple health-check timers from being created.
+ *
+ * @returns {void}
  */
 const startAiWarmup = () => {
   if (healthCheckTimer) return;

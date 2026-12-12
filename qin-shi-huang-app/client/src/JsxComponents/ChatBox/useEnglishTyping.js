@@ -1,22 +1,64 @@
+/**
+ * @file useEnglishTyping.js
+ * @description Manages the character-by-character animation of the
+ * Emperor's English dialogue within the chat interface.
+ *
+ * Updates the corresponding chat message as characters are revealed
+ * and provides a promise-based interface for detecting when the
+ * animation has finished.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 
+/**
+ * Time interval, in milliseconds, between English dialogue
+ * character animation updates.
+ *
+ * @constant {number}
+ */
 const ENGLISH_CHARACTER_INTERVAL_MS = 22;
 
 /**
- * Manages the character-by-character animation of the Emperor's
- * English translation.
+ * Custom hook for animating the Emperor's English dialogue.
  *
- * Updates the matching chat message as characters are revealed and
- * resolves the returned promise once the complete message is displayed.
+ * Manages the typing animation, updates the relevant chat message
+ * and provides a promise that resolves when the animation completes.
  *
- * @param {Function} setMessages - Updates the chat message list.
- * @returns {Object} Animation state and controls.
+ * @param {Function} setMessages - React state setter for updating
+ * the conversation message list.
+ *
+ * @returns {Object} An object containing the English typing controls.
+ * @returns {Function} returns.typeMessage - Starts the typing animation
+ * and returns a promise that resolves when it finishes.
  */
 function useEnglishTyping(setMessages) {
+  /**
+   * Stores the message currently being animated.
+   *
+   * Contains the message ID and its complete English translation.
+   */
   const [typingMessage, setTypingMessage] = useState(null);
+
+  /**
+   * Stores the promise resolver for the active typing animation.
+   *
+   * Allows the animation to notify the calling function when the
+   * complete translation has been displayed.
+   */
   const typingResolverRef = useRef(null);
 
-  // Animate the English translation character by character.
+  /**
+   * Controls the character-by-character English translation animation.
+   *
+   * Reveals the translation incrementally, updates the corresponding
+   * chat message and resolves the pending promise once the complete
+   * translation has been rendered.
+   *
+   * Clears the interval when the effect is cleaned up.
+   *
+   * @returns {Function|undefined} Cleanup function for the animation
+   * interval, or undefined when no animation is active.
+   */
   useEffect(() => {
     if (!typingMessage) return undefined;
 

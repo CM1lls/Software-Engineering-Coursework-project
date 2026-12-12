@@ -1,3 +1,18 @@
+/**
+ * @file useChatCommunication.js
+ * @description Handles communication between the React frontend
+ * and the Express backend.
+ *
+ * Sends visitor messages, conversation history and pending Emperor
+ * questions to the chat API. Validates the returned dialogue and
+ * trust state before passing the response back to the chat system.
+ */
+
+/**
+ * URL of the Express backend chat endpoint.
+ *
+ * @constant {string}
+ */
 const CHAT_API_URL = 'http://localhost:5000/api/chat';
 
 /**

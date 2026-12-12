@@ -1,8 +1,35 @@
+/**
+ * @file TrustStatus.jsx
+ * @description Displays the visitor's current imperial trust score.
+ *
+ * Presents a trust percentage and a visual progress bar whose colour
+ * changes according to the visitor's trust level. Displays a special
+ * imperial seal when maximum trust has been achieved.
+ */
+
 import '../StyleSheets/TrustStatus.css';
 
+/**
+ * Displays the visitor's imperial trust status.
+ *
+ * Calculates the appropriate trust bar colour, ensures the displayed
+ * trust score remains within the valid 0–100 range and displays the
+ * maximum-trust imperial seal when applicable.
+ *
+ * @param {Object} props - Component properties.
+ * @param {number} props.trustScore - The visitor's current trust score.
+ * @param {boolean} props.hasMaxTrust - Indicates whether maximum trust
+ * has been achieved.
+ * @returns {JSX.Element} The imperial trust status interface.
+ */
 function TrustStatus({ trustScore, hasMaxTrust }) {
 
-  // Determine trust bar colour
+  /**
+   * Determines the trust bar colour based on the visitor's trust score.
+   *
+   * @returns {string} The hexadecimal colour corresponding to the
+   * current trust level.
+   */
   const getTrustColour = () => {
     if (trustScore <= 25) return '#a83232';
     if (trustScore <= 50) return '#c47b32';
@@ -10,7 +37,12 @@ function TrustStatus({ trustScore, hasMaxTrust }) {
     return '#477a45';
   };
 
-  // Keep the displayed percentage within valid limits
+  /**
+   * Clamps the visitor's trust score between 0 and 100 to prevent
+   * invalid percentages or progress bar widths.
+   *
+   * @type {number}
+   */
   const safeTrust = Math.max(0, Math.min(100, trustScore));
 
   return (

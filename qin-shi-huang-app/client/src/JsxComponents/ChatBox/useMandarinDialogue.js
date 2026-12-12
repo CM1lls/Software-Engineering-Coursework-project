@@ -1,4 +1,14 @@
 /**
+ * @file useMandarinDialogue.js
+ * @description Manages the presentation and completion of the
+ * Emperor's Mandarin dialogue.
+ *
+ * Coordinates the Emperor's portrait state with the Mandarin
+ * dialogue component and provides a promise-based interface
+ * for waiting until the dialogue reveal has finished.
+ */
+
+/**
  * Manages the Emperor's Mandarin dialogue reveal sequence.
  *
  * Coordinates the portrait state with the Mandarin dialogue panel
@@ -27,7 +37,12 @@ function useMandarinDialogue({
         text,
         status: 'speaking',
 
-        // Return the portrait to idle after the Mandarin reveal.
+        /**
+         * Handles completion of the Mandarin dialogue reveal.
+         *
+         * Returns the Emperor's portrait to its idle state and resolves
+         * the promise returned by revealMandarin().
+         */
         onRevealComplete: () => {
           setPortraitState('idle');
           resolve();

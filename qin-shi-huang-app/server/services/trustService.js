@@ -1,6 +1,25 @@
+/**
+ * @file trustService.js
+ * @description Manages the visitor's trust score, including trust
+ * adjustments, maximum-trust achievements, and trust-state resets.
+ */
+
+/**
+ * The default trust score assigned when a new experience begins.
+ * @type {number}
+ */
 const INITIAL_TRUST_SCORE = 50;
 
+/**
+ * The visitor's current trust score, ranging from 0 to 100.
+ * @type {number}
+ */
 let trustScore = INITIAL_TRUST_SCORE;
+
+/**
+ * Tracks whether the visitor has achieved maximum imperial trust.
+ * @type {boolean}
+ */
 let hasMaxTrust = false;
 
 /**

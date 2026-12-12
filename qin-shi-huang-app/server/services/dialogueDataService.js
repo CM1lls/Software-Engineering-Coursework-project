@@ -7,7 +7,17 @@
  * conversation logic.
  */
 
+
+/**
+ * Node.js file-system module used to read and write dialogue JSON files.
+ * @type {typeof import('fs')}
+ */
 const fs = require('fs');
+
+/**
+ * Node.js path module used to construct platform-independent file paths.
+ * @type {typeof import('path')}
+ */
 const path = require('path');
 
 // ---------------------------------------------------------
@@ -122,8 +132,12 @@ const saveAiDialogueData = (data) => {
 /**
  * Adds a newly generated dialogue entry to the AI database.
  *
- * @param {Object} topic - Verified dialogue entry.
+ * Loads the existing database, appends the supplied topic,
+ * saves the updated database, and returns the updated data.
+ *
+ * @param {Object} topic - Verified dialogue entry to add.
  * @returns {Object} Updated AI dialogue data.
+ * @throws {Error} If the database cannot be read, updated, or saved.
  */
 const addAiDialogueTopic = (topic) => {
   const aiData = getAiDialogueData();

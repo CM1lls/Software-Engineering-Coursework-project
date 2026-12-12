@@ -1,3 +1,13 @@
+/**
+ * @file ChatBox.jsx
+ * @description Main chat interface for the Qin Shi Huang museum experience.
+ *
+ * Combines the chat messages, visitor input and suggested questions
+ * into a single interface. Connects these components to the useChat
+ * custom hook, which manages conversation state, backend communication,
+ * trust updates and dialogue animations.
+ */
+
 import ChatMessages from './ChatMessages';
 import ChatInput from './ChatInput';
 import ChatSuggestions from './ChatSuggestions';
@@ -11,13 +21,25 @@ import '../../StyleSheets/ChatBoxStyles/ChatSuggestions.css';
 import '../../StyleSheets/ChatBoxStyles/ChatDecorations.css';
 
 /**
- * Chat interface for the museum visitor.
+ * Main chat interface component.
  *
- * Connects the chat UI components to the useChat hook, which manages
- * conversation state, API communication and response animations.
+ * Connects the visitor-facing chat components to the useChat hook.
+ * Passes conversation data and interaction handlers to the relevant
+ * child components.
  *
  * @param {Object} props - Component properties.
- * @returns {JSX.Element}
+ * @param {number} props.trustScore - Visitor's current trust score.
+ * @param {Function} props.setTrustScore - Updates the visitor's trust score.
+ * @param {Function} props.setImperialDialogue - Updates the Emperor's dialogue.
+ * @param {Function} props.setPortraitState - Updates the Emperor's portrait state.
+ * @param {Function} props.setIsDead - Updates whether the visitor has reached the death ending.
+ * @param {boolean} props.isDead - Indicates whether the visitor has reached the death ending.
+ * @param {boolean} props.hasMaxTrust - Indicates whether maximum trust has been achieved.
+ * @param {Function} props.setHasMaxTrust - Updates the maximum-trust achievement state.
+ * @param {Function} props.onMaxTrustAchieved - Callback triggered when maximum trust is achieved.
+ * @param {boolean} props.isAchievementOpen - Indicates whether the achievement popup is currently open.
+ *
+ * @returns {JSX.Element} The complete chat interface.
  */
 function ChatBox({
   trustScore,
@@ -31,7 +53,14 @@ function ChatBox({
   onMaxTrustAchieved,
   isAchievementOpen,
 }) {
-  // Retrieve the chat state and actions from the custom hook.
+  /**
+   * Retrieves the conversation state and interaction handlers from
+   * the useChat custom hook.
+   *
+   * Supplies the current visitor state and its update functions so
+   * the hook can manage messages, suggestions, API communication
+   * and the Emperor's responses.
+   */
   const {
     input,
     setInput,

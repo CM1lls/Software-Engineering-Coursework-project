@@ -1,19 +1,28 @@
 /**
-- @file dialogueValidator.js
-- @description Validates AI-generated dialogue entries and prevents
-- repetitive responses within recent conversation history.
+ * @file dialogueValidionService.js
+ * @description Validates AI-generated dialogue entries and prevents
+ * repetitive responses within recent conversation history.
  */
 
+/**
+ * Minimum permitted trust adjustment for generated dialogue.
+ * @type {number}
+ */
 const MIN_TRUST_DELTA = -20;
+
+/**
+ * Maximum permitted trust adjustment for generated dialogue.
+ * @type {number}
+ */
 const MAX_TRUST_DELTA = 7;
 
 /**
-- Checks whether a candidate reply was already used in the
-- visitor's last 4 responses from Qin Shi Huang.
+ * Checks whether a candidate reply was already used in the
+ * visitor's last four responses from Qin Shi Huang.
  *
-- @param {string} replyText - Candidate dialogue response.
-- @param {Array<Object>} history - Previous conversation messages.
-- @returns {boolean} Whether the reply was recently spoken.
+ * @param {string} replyText - Candidate dialogue response.
+ * @param {Array<Object>} [history=[]] - Previous conversation messages.
+ * @returns {boolean} Whether the reply was recently spoken.
  */
 const wasJustSpoken = (replyText, history = []) => {
   if (!replyText || !Array.isArray(history) || history.length === 0) {
@@ -32,10 +41,13 @@ const wasJustSpoken = (replyText, history = []) => {
 };
 
 /**
-- Validates an optional emperorQuestion object on an AI draft.
+ * Validates an optional emperorQuestion object on an AI-generated draft.
  *
-- @param {Object|null|undefined} question - Optional Emperor question object.
-- @returns {boolean} Whether the question object is absent/null or structurally valid.
+ * Checks its prompts, acceptable keywords, suggested answers,
+ * success and failure responses, and optional trust adjustments.
+ *
+ * @param {Object|null|undefined} question - Optional Emperor question object.
+ * @returns {boolean} Whether the question object is absent, null, or structurally valid.
  */
 const isValidEmperorQuestion = (question) => {
   if (question === undefined || question === null) {
@@ -114,11 +126,14 @@ const isValidEmperorQuestion = (question) => {
 };
 
 /**
-- Checks whether an AI-generated dialogue entry has the
-- required structure and acceptable field values.
+ * Checks whether an AI-generated dialogue entry has the
+ * required structure and acceptable field values.
  *
-- @param {Object} draft - AI-generated dialogue entry.
-- @returns {boolean} Whether the entry has a valid structure.
+ * Validates its ID, triggers, bilingual responses, trust adjustment,
+ * follow-up options, and optional Emperor question.
+ *
+ * @param {Object} draft - AI-generated dialogue entry.
+ * @returns {boolean} Whether the entry has a valid structure.
  */
 const isValidDialogueDraft = (draft) => {
   if (!draft || typeof draft !== 'object' || Array.isArray(draft)) {

@@ -1,7 +1,27 @@
+/**
+ * @file IntroScreen.jsx
+ * @description Displays the introductory title screen for the
+ * Qin Shi Huang museum experience.
+ *
+ * Uses a palace background image, displays the experience title
+ * and provides an entry button that allows visitors to begin
+ * the interaction.
+ */
+
 import '../StyleSheets/IntroScreen.css';
 import Palace from '../assets/Palace.png';
 
-// Display the introductory title screen.
+/**
+ * Renders the introductory screen for the museum experience.
+ *
+ * Displays the palace background, experience title and entry button.
+ * Calls the supplied callback when the visitor chooses to enter.
+ *
+ * @param {Object} props - Component properties.
+ * @param {Function} props.onEnter - Callback executed when the
+ * visitor clicks the enter button.
+ * @returns {JSX.Element} The introductory title screen.
+ */
 export default function IntroScreen({ onEnter }) {
   return (
     <div

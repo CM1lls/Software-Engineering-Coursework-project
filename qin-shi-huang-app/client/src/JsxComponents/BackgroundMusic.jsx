@@ -1,3 +1,13 @@
+/**
+ * @file BackgroundMusic.jsx
+ * @description Manages background music for the Qin Shi Huang museum
+ * experience.
+ *
+ * Provides looping imperial ambience, volume control and a mute
+ * toggle. Automatically fades out and stops the music when the
+ * visitor reaches the execution ending.
+ */
+
 import { useState, useEffect } from 'react';
 
 import MusicOn from '../assets/MusicOn.png';
@@ -7,30 +17,59 @@ import imperialAmbience from '../assets/audio/Smooth-As-Silk.mp3';
 import '../StyleSheets/BackgroundMusic.css';
 
 /**
- * Provides looping background music with a toggle button.
+ * Background music component.
  *
- * Playback is initiated by the parent component when the visitor
- * enters the palace. Visitors can mute or restore the music.
+ * Manages audio playback, volume, mute functionality and the
+ * execution ending's music fade-out effect.
+ *
+ * @param {Object} props - Component properties.
+ * @param {React.RefObject<HTMLAudioElement>} props.audioRef -
+ * Reference to the audio element used for playback.
+ * @param {boolean} props.showControls - Determines whether the
+ * visitor can access the music controls.
+ * @param {boolean} props.isDead - Indicates whether the visitor
+ * has reached the execution ending.
+ *
+ * @returns {JSX.Element} The audio element and music controls.
  */
 export default function BackgroundMusic({ audioRef, showControls, isDead }) {
   const [isMuted, setIsMuted] = useState(false);
 
-// Set the initial background music volume.
-useEffect(() => {
-  if (!audioRef.current) return;
+    /**
+     * Sets the initial background music volume when the audio element
+     * becomes available.
+     *
+     * @returns {void}
+     */
+    useEffect(() => {
+    if (!audioRef.current) return;
 
-  audioRef.current.volume = 0.12;
-}, [audioRef]);
+    audioRef.current.volume = 0.12;
+    }, [audioRef]);
 
-// Synchronise the mute setting with the audio element.
-useEffect(() => {
-  if (!audioRef.current) return;
+    /**
+     * Synchronises the React mute state with the audio element whenever
+     * the mute setting changes.
+     *
+     * @returns {void}
+     */
+    useEffect(() => {
+    if (!audioRef.current) return;
 
-  audioRef.current.muted = isMuted;
-}, [audioRef, isMuted]);
+    audioRef.current.muted = isMuted;
+    }, [audioRef, isMuted]);
 
 
-    // Gradually fade out the music when the visitor is executed.
+    /**
+     * Gradually reduces the background music volume when the visitor
+     * reaches the execution ending.
+     *
+     * Stops playback and resets the audio position once the volume
+     * reaches zero. Clears the fade interval during effect cleanup.
+     *
+     * @returns {Function|void} Cleanup function that clears the
+     * fade interval, or undefined if no fade is required.
+     */
     useEffect(() => {
     if (!isDead || !audioRef.current) return;
 

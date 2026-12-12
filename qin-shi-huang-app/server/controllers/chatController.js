@@ -3,10 +3,28 @@
  * @description Validates chat requests, runs the dialogue pipeline and
  * applies trust changes on the backend as the authoritative source.
  */
+
 const { getDialogueResponse } = require('../services/dialogueService');
 const { updateTrust, getTrustState, resetTrust } = require('../services/trustService');
 
-/** Processes a visitor message, including an optional answer to an active Emperor question. */
+/**
+ * Processes a visitor's chat message and applies the resulting
+ * trust adjustment.
+ *
+ * Validates the incoming request, retrieves the appropriate
+ * dialogue response, and updates the backend trust state.
+ * An optional pending Emperor question answer is also passed
+ * to the dialogue service.
+ *
+ * Returns the dialogue response combined with the updated
+ * trust state, or an appropriate HTTP error response.
+ *
+ * @param {import('express').Request} req - Express request containing
+ * the visitor's message, conversation history and optional pending question.
+ * @param {import('express').Response} res - Express response used to
+ * return the dialogue result or an error.
+ * @returns {Promise<import('express').Response>} The HTTP response.
+ */
 exports.handleChat = async (req, res) => {
   try {
     const { message, history = [], pendingQuestion = null } = req.body;
@@ -29,5 +47,17 @@ exports.handleChat = async (req, res) => {
   }
 };
 
-/** Resets trust for a new single-visitor museum session. */
+/**
+ * Resets the backend trust state for a new single-visitor
+ * museum session.
+ *
+ * Calls the trust service to restore the initial trust values
+ * and returns the resulting state as a JSON response.
+ *
+ * @param {import('express').Request} _req - Express request
+ * (unused by this handler).
+ * @param {import('express').Response} res - Express response used
+ * to return the reset trust state.
+ * @returns {import('express').Response} The HTTP response.
+ */
 exports.resetChatState = (_req, res) => res.json(resetTrust());

@@ -1,3 +1,16 @@
+/**
+ * @file useChat.js
+ * @description Main custom hook for managing the Qin Shi Huang museum
+ * conversation.
+ *
+ * Coordinates chat state, backend communication, Mandarin dialogue
+ * presentation, English translation animations, trust updates and
+ * visitor ending conditions.
+ *
+ * Delegates individual responsibilities to specialised custom hooks
+ * to keep the chat management logic organised.
+ */
+
 import { useState } from 'react';
 import useChatState from './useChatState';
 import useEnglishTyping from './useEnglishTyping';
@@ -19,24 +32,31 @@ const wait = (duration) =>
   new Promise((resolve) => window.setTimeout(resolve, duration));
 
 /**
- * Manages the museum chat by coordinating its state, backend communication
- * and bilingual response animations.
+ * Manages the complete visitor chat interaction.
  *
- * Individual responsibilities are delegated to smaller custom hooks:
- * - useChatState manages the chat interface state.
- * - useEnglishTyping handles the English typing animation.
- * - useMandarinDialogue handles the Mandarin reveal.
- * - useChatCommunication handles backend requests and validation.
+ * Coordinates conversation state, backend requests, bilingual
+ * dialogue animations, trust changes and achievement conditions.
  *
  * @param {Object} props - Hook configuration.
- * @param {Function} props.setTrustScore - Updates the visitor trust score.
- * @param {Function} props.setImperialDialogue - Updates the Mandarin dialogue.
- * @param {Function} props.setPortraitState - Updates the Emperor's portrait.
- * @param {Function} props.setIsDead - Triggers the visitor death sequence.
- * @param {boolean} props.isDead - Whether the visitor has been executed.
- * @param {Function} props.setHasMaxTrust - Records maximum imperial trust.
- * @param {Function} props.onMaxTrustAchieved - Displays the achievement popup.
- * @returns {Object} Chat state, actions and scroll reference.
+ * @param {Function} props.setTrustScore - Updates the visitor's trust score.
+ * @param {Function} props.setImperialDialogue - Updates the Emperor's Mandarin dialogue.
+ * @param {Function} props.setPortraitState - Updates the Emperor's portrait state.
+ * @param {Function} props.setIsDead - Triggers the visitor's execution ending.
+ * @param {boolean} props.isDead - Indicates whether the visitor has been executed.
+ * @param {Function} props.setHasMaxTrust - Updates the maximum-trust achievement state.
+ * @param {Function} props.onMaxTrustAchieved - Triggers the maximum-trust achievement popup.
+ *
+ * @returns {Object} An object containing chat state, references and interaction handlers.
+ * @returns {string} return.input - Current visitor input.
+ * @returns {Function} return.setInput - Updates the visitor input.
+ * @returns {Array} return.messages - Conversation message history.
+ * @returns {Array} return.suggestions - Suggested questions for the visitor.
+ * @returns {boolean} return.loading - Indicates whether the Emperor is responding.
+ * @returns {string} return.loadingMessage - Current loading message.
+ * @returns {string|null} return.pendingQuestion - Unanswered Emperor question, if present.
+ * @returns {React.RefObject} return.chatEndRef - Reference used to scroll to the latest message.
+ * @returns {Function} return.sendMessage - Handles visitor message submission.
+ * @returns {Function} return.selectSuggestion - Places a suggested question into the input.
  */
 function useChat({
   setTrustScore,
@@ -63,7 +83,15 @@ function useChat({
     messageIdRef,
   } = useChatState();
 
-  // Tracks whether the visitor still has an unanswered Emperor question.
+  /**
+   * Stores the Emperor's unanswered question, if one exists.
+   *
+   * This value is passed to the backend with the visitor's next message
+   * so that the backend can determine whether the visitor is answering
+   * an outstanding question.
+   *
+   * @type {[Object|null, Function]}
+   */
   const [pendingQuestion, setPendingQuestion] = useState(null);
 
   // Delegate the English translation animation.
@@ -241,7 +269,12 @@ function useChat({
    */
   const selectSuggestion = (question) => setInput(question);
 
-  // Expose only the state and actions required by ChatBox.
+  /**
+   * Exposes the chat state, references and interaction handlers
+   * required by the ChatBox component.
+   *
+   * @returns {Object} The public interface of the useChat hook.
+   */
   return {
     input,
     setInput,

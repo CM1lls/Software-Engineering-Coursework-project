@@ -1,21 +1,33 @@
 /**
-- @file emperorQuestionService.js
-- @description Manages Qin Shi Huang's interactive questions,
-- including attaching unasked challenges and grading visitor answers.
+ * @file emperorQuestionService.js
+ * @description Manages Qin Shi Huang's interactive questions,
+ * including attaching unasked challenges and grading visitor answers.
  */
 
+/**
+ * Default trust increase awarded for correctly answering an Emperor question.
+ * @type {number}
+ */
 const DEFAULT_QUESTION_PASS_DELTA = 7;
+
+/**
+ * Default trust decrease applied for incorrectly answering an Emperor question.
+ * @type {number}
+ */
 const DEFAULT_QUESTION_FAIL_DELTA = -15;
 
 /**
-- Evaluates a visitor's answer when Qin Shi Huang has asked a question.
-- Searches both core and AI-generated topics.
+ * Evaluates a visitor's answer when Qin Shi Huang has asked a question.
+ * Searches both core and AI-generated dialogue topics.
  *
-- @param {string} userInput - Normalised visitor message.
-- @param {string} pendingQuestionId - Topic ID of the active question.
-- @param {Object} coreData - Original dialogue database.
-- @param {Object} aiData - AI-generated dialogue database.
-- @returns {Object|null} Graded response or null if topic not found.
+ * Compares the visitor's response against the question's
+ * acceptable keywords and generates the appropriate result.
+ *
+ * @param {string} userInput - Normalised visitor message.
+ * @param {string} pendingQuestionId - Topic ID of the active question.
+ * @param {Object} coreData - Original dialogue database.
+ * @param {Object} aiData - AI-generated dialogue database.
+ * @returns {Object|null} Graded response or null if the topic is not found.
  */
 const evaluateEmperorAnswer = (
   userInput,
@@ -71,13 +83,16 @@ const evaluateEmperorAnswer = (
 };
 
 /**
-- Attaches Qin Shi Huang's question as separate payload fields so
-- the frontend can display his reaction first, pause, and then
-- reveal the question.
+ * Attaches Qin Shi Huang's question as separate payload fields so
+ * the frontend can display his reaction first, pause, and then
+ * reveal the question.
  *
-- @param {Object} response - Matched dialogue response.
-- @param {Array<Object>} history - Conversation history.
-- @returns {Object} Response enriched with separate question fields if applicable.
+ * Prevents questions from being repeated if they have already
+ * appeared in the conversation history.
+ *
+ * @param {Object} response - Matched dialogue response.
+ * @param {Array<Object>} [history=[]] - Previous conversation messages.
+ * @returns {Object} Response enriched with question fields where applicable.
  */
 const attachEmperorQuestion = (response, history = []) => {
   if (!response || !response.emperorQuestion) {
