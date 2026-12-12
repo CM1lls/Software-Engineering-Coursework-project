@@ -46,7 +46,7 @@
   font-weight: normal;
   letter-spacing: 1px;
 
-  padding: 10px;
+  padding: 7px;
   margin: 0;
 
   /* Imperial styling */
@@ -70,13 +70,19 @@
 
 /* Smaller screens */
 @media (max-width: 750px) {
+
   .chat-panel {
-    min-height: 600px;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+
+    overflow: hidden;
   }
 
   .scroll-content {
-    width: 74%;
-    height: 76%;
+    height: 74%;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .chat-heading {

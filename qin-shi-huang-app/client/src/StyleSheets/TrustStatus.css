@@ -1,8 +1,6 @@
 
-/* Overall trust and mood container */
+/* Overall trust container */
 .trust-status {
-  grid-area: trust;
-
   width: 75%;
   justify-self: center;
   align-self: end;
@@ -16,12 +14,6 @@
 
   color: #c5b18f;
   font-family: Georgia, serif;
-}
-
-/* Mood display */
-.mood-display {
-  text-align: center;
-  font-size: 16px;
 }
 
 /* Trust label and numerical score */

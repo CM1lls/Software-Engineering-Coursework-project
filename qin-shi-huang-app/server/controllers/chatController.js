@@ -1,66 +1,36 @@
 /**
- * @file ChatController.js
- * @description Handles incoming chat requests from the frontend.
- *
- * The controller is responsible for:
- * 1. Validating incoming requests.
- * 2. Passing messages to the dialogue service.
- * 3. Returning dialogue responses to the frontend.
- *
- * Conversation logic and AI processing are handled separately
- * by dialogueService.js.
+ * @file chatController.js
+ * @description Validates chat requests, runs the dialogue pipeline and
+ * applies trust changes on the backend as the authoritative source.
  */
+const { getDialogueResponse } = require('../services/dialogueService');
+const { updateTrust, getTrustState, resetTrust } = require('../services/trustService');
 
-const {
-  getDialogueResponse,
-} = require('../services/dialogueService');
-
-
-/**
- * Processes an incoming chat request.
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @returns {Promise<void>}
- */
+/** Processes a visitor message, including an optional answer to an active Emperor question. */
 exports.handleChat = async (req, res) => {
   try {
-    const { message, history = [] } = req.body;
-
-    // Validate the visitor's message.
-    if (
-      typeof message !== 'string' ||
-      !message.trim()
-    ) {
-      return res.status(400).json({
-        error: 'Empty or invalid message',
-      });
+    const { message, history = [], pendingQuestion = null } = req.body;
+    if (typeof message !== 'string' || !message.trim()) {
+      return res.status(400).json({ error: 'Empty or invalid message' });
     }
-
-    // Validate the conversation history.
     if (!Array.isArray(history)) {
-      return res.status(400).json({
-        error: 'Invalid conversation history',
-      });
+      return res.status(400).json({ error: 'Invalid conversation history' });
+    }
+    if (pendingQuestion !== null && typeof pendingQuestion !== 'string') {
+      return res.status(400).json({ error: 'Invalid pending question' });
     }
 
-    // Request a response from the dialogue service.
-    const response = await getDialogueResponse(
-      message,
-      history
-    );
-
-    // Return the dialogue response to the frontend.
-    return res.json(response);
-
+    const dialogue = await getDialogueResponse(message, history, pendingQuestion);
+    const trustState = updateTrust(dialogue.trustDelta);
+    return res.json({ ...dialogue, ...trustState });
   } catch (error) {
-    console.error(
-      '[Chat Controller Error]',
-      error
-    );
-
-    return res.status(500).json({
-      error: 'An error occurred while processing your message.',
-    });
+    console.error('[Chat Controller Error]', error);
+    return res.status(500).json({ error: 'An error occurred while processing your message.' });
   }
 };
+
+/** Returns the current visitor trust state. */
+exports.getChatState = (_req, res) => res.json(getTrustState());
+
+/** Resets trust for a new single-visitor museum session. */
+exports.resetChatState = (_req, res) => res.json(resetTrust());

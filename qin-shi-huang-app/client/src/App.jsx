@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import ChatBox from './JsxComponents/ChatBox/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
@@ -9,6 +9,7 @@ import IntroScreen from './JsxComponents/IntroScreen';
 import TransitionScreen from './JsxComponents/TransitionScreen';
 import DeathScreen from './JsxComponents/DeathScreen';
 import AchievementScreen from './JsxComponents/AchievementScreen';
+import BackgroundMusic from './JsxComponents/BackgroundMusic';
 
 import './App.css';
 
@@ -17,9 +18,14 @@ export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
 
-  // States to track the Emperor's trust score and mood
-  const [trustScore, setTrustScore] = useState(50);
+  // Trust state is initially unknown until retrieved from the backend.
+  const [trustScore, setTrustScore] = useState(null);
+
+  // Tracks the Emperor's current conversational mood.
   const [mood, setMood] = useState('Regal');
+
+  // Tracks whether the initial backend state has been retrieved.
+  const [trustLoaded, setTrustLoaded] = useState(false);
 
   // Tracks whether the visitor has achieved maximum imperial trust.
   const [hasMaxTrust, setHasMaxTrust] = useState(false);
@@ -33,6 +39,9 @@ export default function App() {
   // Tracks whether the visitor has been executed.
   const [isDead, setIsDead] = useState(false);  
 
+  // Provides access to the background music audio element.
+  const audioRef = useRef(null);
+
   // State to track the Emperor's current dialogue text and status.
   const [imperialDialogue, setImperialDialogue] = useState({
     text: '',
@@ -40,13 +49,57 @@ export default function App() {
     onRevealComplete: null,
   });
 
+  /**
+ * Retrieves the initial visitor state from the backend.
+ *
+ * The backend is the single source of truth for trust.
+ */
+  useEffect(() => {
+    const fetchInitialState = async () => {
+      try {
+        const response = await fetch(
+          'http://localhost:5000/api/chat/reset',
+          {
+            method: 'POST',
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            `Server responded with status ${response.status}`
+          );
+        }
+
+        const data = await response.json();
+
+        if (
+          !Number.isFinite(data.trustScore) ||
+          typeof data.hasMaxTrust !== 'boolean'
+        ) {
+          throw new Error('The backend returned an invalid visitor state.');
+        }
+
+        setTrustScore(data.trustScore);
+        setHasMaxTrust(data.hasMaxTrust);
+        setTrustLoaded(true);
+
+      } catch (error) {
+        console.error('Unable to retrieve initial visitor state:', error);
+      }
+    };
+
+    fetchInitialState();
+  }, []);
+
   // Determine the Emperor's expression from the visitor's trust score.
   const trustExpression =
-    trustScore < 30
-      ? 'angry'
-      : trustScore > 70
-        ? 'pleased'
-        : 'neutral';
+    trustScore === null
+      ? 'neutral'
+      : trustScore < 30
+        ? 'angry'
+        : trustScore > 70
+          ? 'pleased'
+          : 'neutral';
 
   // Thinking and talking take priority over the trust-based expression.
   const currentPortraitState =
@@ -54,9 +107,16 @@ export default function App() {
     
   // Handle entering the palace
   const handleEnter = () => {
-    if (transitioning) return;
+    if (transitioning || !trustLoaded) return;
+
+    // Start playback directly from the visitor's button click.
+    audioRef.current?.play().catch((error) => {
+    console.warn('Background music could not start:', error);
+    });
+
     setTransitioning(true);
   };
+  
 
   // Wait for fade to black before switching screens
   useEffect(() => {
@@ -82,6 +142,12 @@ export default function App() {
   
   return (
     <>
+    <BackgroundMusic
+      audioRef={audioRef}
+      showControls={hasEntered}
+      isDead={isDead}
+    />
+
       {!hasEntered ? (
         <IntroScreen onEnter={handleEnter} />
       ) : (
@@ -96,25 +162,34 @@ export default function App() {
             <div className="header-decoration"></div>
           </header>
 
-          {/* Trust status display */}
-          <TrustStatus
-            trustScore={trustScore}
-            mood={mood}
-            hasMaxTrust={hasMaxTrust}
-          />
+          {/* Emperor portrait and overlay elements */}
+          <div className="emperor-panel">
+
+            {/* Shared container for the portrait and its overlay elements */}
+            <div className="portrait-stage">
+
+              {/* Emperor portrait */}
+              <Portrait state={currentPortraitState} />
+
+              {/* Trust status displayed over the portrait */}
+              <TrustStatus
+                trustScore={trustScore}
+                hasMaxTrust={hasMaxTrust}
+              />
+
+              {/* Mandarin dialogue displayed over the portrait */}
+              <EmperorDialogue
+                text={imperialDialogue.text}
+                status={imperialDialogue.status}
+                onRevealComplete={imperialDialogue.onRevealComplete}
+              />
+
+            </div>
+
+          </div>
 
           {/* Framed images display */}
           <Frame />
-
-          {/* Emperor portrait display */}
-          <Portrait state={currentPortraitState} />
-
-          {/* Emperor dialogue display */}
-          <EmperorDialogue
-            text={imperialDialogue.text}
-            status={imperialDialogue.status}
-            onRevealComplete={imperialDialogue.onRevealComplete}
-          />
 
           {/* Chat display */}
           <ChatBox

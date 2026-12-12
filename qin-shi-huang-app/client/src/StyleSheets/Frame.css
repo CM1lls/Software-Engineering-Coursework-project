@@ -28,3 +28,11 @@
   object-fit: contain;
   object-position: center;
 }
+
+/* Larger frame on mobile screens */
+@media (max-width: 750px) {
+  .frame {
+    width: 100%;
+    height: 96%;
+  }
+}
