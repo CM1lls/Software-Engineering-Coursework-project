@@ -30,7 +30,7 @@ const {
 const {
   wasJustSpoken,
   isValidDialogueDraft,
-} = require('./dialogueValidator');
+} = require('./dialogueValidationService');
 
 const {
   evaluateEmperorAnswer,

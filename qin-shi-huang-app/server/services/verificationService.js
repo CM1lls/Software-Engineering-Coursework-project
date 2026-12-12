@@ -53,11 +53,9 @@ EMPEROR QUESTION REQUIREMENT (THIS TURN):
     "successReply": "Emperor's pleased response in English.",
     "successMandarinReply": "Faithful Simplified Chinese translation.",
     "successTrustDelta": 7,
-    "successMood": "Pleased",
     "failureReply": "Emperor's angry response covering BOTH losing choices in English.",
     "failureMandarinReply": "Faithful Simplified Chinese translation.",
     "failureTrustDelta": -15,
-    "failureMood": "Furious"
   }`
     : '';
 
@@ -87,7 +85,6 @@ Return JSON ONLY:
   "reply": "Punchy 2-sentence English response.",
   "mandarinReply": "Faithful Simplified Chinese translation in readable modern characters.",
   "trustDelta": 0,
-  "mood": "Arrogant",
   "followUpOptions": ["Visitor question 1", "Visitor question 2", "Visitor question 3"]${questionSchema}
 }
 `;

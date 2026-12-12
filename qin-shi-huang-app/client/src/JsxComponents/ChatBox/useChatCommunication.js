@@ -3,12 +3,16 @@ const CHAT_API_URL = 'http://localhost:5000/api/chat';
 /**
  * Sends a visitor message to the backend and retrieves the Emperor's response.
  *
+ * Includes the conversation history and any pending question so the backend
+ * can correctly evaluate answers to the Emperor's questions.
+ *
  * @param {string} message - The visitor's message.
  * @param {Array<Object>} history - Previous conversation messages.
- * @returns {Promise<Object>} The validated dialogue and updated trust state.
+ * @param {Object|null} pendingQuestion - Current unanswered Emperor question.
+ * @returns {Promise<Object>} Validated dialogue and updated trust state.
  * @throws {Error} If the request fails or the response is invalid.
  */
-export async function sendChatMessage(message, history) {
+export async function sendChatMessage(message, history, pendingQuestion = null) {
   const response = await fetch(CHAT_API_URL, {
     method: 'POST',
     headers: {
@@ -16,6 +20,7 @@ export async function sendChatMessage(message, history) {
     },
     body: JSON.stringify({
       message,
+      pendingQuestion,
       history,
     }),
   });

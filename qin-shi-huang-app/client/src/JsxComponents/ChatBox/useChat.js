@@ -1,139 +1,101 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import useChatState from './useChatState';
+import useEnglishTyping from './useEnglishTyping';
+import { sendChatMessage } from './useChatCommunication';
+import useMandarinDialogue from './useMandarinDialogue';
 
 const MIN_THINKING_TIME_MS = 850;
 const MANDARIN_TO_ENGLISH_PAUSE_MS = 650;
 const REPLY_TO_QUESTION_PAUSE_MS = 1400;
-const ENGLISH_CHARACTER_INTERVAL_MS = 22;
+const ENDING_DELAY_MS = 1200;
 
 /**
-- Waits for a short, deliberate pause without blocking the browser.
+ * Waits for a short, deliberate pause without blocking the browser.
  *
-- @param {number} duration - Delay in milliseconds.
-- @returns {Promise<void>} Resolves after the delay.
+ * @param {number} duration - Delay in milliseconds.
+ * @returns {Promise<void>} Resolves after the delay.
  */
 const wait = (duration) =>
   new Promise((resolve) => window.setTimeout(resolve, duration));
 
 /**
-- Manages the museum chat's state, API communication and response animations.
+ * Manages the museum chat by coordinating its state, backend communication
+ * and bilingual response animations.
  *
-- The English response is displayed in the chat after the matching
-- Mandarin response has finished appearing in the Emperor Dialogue panel.
+ * Individual responsibilities are delegated to smaller custom hooks:
+ * - useChatState manages the chat interface state.
+ * - useEnglishTyping handles the English typing animation.
+ * - useMandarinDialogue handles the Mandarin reveal.
+ * - useChatCommunication handles backend requests and validation.
  *
-- @param {Object} props - Hook configuration.
-- @returns {Object} Chat state, actions and scroll reference.
+ * @param {Object} props - Hook configuration.
+ * @param {Function} props.setTrustScore - Updates the visitor trust score.
+ * @param {Function} props.setImperialDialogue - Updates the Mandarin dialogue.
+ * @param {Function} props.setPortraitState - Updates the Emperor's portrait.
+ * @param {Function} props.setIsDead - Triggers the visitor death sequence.
+ * @param {boolean} props.isDead - Whether the visitor has been executed.
+ * @param {Function} props.setHasMaxTrust - Records maximum imperial trust.
+ * @param {Function} props.onMaxTrustAchieved - Displays the achievement popup.
+ * @returns {Object} Chat state, actions and scroll reference.
  */
 function useChat({
-  trustScore,
   setTrustScore,
-  setMood,
   setImperialDialogue,
   setPortraitState,
   setIsDead,
   isDead,
-  hasMaxTrust,
   setHasMaxTrust,
   onMaxTrustAchieved,
 }) {
-  // Chat interface state.
-  const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([]);
-  const [suggestions, setSuggestions] = useState([
-    'Greetings, Your Majesty',
-    'How did you conquer China?',
-    'When will you die?',
-  ]);
-  const [loading, setLoading] = useState(false);
-  const [loadingMessage, setLoadingMessage] = useState(
-    'Qin Shi Huang is considering your words...'
-  );
+  // Manage the state and references required by the chat interface.
+  const {
+    input,
+    setInput,
+    messages,
+    setMessages,
+    suggestions,
+    setSuggestions,
+    loading,
+    setLoading,
+    loadingMessage,
+    setLoadingMessage,
+    chatEndRef,
+    messageIdRef,
+  } = useChatState();
+
+  // Tracks whether the visitor still has an unanswered Emperor question.
   const [pendingQuestion, setPendingQuestion] = useState(null);
 
-  // State used to control the English character-by-character animation.
-  const [typingMessage, setTypingMessage] = useState(null);
+  // Delegate the English translation animation.
+  const { typeMessage } = useEnglishTyping(setMessages);
 
-  // References used for scrolling, message IDs and animation completion.
-  const chatEndRef = useRef(null);
-  const messageIdRef = useRef(0);
-  const typingResolverRef = useRef(null);
-
-  // Keep the newest conversation visible as messages are added or typed.
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'end',
-    });
-  }, [messages, loading]);
-
-  // Animate the English translation after the Mandarin reveal has finished.
-  useEffect(() => {
-    if (!typingMessage) return undefined;
-
-    const characters = Array.from(typingMessage.text);
-    let visibleCount = 0;
-
-    const timer = window.setInterval(() => {
-      visibleCount = Math.min(visibleCount + 2, characters.length);
-      const visibleText = characters.slice(0, visibleCount).join('');
-
-      setMessages((previous) =>
-        previous.map((message) =>
-          message.id === typingMessage.id
-            ? { ...message, text: visibleText }
-            : message
-        )
-      );
-
-      if (visibleCount >= characters.length) {
-        window.clearInterval(timer);
-
-        setMessages((previous) =>
-          previous.map((message) =>
-            message.id === typingMessage.id
-              ? { ...message, text: typingMessage.text }
-              : message
-          )
-        );
-
-        setTypingMessage(null);
-
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            typingResolverRef.current?.();
-            typingResolverRef.current = null;
-          });
-        });
-      }
-    }, ENGLISH_CHARACTER_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [typingMessage]);
+  // Delegate the Mandarin dialogue reveal.
+  const { revealMandarin } = useMandarinDialogue({
+    setImperialDialogue,
+    setPortraitState,
+  });
 
   /**
-- Plays a single Mandarin speech + English translation bubble sequence.
+   * Plays one complete Emperor response.
    *
-- @param {string} mandarinText - Mandarin text for the top dialogue panel.
-- @param {string} englishText - English text to type into the chat log.
-- @returns {Promise<void>}
+   * The Mandarin dialogue is revealed first, followed by a short pause
+   * and the character-by-character English translation.
+   *
+   * @param {string} mandarinText - Mandarin dialogue to display.
+   * @param {string} englishText - English translation to display.
+   * @returns {Promise<void>} Resolves after both animations finish.
    */
   const playEmperorTurn = async (mandarinText, englishText) => {
-    setPortraitState('talking');
     setLoadingMessage('The Emperor is speaking...');
 
-    await new Promise((resolve) => {
-      setImperialDialogue({
-        text: mandarinText,
-        status: 'speaking',
-        onRevealComplete: () => {
-          setPortraitState('idle');
-          resolve();
-        },
-      });
-    });
+    // Wait for the Mandarin dialogue animation to finish.
+    await revealMandarin(mandarinText);
 
+    // Allow a brief pause before displaying the translation.
     setLoadingMessage("Translating the Emperor's words...");
     await wait(MANDARIN_TO_ENGLISH_PAUSE_MS);
 
+    // Add an empty message which will be populated by the typing hook.
     const emperorMessage = {
       id: ++messageIdRef.current,
       sender: 'Qin Shi Huang',
@@ -142,21 +104,18 @@ function useChat({
 
     setMessages((previous) => [...previous, emperorMessage]);
 
-    await new Promise((resolve) => {
-      typingResolverRef.current = resolve;
-
-      setTypingMessage({
-        id: emperorMessage.id,
-        text: englishText,
-      });
-    });
+    // Wait until the complete English translation has appeared.
+    await typeMessage(emperorMessage.id, englishText);
   };
 
   /**
-- Sends a visitor question and coordinates the bilingual response sequence.
+   * Sends a visitor message and coordinates the complete response sequence.
    *
-- @param {React.FormEvent<HTMLFormElement>} event - Form submission event.
-- @returns {Promise<void>}
+   * Handles the Emperor's primary response, optional follow-up questions,
+   * trust changes, achievement notifications and the zero-trust ending.
+   *
+   * @param {React.FormEvent<HTMLFormElement>} event - Form submission event.
+   * @returns {Promise<void>}
    */
   const sendMessage = async (event) => {
     event.preventDefault();
@@ -165,6 +124,7 @@ function useChat({
 
     if (!userText || loading || isDead) return;
 
+    // Add the visitor's message to the conversation.
     const userMessage = {
       id: ++messageIdRef.current,
       sender: 'You',
@@ -181,57 +141,37 @@ function useChat({
     setImperialDialogue({ text: '', status: 'thinking' });
 
     try {
-      const request = fetch('http://localhost:5000/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: userText,
-          pendingQuestion,
-          history: updatedMessages.map(({ sender, text }) => ({
-            sender,
-            text,
-          })),
-        }),
-      });
+      // Send the request immediately while ensuring a minimum thinking delay.
+      const request = sendChatMessage(
+        userText,
+        updatedMessages.map(({ sender, text }) => ({
+          sender,
+          text,
+        })),
+        pendingQuestion
+      );
 
-      const [response] = await Promise.all([
+      const [data] = await Promise.all([
         request,
         wait(MIN_THINKING_TIME_MS),
       ]);
 
-      if (!response.ok) {
-        throw new Error(`Server responded with status ${response.status}`);
-      }
 
-      const data = await response.json();
-
-      if (
-        typeof data.reply !== 'string' ||
-        !data.reply.trim() ||
-        typeof data.mandarinReply !== 'string' ||
-        !data.mandarinReply.trim()
-      ) {
-        throw new Error(
-          'The server response is missing its English or Mandarin dialogue.'
-        );
-      }
-
-      setMood(data.mood || 'Regal');
+      // Preserve the pending question returned by the backend.
       setPendingQuestion(data.pendingQuestion || null);
 
-      // Trust is calculated by the backend, not trusted to client-side arithmetic.
-      const updatedTrustScore = Number.isFinite(data.trustScore)
-        ? data.trustScore
-        : trustScore;
-      const reachedMaxTrust = data.reachedMaxTrust === true;
+      // The backend remains the authoritative source of visitor trust.
+      const updatedTrustScore = data.trustScore;
 
       setTrustScore(updatedTrustScore);
-      setHasMaxTrust(data.hasMaxTrust === true);
+      setHasMaxTrust(data.hasMaxTrust);
 
-      // 1. Play the Emperor's primary reaction.
+      const reachedMaxTrust = data.reachedMaxTrust;
+
+      // 1. Display the Emperor's primary response.
       await playEmperorTurn(data.mandarinReply, data.reply);
 
-      // 2. If the Emperor has a follow-up question, pause briefly before asking it.
+      // 2. Display an additional question if the Emperor has generated one.
       if (
         typeof data.questionPrompt === 'string' &&
         data.questionPrompt.trim() &&
@@ -240,23 +180,31 @@ function useChat({
       ) {
         setPortraitState('thinking');
         setLoadingMessage('Qin Shi Huang prepares a test for you...');
+
         await wait(REPLY_TO_QUESTION_PAUSE_MS);
 
-        await playEmperorTurn(data.questionMandarinPrompt, data.questionPrompt);
+        await playEmperorTurn(
+          data.questionMandarinPrompt,
+          data.questionPrompt
+        );
       }
 
+      // 3. Display the maximum-trust achievement after all dialogue finishes.
       if (reachedMaxTrust) {
-        await wait(1200);
+        await wait(ENDING_DELAY_MS);
         onMaxTrustAchieved?.();
       }
 
+      // 4. Trigger the execution sequence if trust reaches zero.
       if (data.reachedZeroTrust === true || updatedTrustScore === 0) {
-        await wait(1200);
+        await wait(ENDING_DELAY_MS);
+
         console.log('Death sequence triggered');
         setIsDead(true);
         return;
       }
 
+      // 5. Update the suggested questions for the next interaction.
       if (
         Array.isArray(data.followUpOptions) &&
         data.followUpOptions.length > 0
@@ -266,6 +214,7 @@ function useChat({
     } catch (error) {
       console.error('Unable to complete the Emperor dialogue:', error);
 
+      // Restore the interface if the request or animation fails.
       setPortraitState('idle');
       setImperialDialogue({ text: '', status: 'idle' });
 
@@ -278,6 +227,7 @@ function useChat({
         },
       ]);
     } finally {
+      // Restore the normal chat interface after the response sequence.
       setPortraitState('idle');
       setLoading(false);
       setLoadingMessage('Qin Shi Huang is considering your words...');
@@ -285,12 +235,13 @@ function useChat({
   };
 
   /**
-- Places a suggested question into the input field.
+   * Places a suggested question into the visitor's input field.
    *
-- @param {string} question - Suggested visitor question.
+   * @param {string} question - Suggested visitor question.
    */
   const selectSuggestion = (question) => setInput(question);
 
+  // Expose only the state and actions required by ChatBox.
   return {
     input,
     setInput,

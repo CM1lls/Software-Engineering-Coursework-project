@@ -155,11 +155,6 @@ const isValidDialogueDraft = (draft) => {
     draft.trustDelta >= MIN_TRUST_DELTA &&
     draft.trustDelta <= MAX_TRUST_DELTA;
 
-  const validMood =
-    typeof draft.mood === 'string' &&
-    draft.mood.trim().length > 0 &&
-    draft.mood.length <= 50;
-
   const validFollowUps =
     Array.isArray(draft.followUpOptions) &&
     draft.followUpOptions.length >= 1 &&
@@ -177,7 +172,6 @@ const isValidDialogueDraft = (draft) => {
     validReply &&
     validMandarinReply &&
     validTrustDelta &&
-    validMood &&
     validFollowUps &&
     isValidEmperorQuestion(draft.emperorQuestion)
   );

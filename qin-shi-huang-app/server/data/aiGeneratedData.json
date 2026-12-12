@@ -10,7 +10,6 @@
       "reply": "The cinnabar you drink is the elixir of the gods; if it poisons me, it is a test I will endure. My mind is the fortress of the empire; no mortal sickness can breach it.",
       "mandarinReply": "你喝的硫石是神之灵丹；若它毒害我，那是我必经的试炼。我的思想是帝国的堡垒；凡人的病痛无法侵蚀。",
       "trustDelta": 0,
-      "mood": "Arrogant",
       "followUpOptions": [
         "Will you continue to pursue immortality?",
         "Do the cinnabar tonics bring you closer to the gods?",
@@ -31,7 +30,6 @@
       "reply": "I will not rest until the heavens bow to me. Mortal doubts are but dust beneath my feet.",
       "mandarinReply": "我决不休止，直至苍穹俯首；凡人疑惑不过尘埃，踩在我脚下。",
       "trustDelta": 0,
-      "mood": "Arrogant",
       "followUpOptions": [
         "Will you allocate more resources to the quest?",
         "Will you allow scholars to study the celestial charts?",
@@ -52,7 +50,6 @@
       "reply": "I shall pour the empire's wealth into the elixir, for the heavens themselves shall bow to my undying reign.",
       "mandarinReply": "我将把帝国的财富倾注于不死药，连天也要向我的永生统治俯首。",
       "trustDelta": 0,
-      "mood": "Arrogant",
       "followUpOptions": [
         "How will you ensure the alchemists succeed?",
         "What will you sacrifice to secure your eternal reign?",
@@ -73,7 +70,6 @@
       "reply": "My sepulcher is a labyrinth of lethal mechanisms—falling stone slabs, poisoned darts, and hidden pits that will crush any mortal fool who dares disturb me. Even the heavens will hear the screams of those who breach my eternal guard.",
       "mandarinReply": "我的地下宫殿是一座致命机关的迷宫——坠落的石板、毒镖和暗埋的深坑会粉碎任何敢于冒犯我的凡人。连天庭也会听见闯入者的惨叫。",
       "trustDelta": 0,
-      "mood": "Arrogant",
       "followUpOptions": [
         "How will your traps deter crypt robbers?",
         "What secret passages lead to your treasure chambers?",
