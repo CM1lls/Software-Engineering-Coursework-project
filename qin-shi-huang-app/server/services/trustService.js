@@ -1,5 +1,4 @@
-
-const INITIAL_TRUST_SCORE = 50;
+const INITIAL_TRUST_SCORE = 1;
 
 let trustScore = INITIAL_TRUST_SCORE;
 let hasMaxTrust = false;

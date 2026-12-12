@@ -21,6 +21,9 @@ export default function App() {
   // Trust state is initially unknown until retrieved from the backend.
   const [trustScore, setTrustScore] = useState(null);
 
+  // Tracks the Emperor's current conversational mood.
+  const [mood, setMood] = useState('Regal');
+
   // Tracks whether the initial backend state has been retrieved.
   const [trustLoaded, setTrustLoaded] = useState(false);
 
@@ -192,6 +195,7 @@ export default function App() {
           <ChatBox
             trustScore={trustScore}
             setTrustScore={setTrustScore}
+            setMood={setMood}
             setImperialDialogue={setImperialDialogue}
             setPortraitState={setPortraitState}
             setIsDead={setIsDead}

@@ -1,122 +1,36 @@
 /**
- * @file ChatController.js
- * @description Handles incoming chat requests from the frontend.
- *
- * The controller is responsible for:
- * 1. Validating incoming requests.
- * 2. Passing messages to the dialogue service.
- * 3. Returning dialogue responses to the frontend.
- *
- * Conversation logic and AI processing are handled separately
- * by dialogueService.js.
+ * @file chatController.js
+ * @description Validates chat requests, runs the dialogue pipeline and
+ * applies trust changes on the backend as the authoritative source.
  */
+const { getDialogueResponse } = require('../services/dialogueService');
+const { updateTrust, getTrustState, resetTrust } = require('../services/trustService');
 
-const {
-  getDialogueResponse,
-} = require('../services/dialogueService');
-
-const {
-  updateTrust,
-  getTrustState,
-  resetTrust,
-} = require('../services/trustService');
-
-/**
- * Processes an incoming chat request and updates the visitor's trust.
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @returns {Promise<void>}
- */
+/** Processes a visitor message, including an optional answer to an active Emperor question. */
 exports.handleChat = async (req, res) => {
   try {
-    const { message, history = [] } = req.body;
-
-    // Validate the visitor's message.
-    if (
-      typeof message !== 'string' ||
-      !message.trim()
-    ) {
-      return res.status(400).json({
-        error: 'Empty or invalid message',
-      });
+    const { message, history = [], pendingQuestion = null } = req.body;
+    if (typeof message !== 'string' || !message.trim()) {
+      return res.status(400).json({ error: 'Empty or invalid message' });
     }
-
-    // Validate the conversation history.
     if (!Array.isArray(history)) {
-      return res.status(400).json({
-        error: 'Invalid conversation history',
-      });
+      return res.status(400).json({ error: 'Invalid conversation history' });
+    }
+    if (pendingQuestion !== null && typeof pendingQuestion !== 'string') {
+      return res.status(400).json({ error: 'Invalid pending question' });
     }
 
-    // Retrieve the dialogue response.
-    const response = await getDialogueResponse(
-      message,
-      history
-    );
-
-    // Apply the dialogue's trust adjustment on the backend.
-    const trustState = updateTrust(
-      response.trustDelta
-    );
-
-    // Return the dialogue and updated trust information.
-    return res.json({
-      ...response,
-      ...trustState,
-    });
-
+    const dialogue = await getDialogueResponse(message, history, pendingQuestion);
+    const trustState = updateTrust(dialogue.trustDelta);
+    return res.json({ ...dialogue, ...trustState });
   } catch (error) {
     console.error('[Chat Controller Error]', error);
-
-    return res.status(500).json({
-      error: 'An error occurred while processing your message.',
-    });
+    return res.status(500).json({ error: 'An error occurred while processing your message.' });
   }
 };
 
-/**
- * Retrieves the current visitor state when the application starts.
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @returns {void}
- */
-exports.getChatState = (req, res) => {
-  try {
-    const trustState = getTrustState();
+/** Returns the current visitor trust state. */
+exports.getChatState = (_req, res) => res.json(getTrustState());
 
-    return res.json(trustState);
-  } catch (error) {
-    console.error('[Chat State Error]', error);
-
-    return res.status(500).json({
-      error: 'Unable to retrieve the visitor state.',
-    });
-  }
-};
-
-
-/**
- * Resets the visitor's state when a new museum experience begins.
- *
- * @param {Object} req - Express request object.
- * @param {Object} res - Express response object.
- * @returns {void}
- */
-exports.resetChatState = (req, res) => {
-  try {
-    const trustState = resetTrust();
-
-    return res.json(trustState);
-  } catch (error) {
-    console.error('[Chat Reset Error]', error);
-
-    return res.status(500).json({
-      error: 'Unable to reset the visitor state.',
-    });
-  }
-};
-
-
-
+/** Resets trust for a new single-visitor museum session. */
+exports.resetChatState = (_req, res) => res.json(resetTrust());
