@@ -67,3 +67,85 @@
   color: #fff3d5;
   border-color: #49391e;
 }
+
+/* Compact suggested questions on landscape mobile devices */
+@media (orientation: landscape) and (max-height: 600px) {
+
+  .suggestions {
+    height: 90px;
+    min-height: 90px;
+    max-height: 90px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2px;
+    padding: 0 4px;
+
+    overflow: hidden;
+  }
+
+  .suggestions span {
+    flex: 0 0 100%;
+
+    font-size: 9px;
+    line-height: 1.1;
+    margin: 0;
+    padding: 0;
+  }
+
+  .suggestions button {
+    flex: 0 1 auto;
+
+    padding: 2px 5px;
+    font-size: 9px;
+    line-height: 1.2;
+
+    max-width: 100%;
+  }
+}
+
+
+/* Responsive suggested questions on portrait mobile devices */
+@media (max-width: 750px) and (orientation: portrait) {
+
+  .suggestions {
+    height: clamp(60px, 10dvh, 80px);
+    min-height: clamp(60px, 10dvh, 80px);
+    max-height: clamp(60px, 10dvh, 80px);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2px;
+    padding: 1px 4px;
+
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .suggestions span {
+    flex: 0 0 100%;
+
+    font-size: clamp(8px, 1.2dvh, 9px);
+    line-height: 1.1;
+    margin: 0;
+    padding: 0;
+  }
+
+  .suggestions button {
+    flex: 0 1 auto;
+
+    padding: 2px 5px;
+    font-size: clamp(8px, 1.2dvh, 9px);
+    line-height: 1.2;
+
+    max-width: 100%;
+  }
+}

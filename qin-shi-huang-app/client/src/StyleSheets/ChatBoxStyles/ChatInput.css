@@ -80,3 +80,23 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Compact chat input on landscape mobile devices */
+@media (orientation: landscape) and (max-height: 600px) {
+
+  .chat-form {
+    gap: 4px;
+    padding: 1px 6px 0;
+  }
+
+  .chat-form input {
+    padding: 3px 5px;
+    font-size: 11px;
+  }
+
+  .chat-form button {
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+}

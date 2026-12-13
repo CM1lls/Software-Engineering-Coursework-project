@@ -127,31 +127,79 @@
   }
 }
 
-@media (max-width: 750px) {
-  .dialogue {
-    padding: 7px 12px 16px;
-  }
+/* Compact Emperor dialogue on landscape mobile devices */
+@media (orientation: landscape) and (max-height: 600px) {
 
   .dialogue-tag {
-    font-size: 0.6rem;
-    margin-bottom: 2px;
-    padding: 2px 6px;
+    font-size: 0.4rem;
+    padding: 1px 5px;
+    margin-bottom: 1px;
   }
 
   .dialogue h3 {
-    font-size: 0.9rem;
-    margin-bottom: 3px;
+    font-size: 0.6rem;
+    margin-bottom: 2px;
   }
 
   .dialogue-content {
-    padding: 3px 8px;
-  }
-
-  .dialogue-content p {
-    line-height: 1.4;
+    padding: 1px 6px;
   }
 
   .dialogue-mandarin {
-    font-size: 0.95rem;
+    font-size: 0.6rem;
+    line-height: 1;
+  }
+
+  .dialogue-thinking,
+  .dialogue-placeholder {
+    font-size: 0.65rem;
+  }
+
+  .dialogue-seal {
+    width: 20px;
+    height: 20px;
+    right: 7px;
+    bottom: 5px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Compact Emperor dialogue on portrait mobile */
+@media (max-width: 750px) and (orientation: portrait) {
+
+  .dialogue-tag {
+    font-size: 9px;
+    margin-bottom: 1px;
+  }
+
+  .dialogue h3 {
+    font-size: 10px;
+    margin-bottom: 1px;
+  }
+
+  .dialogue-content {
+    padding: 2px 5px;
+  }
+
+  .dialogue-mandarin {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+   .dialogue-content p {
+    line-height: 1.4;
+  }
+
+  .dialogue-thinking,
+  .dialogue-placeholder {
+    font-size: 11px;
+  }
+
+   .dialogue-seal {
+    width: 18px;
+    height: 18px;
+    right: 7px;
+    bottom: 5px;
+    font-size: 0.8rem;
   }
 }

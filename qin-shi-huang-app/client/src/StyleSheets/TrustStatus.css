@@ -86,7 +86,7 @@
   animation: imperial-seal-appear 0.7s ease-out;
 }
 
-/* Seal entrance animation */
+/* Max trust seal entrance animation */
 @keyframes imperial-seal-appear {
   0% {
     opacity: 0;
@@ -111,3 +111,25 @@
   }
 }
 
+/* Compact trust indicator on landscape mobile devices */
+@media (orientation: landscape) and (max-height: 600px) {
+
+  .trust-status {
+    padding: 3px 5px;
+  }
+
+  .trust-label {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .trust-bar {
+    height: 8px;
+  }
+
+  .imperial-seal {
+    width: 19px;
+    height: 19px;
+    font-size: 12px;
+  }
+}

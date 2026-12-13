@@ -155,3 +155,4 @@ export default function EmperorDialogue({
     </section>
   );
 }
+
