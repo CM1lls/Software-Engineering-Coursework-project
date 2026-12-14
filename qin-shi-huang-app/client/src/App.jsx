@@ -9,6 +9,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
+import { FRAMES, DEFAULT_FRAME } from './JsxComponents/frameImages';
 
 import ChatBox from './JsxComponents/ChatBox/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
@@ -64,6 +65,12 @@ export default function App() {
     status: 'idle',
     onRevealComplete: null,
   });
+
+  // Tracks the current conversation topic for the Frame image.
+  const [topicId, setTopicId] = useState(null);
+
+  // Selects the image associated with the current topic.
+  const frame = FRAMES[topicId] || DEFAULT_FRAME;
 
   /**
    * Retrieves the initial visitor state from the backend when the
@@ -250,7 +257,7 @@ export default function App() {
           </div>
 
           {/* Framed images display */}
-          <Frame />
+          <Frame src={frame.src} alt={frame.alt} />
 
           {/* Chat display */}
           <ChatBox
@@ -264,6 +271,7 @@ export default function App() {
             setHasMaxTrust={setHasMaxTrust}
             onMaxTrustAchieved={() => setShowMaxTrustAchievement(true)}
             isAchievementOpen={showMaxTrustAchievement}
+            setTopicId={setTopicId}
           />
         </div>
       )}

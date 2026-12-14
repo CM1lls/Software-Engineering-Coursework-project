@@ -52,6 +52,7 @@ function ChatBox({
   setHasMaxTrust,
   onMaxTrustAchieved,
   isAchievementOpen,
+  setTopicId,
 }) {
   /**
    * Retrieves the conversation state and interaction handlers from
@@ -81,6 +82,7 @@ function ChatBox({
     hasMaxTrust,
     setHasMaxTrust,
     onMaxTrustAchieved,
+    setTopicId,
   });
 
   return (

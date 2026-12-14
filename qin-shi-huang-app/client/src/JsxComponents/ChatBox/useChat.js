@@ -66,6 +66,7 @@ function useChat({
   isDead,
   setHasMaxTrust,
   onMaxTrustAchieved,
+  setTopicId,
 }) {
   // Manage the state and references required by the chat interface.
   const {
@@ -184,6 +185,12 @@ function useChat({
         wait(MIN_THINKING_TIME_MS),
       ]);
 
+      // Update the Frame image to match the conversation topic.
+      const topic = data.id || data.topicId;
+
+      if (typeof topic === 'string') {
+        setTopicId(topic);
+      }
 
       // Preserve the pending question returned by the backend.
       setPendingQuestion(data.pendingQuestion || null);
