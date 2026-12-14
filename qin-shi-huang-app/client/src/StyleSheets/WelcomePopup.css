@@ -1,0 +1,162 @@
+
+/* Darkened background covering the palace interface */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+
+  animation: welcomeFadeIn 0.4s ease;
+}
+
+/* Main popup container */
+.welcome-popup {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  padding: 30px 35px;
+
+  background: #24100e;
+  border: 2px solid #98713c;
+  border-radius: 8px;
+
+  color: #e8dcc5;
+  text-align: center;
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+
+  animation: welcomeSlideIn 0.45s ease;
+}
+
+/* Main heading */
+.welcome-popup h2 {
+  margin: 0;
+
+  color: #d9b66f;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+}
+
+/* Subtitle */
+.welcome-subtitle {
+  margin: 8px 0 20px;
+
+  color: #cbb58e;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+/* Decorative dividers */
+.welcome-divider {
+  width: 75%;
+  height: 1px;
+
+  margin: 18px auto;
+
+  background: #98713c;
+}
+
+/* Individual explanation sections */
+.welcome-section {
+  margin: 17px 0;
+  text-align: left;
+}
+
+.welcome-section h3 {
+  margin: 0 0 6px;
+
+  color: #d9b66f;
+  font-size: 1rem;
+}
+
+.welcome-section p {
+  margin: 0;
+
+  color: #e8dcc5;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Closing message */
+.welcome-closing {
+  margin: 20px 0;
+
+  color: #d9b66f;
+  font-style: italic;
+}
+
+/* Dismiss button */
+.welcome-button {
+  width: 100%;
+  padding: 13px;
+
+  background: #8a642e;
+  border: 1px solid #d9b66f;
+  border-radius: 4px;
+
+  color: white;
+  font-size: 0.95rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.welcome-button:hover {
+  background: #a77b3a;
+}
+
+.welcome-button:focus-visible {
+  outline: 2px solid #e8c77c;
+  outline-offset: 4px;
+}
+
+/* Entrance animations */
+@keyframes welcomeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes welcomeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  .welcome-popup {
+    padding: 22px 20px;
+    max-height: 85vh;
+  }
+
+  .welcome-popup h2 {
+    font-size: 1.2rem;
+  }
+
+  .welcome-section h3 {
+    font-size: 0.9rem;
+  }
+
+  .welcome-section p {
+    font-size: 0.82rem;
+  }
+}

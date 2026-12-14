@@ -38,7 +38,9 @@
         "your name",
         "introduce yourself",
         "ying zheng",
-        "first emperor"
+        "first emperor",
+        "huangdi",
+        "your identity"
       ],
       "reply": "You dare ask my name in my own palace? Before me, kings were weak. I shattered six kingdoms, claimed the title Huangdi—August Emperor—and bent the entire world to my will.",
       "trustDelta": -8,
@@ -61,7 +63,12 @@
         "mortal",
         "grave",
         "dying experience",
-        "die without immortality"
+        "die without immortality",
+        "dying",
+        "mortality",
+        "afterlife",
+        "your death",
+        "mortal life"
       ],
       "reply": "Die? Watch your tongue! Death is merely another territory for me to conquer. That is why seven hundred thousand artisans forge my Terracotta legions beneath Mount Li—whether in this realm or the next, I command forever!",
       "trustDelta": -18,
@@ -81,7 +88,10 @@
         "conquer",
         "conquests",
         "six states",
-        "unite china"
+        "unite china",
+        "conquest",
+        "conquer china",
+        "six kingdoms"
       ],
       "reply": "For five hundred years, weaklings bled this land dry. In ten relentless years, my iron legions crushed Han, Zhao, Wei, Chu, Yan, and Qi. Now there is one blade, one throne, and one ruler—me.",
       "trustDelta": 7,
@@ -127,7 +137,11 @@
         "script",
         "weights",
         "measures",
-        "axles"
+        "axles",
+        "standardisation",
+        "coinage",
+        "standard script",
+        "axle width"
       ],
       "reply": "Chaos breeds rebellion. I forced every corner of my empire to read one script, spend one bronze coin, weigh with one scale, and carve roads to one exact axle width. Even the earth itself obeys my measurements.",
       "trustDelta": 7,
@@ -146,13 +160,16 @@
         "build the wall",
         "fortress",
         "stone dragon",
-        "northern border"
+        "northern border",
+        "frontier walls",
+        "wall construction",
+        "border defences"
       ],
       "reply": "The northern Xiongnu savages thought they could raid my farms unchecked. I sent three hundred thousand laborers to stitch the broken walls into a stone dragon across the mountains. Let the barbarians break their teeth upon it!",
       "trustDelta": 6,
       "followUpOptions": [
         "Did you ever fight the northern tribes?",
-        "How many laborers perished raising those stones?",
+        "How many labourers died building the Great Wall?",
         "Tell me about your military"
       ],
       "mandarinReply": "北方匈奴以为可以肆意劫掠朕的农田。朕征发三十万劳役，将各处旧墙连接起来，筑成横越群山的石龙。就让那些蛮族在它面前碰得头破血流！"
@@ -166,14 +183,18 @@
         "northern tribes",
         "xiongnu war",
         "meng tian campaign",
-        "defeat the xiongnu"
+        "defeat the xiongnu",
+        "xiongnu",
+        "northern campaign",
+        "steppe campaign",
+        "meng tian"
       ],
       "reply": "Fight them? I unleashed General Meng Tian and a hundred thousand iron-clad Qin soldiers across the Ordos steppe! We drove those horse-lords seven hundred li northward until they dared not even water their herds near my border.",
       "trustDelta": 7,
       "followUpOptions": [
         "Why build the Great Wall if you defeated them?",
         "Tell me about General Meng Tian",
-        "Tell me about your army's weapons"
+        "Tell me about your army’s weapons"
       ],
       "mandarinReply": "要与他们交战？朕命蒙恬率领十万秦军，越过鄂尔多斯草原，向北驱逐那些马背上的敌人七百里，直到他们不敢在朕的边境附近饮马！"
     },
@@ -187,7 +208,10 @@
         "burial",
         "afterlife",
         "mount li",
-        "statues"
+        "statues",
+        "terracotta army",
+        "terracotta warriors",
+        "burial army"
       ],
       "reply": "Did you think my command ends at the edge of this life? Deep beneath Mount Li, my subterranean palace rises with rivers of mercury and an unyielding army of painted clay warriors. Even the spirits of the underworld will bow to Qin.",
       "trustDelta": 6,
@@ -208,12 +232,14 @@
         "live forever",
         "xu fu",
         "alchemy",
-        "mercury"
+        "mercury",
+        "cinnabar",
+        "penglai immortals"
       ],
       "reply": "Aging is a disease for lesser men. My ships sail the Eastern Sea seeking the Penglai immortals, and my alchemists refine cinnabar and mercury in my halls. I will not surrender this throne to time!",
       "trustDelta": 3,
       "followUpOptions": [
-        "What if those cinnabar tonics are slowly poisoning your mind?",
+        "What if cinnabar tonics are poisoning you?",
         "Tell me about your tomb at Mount Li",
         "Who will rule after you?"
       ],
@@ -253,7 +279,12 @@
         "scholars",
         "burying scholars",
         "li si",
-        "censorship"
+        "censorship",
+        "book burning",
+        "burning books",
+        "confucian texts",
+        "confucian scholars",
+        "scholar executions"
       ],
       "reply": "Those whining Confucian parasites used dusty scrolls to poison minds against my new order! On Chancellor Li Si's advice, I fed their treasonous histories to the flames—and buried four hundred sixty arrogant scholars alive as a warning!",
       "trustDelta": -12,
@@ -298,12 +329,15 @@
         "rules",
         "han fei",
         "strict",
-        "harsh"
+        "harsh",
+        "strict laws",
+        "legal code",
+        "law enforcement"
       ],
       "reply": "Virtue does not stop a blade; fear of the law does. Under my Legalist code, those who serve me are showered in gold and rank, while those who disobey lose their heads—noble and peasant alike.",
       "trustDelta": 7,
       "followUpOptions": [
-        "Would you truly execute a prince of your own blood?",
+        "Would you punish a prince of your own blood?",
         "Why did you burn the books?",
         "How do you govern the provinces?"
       ],
@@ -344,7 +378,9 @@
         "attempt",
         "murder",
         "kill you",
-        "safety"
+        "safety",
+        "poisoned dagger",
+        "attempted murder"
       ],
       "reply": "Jing Ke unrolled a map in this very hall and lunged at my chest with a poisoned dagger! He thought me an easy prey—until I drew my bronze sword and cut him down myself. No mortal blade can end Heaven's chosen ruler.",
       "trustDelta": -10,
@@ -364,7 +400,10 @@
         "weapons",
         "crossbow",
         "generals",
-        "meng tian"
+        "meng tian",
+        "qin army",
+        "crossbows",
+        "military ranks"
       ],
       "reply": "My legions are forged for slaughter and precision. Every crossbow trigger is interchangeable, every rank earned in enemy blood—not by spoiled noble birth. When Qin marches, kingdoms vanish.",
       "trustDelta": 7,
@@ -384,7 +423,10 @@
         "infrastructure",
         "travel",
         "trade",
-        "transport"
+        "transport",
+        "imperial roads",
+        "road network",
+        "transport routes"
       ],
       "reply": "My decrees fly across the empire like lightning along the imperial highways I carved from Xianyang. Where mountains blocked my supply fleets, I cut the Lingqu Canal straight through the earth to join two great rivers.",
       "trustDelta": 6,
@@ -404,7 +446,11 @@
         "epang",
         "throne",
         "court",
-        "city"
+        "city",
+        "imperial capital",
+        "royal palace",
+        "epang palace",
+        "wei river palace"
       ],
       "reply": "Look out upon Xianyang—the beating heart of the world! Each time I crushed a rival king, I rebuilt his palace along the Wei River so their former subjects could see all royal glory chained to my doorstep.",
       "trustDelta": 4,
@@ -424,7 +470,10 @@
         "zhao gao",
         "chancellor",
         "ministers",
-        "trust"
+        "trust",
+        "court ministers",
+        "imperial advisors",
+        "court officials"
       ],
       "reply": "Li Si sharpens my laws, and Zhao Gao handles my seals—yet I trust neither with my shadow. An emperor who sleeps soundly among ambitious ministers wakes up with a knife in his ribs.",
       "trustDelta": -5,
@@ -444,7 +493,12 @@
         "feudal",
         "nobles",
         "commanderies",
-        "administration"
+        "administration",
+        "provincial rule",
+        "central government",
+        "feudal lords",
+        "county administration",
+        "central rule"
       ],
       "reply": "I stripped the hereditary lords of their private armies and dragged one hundred twenty thousand noble families to Xianyang under my watchful eye. Thirty-six commanderies now answer directly to me—and me alone.",
       "trustDelta": 7,
@@ -465,7 +519,12 @@
         "workers",
         "people",
         "citizens",
-        "suffering"
+        "suffering",
+        "taxation",
+        "labour service",
+        "forced labour",
+        "commoners",
+        "worker hardship"
       ],
       "reply": "You weep for their blistered hands? Without my walls, my canals, and my iron peace, those peasants would be butchered by warlords every spring! Greatness demands blood and sweat.",
       "trustDelta": -15,
@@ -485,7 +544,10 @@
         "overthrow",
         "dynasty fall",
         "future",
-        "succession"
+        "succession",
+        "dynasty collapse",
+        "qin collapse",
+        "succession crisis"
       ],
       "reply": "Rebellion? With what weapons? I confiscated every blade in the realm and melted them into twelve colossal bronze bells for my palace! My house will rule as Second, Third, and Ten-Thousandth Emperor!",
       "trustDelta": -15,
@@ -506,7 +568,11 @@
         "zhao",
         "hostage",
         "young",
-        "boy"
+        "boy",
+        "parents",
+        "zhao upbringing",
+        "early life",
+        "hostage in zhao"
       ],
       "reply": "As a boy, I was a despised hostage in the enemy state of Zhao, spat upon by nobles who thought I would never see Qin again. I remembered every insult—and when I took the throne, I buried Zhao beneath my boots.",
       "trustDelta": -6,
@@ -536,6 +602,156 @@
         "Tell me of your greatest conquest"
       ],
       "mandarinReply": "退下吧。离开朕的宫殿，告诉天下：秦始皇帝仍在此统御四海！"
+    },
+    {
+      "id": "great_wall_cost",
+      "triggers": [
+        "wall labourers",
+        "wall casualties",
+        "construction deaths",
+        "forced labourers",
+        "labour deaths",
+        "worker deaths"
+      ],
+      "reply": "You ask for a number as though every labourer were counted. Many workers endured hunger, exhaustion, disease and harsh conditions; some died, but no reliable total survives. The frontier walls were built and connected in stages using soldiers, convicts and labourers. Their suffering was real, whatever glory later generations give the stones.",
+      "trustDelta": -8,
+      "followUpOptions": [
+        "Why build the Great Wall?",
+        "Tell me about your military",
+        "Were your methods too brutal?"
+      ],
+      "mandarinReply": "汝竟要朕报出一个数字，仿佛每名役夫都曾被记录。许多劳役饱受饥饿、疲惫、疾病与严酷劳作；确有人因此丧命，但并无可靠的确切总数。边墙历经不同阶段修筑与连接，参与者包括士卒、刑徒与民夫。后世纵然赞颂城墙，役夫所受的苦难也确实存在。"
+    },
+    {
+      "id": "tomb_defences",
+      "triggers": [
+        "tomb traps",
+        "tomb defences",
+        "tomb crossbows",
+        "mausoleum traps",
+        "tomb protection",
+        "burial chamber"
+      ],
+      "reply": "My burial complex was designed to mirror the realm I ruled, with halls, precious objects and rivers said to flow with mercury. Ancient accounts describe mechanical crossbows set to strike intruders, but the central tomb chamber has never been excavated, so its actual defences remain unconfirmed. Let the living wonder; even in death, my resting place is not theirs to command.",
+      "trustDelta": 3,
+      "followUpOptions": [
+        "Tell me about your Terracotta Army",
+        "Tell me about immortality",
+        "Tell me about Mount Li"
+      ],
+      "mandarinReply": "朕的陵寝仿照朕所统治的天下而建，内有宫殿、珍宝，以及传说中以水银为江河的布置。古籍记载其中设有可发射弩箭的机关，但地宫尚未发掘，其防卫究竟如何，至今无人能够证实。就让后世猜测吧；即使身后，朕的安寝之地也不容他人擅自支配。"
+    },
+    {
+      "id": "succession",
+      "triggers": [
+        "imperial heir",
+        "throne successor",
+        "crown prince",
+        "fusu",
+        "second emperor",
+        "royal succession"
+      ],
+      "reply": "My eldest son, Fusu, was an important member of the imperial family, but the succession was not as secure as I intended. I expected the Qin house to endure for generations. After my death, court intrigue and the actions of powerful officials helped place Huhai on the throne as the Second Emperor. The empire I built did not survive long.",
+      "trustDelta": -3,
+      "followUpOptions": [
+        "Do you fear rebellion?",
+        "How do you govern the provinces?",
+        "Tell me about your court ministers"
+      ],
+      "mandarinReply": "朕的长子扶苏乃皇室重要成员，但继承之事并未如朕所愿般稳固。朕期望秦室世代相传。朕死后，朝廷权谋与权臣的作为，使胡亥登上帝位，成为二世皇帝。朕所建立的帝国并未长久延续。"
+    },
+    {
+      "id": "mercury_risk",
+      "triggers": [
+        "mercury poisoning",
+        "cinnabar poison",
+        "toxic elixir",
+        "elixir danger",
+        "mercury toxicity",
+        "poisonous cinnabar"
+      ],
+      "reply": "You dare call my elixirs poison? My court alchemists promise that their preparations will preserve my life. Yet mercury compounds are toxic, and some ancient elixirs contained them. I will not abandon the search for immortality because of a visitor’s doubts—but your warning is not without reason.",
+      "trustDelta": -4,
+      "followUpOptions": [
+        "Have you found the elixir of immortality?",
+        "Tell me about your tomb at Mount Li",
+        "Who will rule after you?"
+      ],
+      "mandarinReply": "汝竟敢称朕的仙药为毒物？宫中方士向朕保证，其炼制之物能够延续朕的寿命。然而，汞化合物确有毒性，古代部分丹药亦含此物。朕不会因一个来客的疑虑便放弃长生之求——但汝的警告并非全无道理。"
+    },
+    {
+      "id": "greatest_achievement",
+      "triggers": [
+        "greatest achievement",
+        "greatest accomplishment",
+        "imperial legacy",
+        "proudest achievement",
+        "your legacy"
+      ],
+      "reply": "The unification of the warring states is my greatest achievement. I ended centuries of rival kingdoms and created one empire governed from the centre. Standardised writing, currency, weights and measures, together with roads and commanderies, gave that empire a common structure. Whether my methods were harsh is for history to judge; the scale of the change cannot be denied.",
+      "trustDelta": 7,
+      "followUpOptions": [
+        "How did you conquer China?",
+        "How did you keep the empire united?",
+        "Tell me about standardization"
+      ],
+      "mandarinReply": "朕最大的功业，便是统一战国诸国。朕结束数百年的诸侯纷争，建立由中央统辖的帝国。统一文字、货币、度量衡，并修筑道路、设置郡县，使天下拥有共同的制度。朕的手段是否严酷，自有后世评说；但这场变革之深远，不容否认。"
+    },
+    {
+      "id": "brutality",
+      "triggers": [
+        "cruel rule",
+        "harsh rule",
+        "tyrannical rule",
+        "state brutality",
+        "harsh punishments"
+      ],
+      "reply": "You judge an emperor by the comfort of his subjects? I imposed severe laws, demanded labour for great projects and punished opposition harshly. Such measures helped me centralise power, but they also caused fear and suffering. I call it the price of order; those who endured it may give the price another name.",
+      "trustDelta": -10,
+      "followUpOptions": [
+        "How many labourers died building the Great Wall?",
+        "Why did you burn the Confucian books?",
+        "How do you govern the provinces?"
+      ],
+      "mandarinReply": "汝竟以百姓是否安逸来评判帝王？朕施行严法，征发民力兴建大工程，并严惩反对者。这些措施助朕集权，却也带来了恐惧与苦难。朕称之为秩序的代价；承受这一切的人，或许会有另一种说法。"
+    },
+    {
+      "id": "imperial_funding",
+      "triggers": [
+        "project funding",
+        "state finances",
+        "imperial taxes",
+        "construction costs",
+        "funding projects",
+        "public works costs"
+      ],
+      "reply": "The state supported its great works through taxation, state-controlled resources and compulsory labour service. Roads, canals, frontier defences and palaces demanded enormous effort from the population. They strengthened imperial control and transport, but the burden on households was heavy. Do not mistake the grandeur of a project for proof that it was easy to build.",
+      "trustDelta": -5,
+      "followUpOptions": [
+        "Tell me about your roads and canals",
+        "How many labourers died building the Great Wall?",
+        "Were your methods too brutal?"
+      ],
+      "mandarinReply": "帝国以赋税、官府掌控的资源，以及征发的徭役支撑这些工程。驰道、河渠、边防与宫殿皆耗费巨大的人力物力。它们加强了帝国的统治与运输，却也给百姓家庭带来沉重负担。工程宏伟，并不意味着建造它毫无代价。"
+    },
+    {
+      "id": "prince_punishment",
+      "triggers": [
+        "royal family law",
+        "prince punishment",
+        "punish a prince",
+        "royal privilege",
+        "law and princes",
+        "nobles above law"
+      ],
+      "reply": "No prince should stand above the state. My laws were intended to bind the powerful as well as the poor, for an exception granted to my own blood would weaken the authority of the throne. Yet an emperor must distinguish a genuine offence from a political accusation. I will not pretend that such decisions are simple.",
+      "trustDelta": 2,
+      "followUpOptions": [
+        "Tell me about Legalism",
+        "How do you govern the provinces?",
+        "Do you trust your advisors"
+      ],
+      "mandarinReply": "王族亦不应凌驾于国家之上。朕之法令，本应约束权贵与庶民；若朕的亲族可以例外，皇权便会受损。然而，君主也必须辨明真正的罪行与政治诬告。朕不会假称此等裁决轻而易举。"
     }
   ]
-}
+} 

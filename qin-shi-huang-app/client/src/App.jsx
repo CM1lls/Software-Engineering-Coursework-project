@@ -21,6 +21,7 @@ import TransitionScreen from './JsxComponents/TransitionScreen';
 import DeathScreen from './JsxComponents/DeathScreen';
 import AchievementScreen from './JsxComponents/AchievementScreen';
 import BackgroundMusic from './JsxComponents/BackgroundMusic';
+import WelcomePopup from './JsxComponents/WelcomePopup';
 
 import './App.css';
 
@@ -37,6 +38,9 @@ export default function App() {
   // States to track whether the user has entered/is entering the palace
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
+
+  // Controls the visibility of the initial welcome popup.
+  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
 
   // Trust state is initially unknown until retrieved from the backend.
   const [trustScore, setTrustScore] = useState(null);
@@ -119,6 +123,18 @@ export default function App() {
 
     fetchInitialState();
   }, []);
+
+  /**
+   * Displays the welcome popup when the visitor first
+   * enters the palace.
+   *
+   * @returns {void}
+   */
+  useEffect(() => {
+    if (hasEntered) {
+      setShowWelcomePopup(true);
+    }
+  }, [hasEntered]);
 
   /**
    * Determines the Emperor's idle facial expression based on the
@@ -275,6 +291,14 @@ export default function App() {
           />
         </div>
       )}
+
+      {/* Display the welcome popup when the visitor enters the palace. */}
+      {showWelcomePopup && (
+        <WelcomePopup
+          onClose={() => setShowWelcomePopup(false)}
+        />
+      )}
+      
       <TransitionScreen active={transitioning} />
 
       {/* Display the execution sequence when the visitor reaches zero trust. */}

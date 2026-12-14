@@ -79,6 +79,106 @@
       "generatorProvider": "groq:openai/gpt-oss-120b",
       "verifierProvider": "groq:openai/gpt-oss-120b",
       "createdAt": "2026-12-11T19:29:09.863Z"
+    },
+    {
+      "id": "favourite_food",
+      "triggers": [
+        "favourite food",
+        "favorite food",
+        "what is your favourite food"
+      ],
+      "reply": "I dine on the finest horsemeat, seasoned with fermented soybean paste, for it fuels my quest for eternity. The common folk may taste simple fare, but I devour only what sustains my iron will.",
+      "mandarinReply": "我吃最好的马肉，配上发酵的酱油，以此来支撑我对永生的追求。普通百姓可能品尝简单的食物，但我只吃能维持我铁血意志的东西。",
+      "trustDelta": 0,
+      "followUpOptions": [
+        "Will your meals ever change as you pursue immortality?",
+        "Do you believe the taste of your food affects your power?",
+        "Can a commoner's dish be refined to please your palate?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-14T15:20:37.107Z"
+    },
+    {
+      "id": "refine_commoner_dish",
+      "triggers": [
+        "commoner's dish",
+        "refined",
+        "palate",
+        "pleasing your palate"
+      ],
+      "reply": "A commoner's fare, if refined with imperial standards, could please my palate—yet only if it bears the weight of my iron will. I demand its taste be tested before any praise is given.",
+      "mandarinReply": "若将平民之食以皇室标准精炼，可令吾之味蕾满意——但仅当其承载吾铁意之重。吾要求先试之，方可赐以赞誉。",
+      "trustDelta": 0,
+      "followUpOptions": [
+        "Will you taste this refined dish?",
+        "What ingredients would you add to make it worthy?",
+        "How does this dish relate to my quest for immortality?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-14T15:20:54.124Z"
+    },
+    {
+      "id": "meaning_of_life",
+      "triggers": [
+        "meaning of life",
+        "life",
+        "meaning"
+      ],
+      "reply": "Your mortal curiosity is a fleeting shadow compared to the eternity I forge. The meaning of life is to build an empire that will outlast the gods.",
+      "mandarinReply": "你的凡人好奇心只是短暂的影子，与我铸造的永恒相比微不足道。生命的意义就是建立一个永存于天地之间的帝国。",
+      "trustDelta": -5,
+      "followUpOptions": [
+        "Will you grant me a title in your empire?",
+        "How will you honor those who serve you faithfully?",
+        "What will you reward me for my loyalty?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-14T15:22:06.123Z"
+    },
+    {
+      "id": "title_request",
+      "triggers": [
+        "grant me a title",
+        "title in your empire",
+        "bestow rank"
+      ],
+      "reply": "Your ambition amuses me, but titles are earned through blood, not begging. Prove your worth or fade into obscurity.",
+      "mandarinReply": "你的野心令我发笑，头衔必须用血汗换取，而非乞求。证明你的价值，否则就会被遗忘。",
+      "trustDelta": 5,
+      "followUpOptions": [
+        "How can I earn a title through your service?",
+        "What deeds would merit your favor?",
+        "Will you reward loyalty with land and honors?"
+      ],
+      "emperorQuestion": {
+        "prompt": "Do you understand that only those who sacrifice their lives for the empire deserve titles?",
+        "mandarinPrompt": "你是否明白，只有为帝国献身的人才配得上头衔？",
+        "acceptableKeywords": [
+          "sacrifice",
+          "life"
+        ],
+        "suggestedAnswers": [
+          "I will sacrifice my life for the empire",
+          "I seek a title without sacrifice",
+          "I will betray others to gain a title"
+        ],
+        "successReply": "Your devotion pleases me; you shall receive a rank befitting your loyalty.",
+        "successMandarinReply": "你的忠诚令我满意；你将获得与忠义相称的官职。",
+        "successTrustDelta": 7,
+        "failureReply": "Empty promises and treachery are contemptible; you are unworthy of any honor.",
+        "failureMandarinReply": "空洞的承诺和背叛令人鄙视；你不配获得任何荣誉。",
+        "failureTrustDelta": -15
+      },
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-120b",
+      "verifierProvider": "groq:openai/gpt-oss-120b",
+      "createdAt": "2026-12-14T15:22:24.046Z"
     }
   ]
 }

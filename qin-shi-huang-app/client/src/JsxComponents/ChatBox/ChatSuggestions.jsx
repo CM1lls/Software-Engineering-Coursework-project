@@ -18,7 +18,7 @@ function ChatSuggestions({
 }) {
   return (
     <div className="suggestions">
-      <span>Suggested questions to ask:</span>
+      <span>Suggestions:</span>
 
       {suggestions.map((question) => (
         <button
