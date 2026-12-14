@@ -18,15 +18,23 @@
   justify-content: center;
 
   overflow: hidden;
+  container-type: size;
 }
 
-/* Window image */
-.frame img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-  object-position: center;
+/* Frame image layors */
+.frame-inner {
+  position: relative;
+  width: min(100cqw, 100cqh);    /* the smaller of the frame's width and height */
+  height: min(100cqw, 100cqh);   /* same value, so it is always a true square */
+}
+.frame-border { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame-content {
+  position: absolute;
+  top: 12%;
+  left: 8.5%;
+  width: 83%;     /* 100% - 8.5% - 8.5% */
+  height: 76%;    /* 100% - 12% - 12% */
+  object-fit: cover;
 }
 
 /* Larger frame on mobile screens */
