@@ -38,7 +38,7 @@ import '../../StyleSheets/ChatBoxStyles/ChatDecorations.css';
  * @param {Function} props.setHasMaxTrust - Updates the maximum-trust achievement state.
  * @param {Function} props.onMaxTrustAchieved - Callback triggered when maximum trust is achieved.
  * @param {boolean} props.isAchievementOpen - Indicates whether the achievement popup is currently open.
- *
+ * @param {Function} props.setTopicId - Updates the current dialogue topic ID used to select the Frame image.
  * @returns {JSX.Element} The complete chat interface.
  */
 function ChatBox({

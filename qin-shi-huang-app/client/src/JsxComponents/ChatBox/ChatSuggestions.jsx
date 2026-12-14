@@ -6,6 +6,7 @@
  * @param {(question: string) => void} props.onSelectSuggestion
  * @param {boolean} props.loading - Whether a response is being generated.
  * @param {boolean} props.isDead - Whether the visitor has been executed.
+ * @param {boolean} props.isAchievementOpen - Whether the achievement screen is open. 
  * @returns {JSX.Element}
  */
 function ChatSuggestions({

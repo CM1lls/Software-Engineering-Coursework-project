@@ -45,7 +45,8 @@ const wait = (duration) =>
  * @param {boolean} props.isDead - Indicates whether the visitor has been executed.
  * @param {Function} props.setHasMaxTrust - Updates the maximum-trust achievement state.
  * @param {Function} props.onMaxTrustAchieved - Triggers the maximum-trust achievement popup.
- *
+ * @param {Function} props.setTopicId - Updates the current dialogue topic ID used to select the Frame image.
+ * 
  * @returns {Object} An object containing chat state, references and interaction handlers.
  * @returns {string} return.input - Current visitor input.
  * @returns {Function} return.setInput - Updates the visitor input.
