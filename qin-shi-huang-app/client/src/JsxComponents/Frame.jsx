@@ -1,30 +1,81 @@
-/**
- * @file Frame.jsx
- * @description Provides the decorative frame used within the
- * Qin Shi Huang museum interface.
- *
- * Imports and displays the frame image asset, providing a visual
- * element for the museum's presentation layout.
- */
-
-import FrameImage from '../assets/FrameImage.png';
-import '../StyleSheets/Frame.css';
+import { useEffect, useState } from "react";
+import FrameImage from "../assets/FrameImage.png";
+import "../StyleSheets/Frame.css";
 
 /**
- * Renders the decorative frame used in the museum interface.
+ * Displays an image inside a decorative frame.
+ * New images fade in over the previous image when the source changes.
  *
- * Displays the imported frame image with alternative text
- * for accessibility.
- *
- * @returns {JSX.Element} The decorative frame element.
+ * @param {Object} props
+ * @param {string} props.src - Image to display inside the frame.
+ * @param {string} props.alt - Alternative text describing the image.
+ * @returns {JSX.Element} The framed image component.
  */
-export default function Frame() {
+export default function Frame({ src, alt }) {
+  const [displayedSrc, setDisplayedSrc] = useState(src);
+  const [incomingSrc, setIncomingSrc] = useState(null);
+  const [incomingVisible, setIncomingVisible] = useState(false);
+
+  // Prepare a new image whenever the selected topic changes.
+  useEffect(() => {
+    if (!src) {
+      setDisplayedSrc(null);
+      setIncomingSrc(null);
+      setIncomingVisible(false);
+      return;
+    }
+
+    if (src !== displayedSrc) {
+      setIncomingSrc(src);
+      setIncomingVisible(false);
+    }
+  }, [src, displayedSrc]);
+
+  /**
+   * Makes the incoming image visible once it has loaded.
+   */
+  const handleImageLoad = () => {
+    setIncomingVisible(true);
+  };
+
+  /**
+   * Replaces the previous image after the fade transition finishes.
+   *
+   * @param {React.TransitionEvent} event - CSS transition event.
+   */
+  const handleTransitionEnd = (event) => {
+    if (event.propertyName !== "opacity") return;
+
+    setDisplayedSrc(incomingSrc);
+    setIncomingSrc(null);
+    setIncomingVisible(false);
+  };
+
   return (
     <div className="frame">
-      <img
-        src={FrameImage}
-        alt="Frame to display images"
-      />
+      <div className="frame-inner">
+        <img className="frame-border" src={FrameImage} alt="" />
+
+        {displayedSrc && (
+          <img
+            className="frame-content"
+            src={displayedSrc}
+            alt={alt}
+          />
+        )}
+
+        {incomingSrc && (
+          <img
+            className={`frame-content frame-incoming ${
+              incomingVisible ? "visible" : ""
+            }`}
+            src={incomingSrc}
+            alt={alt}
+            onLoad={handleImageLoad}
+            onTransitionEnd={handleTransitionEnd}
+          />
+        )}
+      </div>
     </div>
   );
 }
