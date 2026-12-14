@@ -1,4 +1,4 @@
-import {FRAMES, DEFAULT_FRAME} from "./frameImages";
+import {FRAMES, DEFAULT_FRAME} from "./JsxComponents/frameImages";
 import {useState, useEffect, useRef} from "react";
 
 import ChatBox from './JsxComponents/ChatBox/ChatBox';
