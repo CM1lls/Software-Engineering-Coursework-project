@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
+import {FRAMES, DEFAULT_FRAME} from "./frameImages";
+import {useState, useEffect, useRef} from "react";
 
 import ChatBox from './JsxComponents/ChatBox/ChatBox';
 import TrustStatus from './JsxComponents/TrustStatus';
@@ -14,12 +15,20 @@ import BackgroundMusic from './JsxComponents/BackgroundMusic';
 import './App.css';
 
 export default function App() {
+  // Dymanic frame image & background
+  const [topicId, setTopicId] = useState(null);
+  const frame = FRAMES[topicId] || DEFAULT_FRAME;
+
+
   // States to track whether the user has entered/is entering the palace
   const [hasEntered, setHasEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
 
   // Trust state is initially unknown until retrieved from the backend.
   const [trustScore, setTrustScore] = useState(null);
+
+  // Tracks the Emperor's current conversational mood.
+  const [mood, setMood] = useState('Regal');
 
   // Tracks whether the initial backend state has been retrieved.
   const [trustLoaded, setTrustLoaded] = useState(false);
@@ -44,6 +53,8 @@ export default function App() {
     text: '',
     status: 'idle',
     onRevealComplete: null,
+
+    
   });
 
   /**
@@ -186,12 +197,13 @@ export default function App() {
           </div>
 
           {/* Framed images display */}
-          <Frame />
+          <Frame src={frame.src} alt={frame.alt} />
 
           {/* Chat display */}
           <ChatBox
             trustScore={trustScore}
             setTrustScore={setTrustScore}
+            setMood={setMood}
             setImperialDialogue={setImperialDialogue}
             setPortraitState={setPortraitState}
             setIsDead={setIsDead}
@@ -200,6 +212,7 @@ export default function App() {
             setHasMaxTrust={setHasMaxTrust}
             onMaxTrustAchieved={() => setShowMaxTrustAchievement(true)}
             isAchievementOpen={showMaxTrustAchievement}
+            setTopicId={setTopicId}
           />
         </div>
       )}
