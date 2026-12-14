@@ -22,6 +22,8 @@ import '../../StyleSheets/ChatBoxStyles/ChatDecorations.css';
 function ChatBox({
   trustScore,
   setTrustScore,
+  setMood,
+  setTopicId,
   setImperialDialogue,
   setPortraitState,
   setIsDead,
@@ -45,6 +47,8 @@ function ChatBox({
   } = useChat({
     trustScore,
     setTrustScore,
+    setMood,
+    setTopicId,
     setImperialDialogue,
     setPortraitState,
     setIsDead,
