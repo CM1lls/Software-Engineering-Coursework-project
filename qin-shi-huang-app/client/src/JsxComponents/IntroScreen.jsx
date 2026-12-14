@@ -18,11 +18,11 @@ import Palace from '../assets/Palace.png';
  * Calls the supplied callback when the visitor chooses to enter.
  *
  * @param {Object} props - Component properties.
- * @param {Function} props.onEnter - Callback executed when the
- * visitor clicks the enter button.
+ * @param {Function} props.onEnter - Callback executed when the visitor clicks the enter button.
+ * @param {Boolean} props.showServerError - Determines whether to display the server error
  * @returns {JSX.Element} The introductory title screen.
  */
-export default function IntroScreen({ onEnter }) {
+export default function IntroScreen({ onEnter, showServerError }) {
   return (
     <div
       className="intro-screen"
@@ -55,6 +55,12 @@ export default function IntroScreen({ onEnter }) {
         >
           ENTER
         </button>
+        {showServerError && (
+        <p className="server-error">
+          The Emperor is not accepting visitors at this time.
+          Please try again later.
+        </p>
+      )}
 
       </div>
 

@@ -295,12 +295,28 @@ const getDialogueResponse = async (
     };
   }
 
-  response = await findSemanticTopicMatch(
-    rawMessage,
-    transcript,
-    coreData,
-    history
-  );
+  try {
+    response = await findSemanticTopicMatch(
+      rawMessage,
+      transcript,
+      coreData,
+      history
+    );
+  } catch (error) {
+    console.error(
+      '[Dialogue Service] Semantic matching failed:',
+      error.message
+    );
+
+    return {
+      ...coreData.fallback,
+      topicId: 'fallback',
+      pendingQuestion: null,
+      questionPrompt: null,
+      questionMandarinPrompt: null,
+      source: 'fallback-ai-unavailable',
+    };
+  }
 
   if (response) {
     console.log(`[CHAT LOG] Response source: ${response.source}`);

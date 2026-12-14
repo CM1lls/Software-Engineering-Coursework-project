@@ -94,3 +94,18 @@
   background: #b59a60;
   box-shadow: 0 0 8px rgba(181, 154, 96, 0.5);
 }
+
+/* Backend connection error message */
+.server-error {
+  margin: -10px 0 0;
+
+  color: #d8b96e;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.5;
+
+  text-shadow: 2px 2px 5px #000000;
+
+  animation: welcomeFadeIn 0.3s ease;
+}

@@ -1,0 +1,20 @@
+Feedback on Website:
+Change intro screen to be more indicative (enter throne room instead of palace)
+Language integration:
+Under Qin Shi Huang's portrait, have him speak in his native language 
+Main Chat box would be from the translator servant (would need a short delay from the box under Qin Shi Huang)
+
+Window:
+Instead of doing full on animations, have it instead display artwork and images (would be easier to implement, less restrictive, and can add to the ambience of the experience)
+
+Trust/Honour:
+Needs more purpose
+At 0, user is killed
+At 100 something should happen (A pop up to congratulate the user, maybe have it 'print' a certificate (doesn't need to actually be implemented))
+Needs more guidance on how to gain and lose trust (maybe translator gives advice)
+
+Front end design:
+Currently each element is similar size, so attention is less focused on the chatbox (which is the main element) 
+Maybe put chatbox in middle
+Adapt window to display relevant images
+Trust bar should at least be below Qin Shi Huang and ideally more obviously connected to the chatbox

@@ -1,0 +1,5 @@
+Hello, I am currently programming a website: it is designed to be something that would be used in a museum experience (i.e. it is something a user would use once for about 5 minutes) for the first Chinese emperor, Qin Shi Huang. The main functionality of the website is that there is a chatbox in which the user can communicate with Qin Shi Huang, and other elements on the page that respond to this. It uses a react front-end and an express back end, code should have appropriate comments and appropriate JSDoc-style documentation for significant functions, components and modules. Ask any questions that might be necessary for development.
+
+
+
+

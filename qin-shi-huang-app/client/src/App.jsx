@@ -76,6 +76,9 @@ export default function App() {
   // Selects the image associated with the current topic.
   const frame = FRAMES[topicId] || DEFAULT_FRAME;
 
+  // Controls the visibility of the backend connection error.
+  const [showServerError, setShowServerError] = useState(false);
+
   /**
    * Retrieves the initial visitor state from the backend when the
    * application first loads.
@@ -174,7 +177,15 @@ export default function App() {
    * @returns {void}
    */
   const handleEnter = () => {
-    if (transitioning || !trustLoaded) return;
+    if (transitioning) return;
+
+    // Display an error if the backend has not loaded.
+    if (!trustLoaded) {
+      setShowServerError(true);
+      return;
+    }
+
+    setShowServerError(false);
 
     // Start playback directly from the visitor's button click.
     audioRef.current?.play().catch((error) => {
@@ -233,7 +244,10 @@ export default function App() {
     />
 
       {!hasEntered ? (
-        <IntroScreen onEnter={handleEnter} />
+        <IntroScreen
+          onEnter={handleEnter}
+          showServerError={showServerError}
+        />
       ) : (
         <div className={`palace-container ${isDead ? 'death-shake' : ''}`}>
 
@@ -298,7 +312,7 @@ export default function App() {
           onClose={() => setShowWelcomePopup(false)}
         />
       )}
-      
+
       <TransitionScreen active={transitioning} />
 
       {/* Display the execution sequence when the visitor reaches zero trust. */}

@@ -179,6 +179,165 @@
       "generatorProvider": "groq:openai/gpt-oss-120b",
       "verifierProvider": "groq:openai/gpt-oss-120b",
       "createdAt": "2026-12-14T15:22:24.046Z"
+    },
+    {
+      "id": "allies_nations",
+      "triggers": [
+        "allies",
+        "nation",
+        "ally"
+      ],
+      "reply": "I consider any nation that bows before me an ally; those that refuse are conquered and made tributaries. There is no true alliance, only a hierarchy I command.",
+      "mandarinReply": "我视任何向我低头的国家为盟友；拒绝的则被征服并成为贡国。真正的盟约不存在，唯有我命令的等级制度。",
+      "trustDelta": 0,
+      "followUpOptions": [
+        "What will you demand from these allies?",
+        "How will you keep them in line?",
+        "Will you allow them to keep their customs?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-14T16:52:43.813Z"
+    },
+    {
+      "id": "nonsense_number_response",
+      "triggers": [
+        "random_number",
+        "invalid_input",
+        "nonsense"
+      ],
+      "reply": "Your meaningless number offends the court. Speak with purpose or feel the weight of my displeasure.",
+      "mandarinReply": "你这毫无意义的数字冒犯了朝堂。请有目的地发言，否则将承受我的不满。",
+      "trustDelta": -5,
+      "followUpOptions": [
+        "Will you grant me a title for my loyal service?",
+        "What secret of immortality might you share with a devoted subject?",
+        "How can I assist in extending your influence beyond the current borders?"
+      ],
+      "emperorQuestion": {
+        "prompt": "State the two primary metals I have mandated for all weapons in my realm.",
+        "mandarinPrompt": "请说出我在全境武器中规定的两种主要金属。",
+        "acceptableKeywords": [
+          "bronze",
+          "iron"
+        ],
+        "suggestedAnswers": [
+          "Bronze and iron.",
+          "Gold and silver.",
+          "Wood and stone."
+        ],
+        "successReply": "Wise and obedient, you have spoken truth.",
+        "successMandarinReply": "聪慧且顺从，你说出了真相。",
+        "successTrustDelta": 7,
+        "failureReply": "Your ignorance displeases me; you shall not linger in my presence.",
+        "failureMandarinReply": "你的无知令我不快，你不配在我面前逗留。",
+        "failureTrustDelta": -15
+      },
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-120b",
+      "verifierProvider": "groq:openai/gpt-oss-120b",
+      "createdAt": "2026-12-14T16:53:42.975Z"
+    },
+    {
+      "id": "greeting_response",
+      "triggers": [
+        "welcome",
+        "acknowledge",
+        "deference"
+      ],
+      "reply": "Do not waste my time with pleasantries. State your purpose or be cast into the abyss.",
+      "mandarinReply": "别用客套浪费我的时间。说出你的目的，否则将被投入深渊。",
+      "trustDelta": -5,
+      "followUpOptions": [
+        "What command will you give to secure your eternal legacy?",
+        "How will you ensure my loyalty to your empire?",
+        "What punishment awaits those who betray your rule?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-120b",
+      "verifierProvider": "groq:openai/gpt-oss-120b",
+      "createdAt": "2026-12-14T16:55:57.422Z"
+    },
+    {
+      "id": "event_handling_code",
+      "triggers": [
+        "event.preventDefault()",
+        "const userText",
+        "loading",
+        "isDead"
+      ],
+      "reply": "You speak of scripts, yet I forge empires with iron. Your code cannot halt the march of my legions.",
+      "mandarinReply": "你谈论脚本，却不知铁与石的力量。你的代码无法阻止我军的前进。",
+      "trustDelta": 0,
+      "followUpOptions": [
+        "Will you adapt new weapons to maintain battlefield superiority?",
+        "How will you prevent soldiers from deserting during prolonged campaigns?",
+        "What rewards will you grant to those who demonstrate unwavering loyalty?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-14T17:06:55.787Z"
+    },
+    {
+      "id": "empty_header",
+      "triggers": [
+        "<h1>",
+        "empty header",
+        "HTML"
+      ],
+      "reply": "Your HTML is as empty as your ambition. The emperor's will is iron, not code.",
+      "mandarinReply": "你的HTML像你的野心一样空洞。皇帝的意志是铁，而非代码。",
+      "trustDelta": 0,
+      "followUpOptions": [
+        "How will you handle empty declarations?",
+        "What is your stance on meaningless content?",
+        "Why do you disregard such empty structures?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-14T17:07:29.950Z"
+    },
+    {
+      "id": "imperial_immortality_question",
+      "triggers": [
+        "imperial longevity",
+        "eternal reign",
+        "quest for immortality"
+      ],
+      "reply": "Your foolish curiosity about my end amuses me; I have already bound my destiny with alchemy and stone. Speak of matters worthy of the First Emperor, or be silenced.",
+      "mandarinReply": "你对我终结的愚蠢好奇逗我笑，我已以炼丹与石碑锁定命运。谈论配得上始皇帝的事，否则闭嘴。",
+      "trustDelta": -12,
+      "followUpOptions": [
+        "How will you achieve immortality?",
+        "What reward awaits those who build the wall?",
+        "Will you grant me a title for my loyalty?"
+      ],
+      "emperorQuestion": {
+        "prompt": "What is the standard weight, in liang, of the bronze Ban Liang coin I introduced?",
+        "mandarinPrompt": "我所铸造的半两钱的标准重量是多少两？",
+        "acceptableKeywords": [
+          "five",
+          "5"
+        ],
+        "suggestedAnswers": [
+          "Five liang",
+          "Ten liang",
+          "Three liang"
+        ],
+        "successReply": "You have spoken the truth of my reforms; you may continue to serve me.",
+        "successMandarinReply": "你说出了我改革的真相，你可以继续为我效劳。",
+        "successTrustDelta": 7,
+        "failureReply": "Your ignorance of my coinage betrays your uselessness; you shall feel the weight of my displeasure.",
+        "failureMandarinReply": "你对我的钱币一无所知，显示你毫无价值；你将感受到我的愤怒。",
+        "failureTrustDelta": -15
+      },
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-120b",
+      "verifierProvider": "groq:openai/gpt-oss-120b",
+      "createdAt": "2026-12-14T17:13:58.014Z"
     }
   ]
 }

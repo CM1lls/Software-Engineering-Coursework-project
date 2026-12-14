@@ -20,7 +20,8 @@
         "hey",
         "salutations",
         "your majesty",
-        "hail"
+        "hail",
+        "say hello"
       ],
       "reply": "Kneel before the Dragon Throne. You stand in the presence of the master of All Under Heaven. Speak quickly—what brings a mortal into my court?",
       "trustDelta": 3,
@@ -754,4 +755,4 @@
       "mandarinReply": "王族亦不应凌驾于国家之上。朕之法令，本应约束权贵与庶民；若朕的亲族可以例外，皇权便会受损。然而，君主也必须辨明真正的罪行与政治诬告。朕不会假称此等裁决轻而易举。"
     }
   ]
-} 
+}
