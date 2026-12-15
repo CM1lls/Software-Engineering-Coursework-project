@@ -1,1 +1,8 @@
-Folder for documents of design process, including meeting notes, ideas documents, diagrams and requirement lists.
+Repository for the Qin Shi Huang Experience.
+
+NOTE: In order for the fallback service to work correctly, you must ensure that within the server there is a file called .env with the following contents:
+
+GEMINI_API_KEY=[Your key here]
+GROQ_API_KEY=[Your key here]
+PORT=5000
+
