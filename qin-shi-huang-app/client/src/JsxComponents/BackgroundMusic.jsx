@@ -44,7 +44,7 @@ export default function BackgroundMusic({ audioRef, showControls, isDead }) {
     useEffect(() => {
     if (!audioRef.current) return;
 
-    audioRef.current.volume = 0.12;
+    audioRef.current.volume = 0.01;
     }, [audioRef]);
 
     /**

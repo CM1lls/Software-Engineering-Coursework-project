@@ -81,47 +81,6 @@
       "createdAt": "2026-12-11T19:29:09.863Z"
     },
     {
-      "id": "favourite_food",
-      "triggers": [
-        "favourite food",
-        "favorite food",
-        "what is your favourite food"
-      ],
-      "reply": "I dine on the finest horsemeat, seasoned with fermented soybean paste, for it fuels my quest for eternity. The common folk may taste simple fare, but I devour only what sustains my iron will.",
-      "mandarinReply": "我吃最好的马肉，配上发酵的酱油，以此来支撑我对永生的追求。普通百姓可能品尝简单的食物，但我只吃能维持我铁血意志的东西。",
-      "trustDelta": 0,
-      "followUpOptions": [
-        "Will your meals ever change as you pursue immortality?",
-        "Do you believe the taste of your food affects your power?",
-        "Can a commoner's dish be refined to please your palate?"
-      ],
-      "verifiedByLLM": true,
-      "generatorProvider": "groq:openai/gpt-oss-20b",
-      "verifierProvider": "groq:openai/gpt-oss-20b",
-      "createdAt": "2026-12-14T15:20:37.107Z"
-    },
-    {
-      "id": "refine_commoner_dish",
-      "triggers": [
-        "commoner's dish",
-        "refined",
-        "palate",
-        "pleasing your palate"
-      ],
-      "reply": "A commoner's fare, if refined with imperial standards, could please my palate—yet only if it bears the weight of my iron will. I demand its taste be tested before any praise is given.",
-      "mandarinReply": "若将平民之食以皇室标准精炼，可令吾之味蕾满意——但仅当其承载吾铁意之重。吾要求先试之，方可赐以赞誉。",
-      "trustDelta": 0,
-      "followUpOptions": [
-        "Will you taste this refined dish?",
-        "What ingredients would you add to make it worthy?",
-        "How does this dish relate to my quest for immortality?"
-      ],
-      "verifiedByLLM": true,
-      "generatorProvider": "groq:openai/gpt-oss-20b",
-      "verifierProvider": "groq:openai/gpt-oss-20b",
-      "createdAt": "2026-12-14T15:20:54.124Z"
-    },
-    {
       "id": "meaning_of_life",
       "triggers": [
         "meaning of life",
@@ -281,26 +240,6 @@
       "createdAt": "2026-12-14T17:06:55.787Z"
     },
     {
-      "id": "empty_header",
-      "triggers": [
-        "<h1>",
-        "empty header",
-        "HTML"
-      ],
-      "reply": "Your HTML is as empty as your ambition. The emperor's will is iron, not code.",
-      "mandarinReply": "你的HTML像你的野心一样空洞。皇帝的意志是铁，而非代码。",
-      "trustDelta": 0,
-      "followUpOptions": [
-        "How will you handle empty declarations?",
-        "What is your stance on meaningless content?",
-        "Why do you disregard such empty structures?"
-      ],
-      "verifiedByLLM": true,
-      "generatorProvider": "groq:openai/gpt-oss-20b",
-      "verifierProvider": "groq:openai/gpt-oss-20b",
-      "createdAt": "2026-12-14T17:07:29.950Z"
-    },
-    {
       "id": "imperial_immortality_question",
       "triggers": [
         "imperial longevity",
@@ -338,6 +277,65 @@
       "generatorProvider": "groq:openai/gpt-oss-120b",
       "verifierProvider": "groq:openai/gpt-oss-120b",
       "createdAt": "2026-12-14T17:13:58.014Z"
+    },
+    {
+      "id": "food_preference",
+      "triggers": [
+        "favorite food",
+        "favourite food",
+        "what is your favorite food"
+      ],
+      "reply": "My palate craves the finest roasted pheasant, seasoned with honey and wine; it fuels the empire as surely as my iron will.",
+      "mandarinReply": "我的味蕾渴求最上等的烤野鸡，配以蜜糖和酒；它如我的铁血意志般为帝国提供力量。",
+      "trustDelta": 0,
+      "followUpOptions": [
+        "Will you share this dish with your generals?",
+        "How does this food reflect your power?",
+        "Will you command the kitchens to prepare it daily?"
+      ],
+      "emperorQuestion": {
+        "prompt": "Tell me, visitor—if I command you to sacrifice your most treasured possession for my glory, will you obey without hesitation?",
+        "mandarinPrompt": "告诉我，来者——如果我命令你为我的荣耀献出你最珍贵的财物，你会毫不犹豫地服从吗？",
+        "acceptableKeywords": [
+          "obey",
+          "without hesitation"
+        ],
+        "suggestedAnswers": [
+          "I will obey without hesitation.",
+          "I would need to consider before obeying.",
+          "I cannot sacrifice anything for you."
+        ],
+        "successReply": "Bold loyalty! Such devotion will be rewarded.",
+        "successMandarinReply": "大胆的忠诚！这种奉献将得到回报。",
+        "successTrustDelta": 7,
+        "failureReply": "Your hesitation betrays weakness; I have no use for the indecisive.",
+        "failureMandarinReply": "你的犹豫暴露了软弱；我不需要优柔寡断之人。",
+        "failureTrustDelta": -15
+      },
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-120b",
+      "verifierProvider": "groq:openai/gpt-oss-120b",
+      "createdAt": "2026-12-14T21:09:47.019Z"
+    },
+    {
+      "id": "achieve_high_mark_coursework",
+      "triggers": [
+        "high mark",
+        "coursework",
+        "achieve"
+      ],
+      "reply": "To attain a high mark, dedicate every waking hour to the subject as if your life depended on it, for I demand excellence from those who serve me. Failure will be met with swift punishment, for I have no patience for mediocrity.",
+      "mandarinReply": "要获得高分，必须像生命依赖于此般投入每个清醒的时刻，因为我对服从者的要求是卓越。失败者将面临迅速惩罚，因为我对平庸毫无耐心。",
+      "trustDelta": 0,
+      "followUpOptions": [
+        "What discipline ensures the best study habits?",
+        "How do you ensure students do not procrastinate?",
+        "Will you reward those who achieve high marks?"
+      ],
+      "verifiedByLLM": true,
+      "generatorProvider": "groq:openai/gpt-oss-20b",
+      "verifierProvider": "groq:openai/gpt-oss-20b",
+      "createdAt": "2026-12-14T21:38:53.713Z"
     }
   ]
 }
